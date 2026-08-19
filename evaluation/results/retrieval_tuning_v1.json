@@ -1,0 +1,5186 @@
+{
+  "Baseline": {
+    "experiment_name": "Experiment A (Baseline)",
+    "evaluable_cases": 37,
+    "K": 5,
+    "query_expansion": false,
+    "overall_p1": 0.6756756756756757,
+    "overall_p3": 0.6576576576576576,
+    "overall_p5": 0.572972972972973,
+    "category_metrics": {
+      "CPR": {
+        "Precision@1": 0.1111111111111111,
+        "Precision@3": 0.07407407407407407,
+        "Precision@5": 0.06666666666666668
+      },
+      "ADULT_CHOKING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.9047619047619048,
+        "Precision@5": 0.6571428571428571
+      },
+      "INFANT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 0.9
+      },
+      "SEVERE_BLEEDING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.8095238095238095,
+        "Precision@5": 0.8285714285714285
+      },
+      "BURNS": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.7333333333333333,
+        "Precision@5": 0.72
+      },
+      "FRACTURE": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.8,
+        "Precision@5": 0.6
+      }
+    },
+    "language_metrics": {
+      "EN": {
+        "Precision@1": 0.6896551724137931,
+        "Precision@3": 0.6896551724137931,
+        "Precision@5": 0.593103448275862
+      },
+      "AR": {
+        "Precision@1": 0.6,
+        "Precision@3": 0.4666666666666666,
+        "Precision@5": 0.44000000000000006
+      },
+      "MIXED": {
+        "Precision@1": 0.6666666666666666,
+        "Precision@3": 0.6666666666666666,
+        "Precision@5": 0.6
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "EVAL-CPR-01",
+        "category": "CPR",
+        "query": "Someone is unconscious and not breathing normally. What should I do?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          234,
+          154,
+          159
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Breathing difficulties",
+          "Unresponsive and breathing normally",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-02",
+        "category": "CPR",
+        "query": "A man collapsed and has no pulse. Help!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          163,
+          309,
+          198,
+          220
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "",
+          "Spinal injury",
+          "available",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-03",
+        "category": "CPR",
+        "query": "How to use an AED on a cardiac arrest patient?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          196,
+          198,
+          220,
+          209,
+          204
+        ],
+        "retrieved_sections": [
+          "available",
+          "available",
+          "Drowning",
+          "overdose",
+          "available"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-04",
+        "category": "CPR",
+        "query": "What is CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          163,
+          190,
+          165,
+          196,
+          164
+        ],
+        "retrieved_sections": [
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "available",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-05",
+        "category": "CPR",
+        "query": "The person fainted and isn't breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          402,
+          401,
+          404,
+          220,
+          218
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Feeling faint",
+          "Drowning",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-06",
+        "category": "CPR",
+        "query": "How many chest compressions do I give in CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          187,
+          160,
+          159,
+          188,
+          162
+        ],
+        "retrieved_sections": [
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-CPR-07",
+        "category": "CPR",
+        "query": "My friend passed out and stopped breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          234,
+          220,
+          215,
+          159,
+          516
+        ],
+        "retrieved_sections": [
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "",
+          "Anxiety and panic"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ACH-01",
+        "category": "ADULT_CHOKING",
+        "query": "Someone is choking and cannot breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          232,
+          215
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-02",
+        "category": "ADULT_CHOKING",
+        "query": "A woman is choking on food and turning blue.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          218,
+          239
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ACH-03",
+        "category": "ADULT_CHOKING",
+        "query": "How do you do the Heimlich maneuver?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          239,
+          241,
+          240,
+          242,
+          188
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ACH-04",
+        "category": "ADULT_CHOKING",
+        "query": "He swallowed something and can't breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          215,
+          238,
+          232,
+          241,
+          220
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "Choking",
+          "Breathing difficulties",
+          "Choking",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-ACH-05",
+        "category": "ADULT_CHOKING",
+        "query": "What should I do for an obstructed airway?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          240,
+          239,
+          241,
+          219,
+          161
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ICH-01",
+        "category": "INFANT_CHOKING",
+        "query": "What should I do if a baby is choking?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          188
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ICH-02",
+        "category": "INFANT_CHOKING",
+        "query": "My newborn is choking!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          240
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-03",
+        "category": "INFANT_CHOKING",
+        "query": "How to give back blows to a choking infant?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          242,
+          241,
+          238,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-04",
+        "category": "INFANT_CHOKING",
+        "query": "Child is choking on a toy.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          239,
+          261
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-SBL-01",
+        "category": "SEVERE_BLEEDING",
+        "query": "What should I do for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          389,
+          258,
+          259,
+          260
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-SBL-02",
+        "category": "SEVERE_BLEEDING",
+        "query": "My friend got stabbed and won't stop bleeding.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          258,
+          259,
+          256,
+          257,
+          257
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-SBL-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "How do I apply a tourniquet?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          257,
+          261,
+          265,
+          260,
+          259
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-SBL-04",
+        "category": "SEVERE_BLEEDING",
+        "query": "They have an uncontrolled arterial hemorrhage.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          56,
+          401,
+          388
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Conflict",
+          "Feeling faint",
+          "Shock"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-SBL-05",
+        "category": "SEVERE_BLEEDING",
+        "query": "What is the best way to stop bleeding from a deep cut?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          259,
+          259,
+          257,
+          265,
+          256
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-01",
+        "category": "BURNS",
+        "query": "What should I do for a burn from hot water?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          290,
+          290,
+          289
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-02",
+        "category": "BURNS",
+        "query": "I spilled boiling oil on my hand.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          335,
+          289,
+          288
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-BRN-03",
+        "category": "BURNS",
+        "query": "How to treat a chemical burn?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          291,
+          289,
+          288,
+          289,
+          290
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-04",
+        "category": "BURNS",
+        "query": "Are blisters from a heat burn dangerous?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          283,
+          288,
+          289,
+          284,
+          285
+        ],
+        "retrieved_sections": [
+          "Friction blisters",
+          "Burns",
+          "Burns",
+          "Friction blisters",
+          "Friction blisters"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-01",
+        "category": "FRACTURE",
+        "query": "What should I do for a suspected broken bone?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          309,
+          301,
+          303,
+          309
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-FRC-02",
+        "category": "FRACTURE",
+        "query": "My leg is broken after a fall.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          309,
+          302,
+          301,
+          319,
+          308
+        ],
+        "retrieved_sections": [
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Acute lower back pain",
+          "Spinal injury"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-03",
+        "category": "FRACTURE",
+        "query": "How to splint a fractured arm?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          301,
+          303,
+          272
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Amputation"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-FRC-04",
+        "category": "FRACTURE",
+        "query": "Someone dislocated their shoulder.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          301,
+          303,
+          309,
+          156
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-01",
+        "category": "CPR",
+        "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          154,
+          234,
+          402
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Unresponsive and breathing normally",
+          "Breathing difficulties",
+          "Feeling faint"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ARB-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          232,
+          220
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          389,
+          258,
+          117,
+          256,
+          259
+        ],
+        "retrieved_sections": [
+          "Shock",
+          "Severe bleeding",
+          "General approach",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-04",
+        "category": "BURNS",
+        "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          335,
+          136,
+          288,
+          467
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Aquatic animal injuries",
+          "Hand hygiene",
+          "Burns",
+          "Frostbite"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-ARB-05",
+        "category": "FRACTURE",
+        "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          309,
+          301,
+          308
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-MIX-01",
+        "category": "CPR",
+        "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          402,
+          516,
+          518,
+          220
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Anxiety and panic",
+          "Anxiety and panic",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-MIX-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          354,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Nosebleeds",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-MIX-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          260,
+          259,
+          260
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      }
+    ]
+  },
+  "Top-K=3": {
+    "experiment_name": "Experiment B (Top-K=3)",
+    "evaluable_cases": 37,
+    "K": 3,
+    "query_expansion": false,
+    "overall_p1": 0.6756756756756757,
+    "overall_p3": 0.6576576576576576,
+    "overall_p5": 0.6576576576576576,
+    "category_metrics": {
+      "CPR": {
+        "Precision@1": 0.1111111111111111,
+        "Precision@3": 0.07407407407407407,
+        "Precision@5": 0.07407407407407407
+      },
+      "ADULT_CHOKING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.9047619047619048,
+        "Precision@5": 0.9047619047619048
+      },
+      "INFANT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 1.0
+      },
+      "SEVERE_BLEEDING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.8095238095238095,
+        "Precision@5": 0.8095238095238095
+      },
+      "BURNS": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.7333333333333333,
+        "Precision@5": 0.7333333333333333
+      },
+      "FRACTURE": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.8,
+        "Precision@5": 0.8
+      }
+    },
+    "language_metrics": {
+      "EN": {
+        "Precision@1": 0.6896551724137931,
+        "Precision@3": 0.6896551724137931,
+        "Precision@5": 0.6896551724137931
+      },
+      "AR": {
+        "Precision@1": 0.6,
+        "Precision@3": 0.4666666666666666,
+        "Precision@5": 0.4666666666666666
+      },
+      "MIXED": {
+        "Precision@1": 0.6666666666666666,
+        "Precision@3": 0.6666666666666666,
+        "Precision@5": 0.6666666666666666
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "EVAL-CPR-01",
+        "category": "CPR",
+        "query": "Someone is unconscious and not breathing normally. What should I do?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          234
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-02",
+        "category": "CPR",
+        "query": "A man collapsed and has no pulse. Help!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          163,
+          309
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "",
+          "Spinal injury"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-03",
+        "category": "CPR",
+        "query": "How to use an AED on a cardiac arrest patient?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          196,
+          198,
+          220
+        ],
+        "retrieved_sections": [
+          "available",
+          "available",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-04",
+        "category": "CPR",
+        "query": "What is CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          163,
+          190,
+          165
+        ],
+        "retrieved_sections": [
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-05",
+        "category": "CPR",
+        "query": "The person fainted and isn't breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          402,
+          401,
+          404
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Feeling faint"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-06",
+        "category": "CPR",
+        "query": "How many chest compressions do I give in CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          187,
+          160,
+          159
+        ],
+        "retrieved_sections": [
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-07",
+        "category": "CPR",
+        "query": "My friend passed out and stopped breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          234,
+          220,
+          215
+        ],
+        "retrieved_sections": [
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ACH-01",
+        "category": "ADULT_CHOKING",
+        "query": "Someone is choking and cannot breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-02",
+        "category": "ADULT_CHOKING",
+        "query": "A woman is choking on food and turning blue.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-03",
+        "category": "ADULT_CHOKING",
+        "query": "How do you do the Heimlich maneuver?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          239,
+          241,
+          240
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-04",
+        "category": "ADULT_CHOKING",
+        "query": "He swallowed something and can't breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          215,
+          238,
+          232
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "Choking",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-ACH-05",
+        "category": "ADULT_CHOKING",
+        "query": "What should I do for an obstructed airway?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          240,
+          239,
+          241
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ICH-01",
+        "category": "INFANT_CHOKING",
+        "query": "What should I do if a baby is choking?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ICH-02",
+        "category": "INFANT_CHOKING",
+        "query": "My newborn is choking!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ICH-03",
+        "category": "INFANT_CHOKING",
+        "query": "How to give back blows to a choking infant?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          242,
+          241,
+          238
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ICH-04",
+        "category": "INFANT_CHOKING",
+        "query": "Child is choking on a toy.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-SBL-01",
+        "category": "SEVERE_BLEEDING",
+        "query": "What should I do for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          389,
+          258
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-SBL-02",
+        "category": "SEVERE_BLEEDING",
+        "query": "My friend got stabbed and won't stop bleeding.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          258,
+          259,
+          256
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-SBL-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "How do I apply a tourniquet?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          257,
+          261,
+          265
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-SBL-04",
+        "category": "SEVERE_BLEEDING",
+        "query": "They have an uncontrolled arterial hemorrhage.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          56
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Conflict"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-SBL-05",
+        "category": "SEVERE_BLEEDING",
+        "query": "What is the best way to stop bleeding from a deep cut?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          259,
+          259,
+          257
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-BRN-01",
+        "category": "BURNS",
+        "query": "What should I do for a burn from hot water?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          290
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-BRN-02",
+        "category": "BURNS",
+        "query": "I spilled boiling oil on my hand.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          335
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-BRN-03",
+        "category": "BURNS",
+        "query": "How to treat a chemical burn?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          291,
+          289,
+          288
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-BRN-04",
+        "category": "BURNS",
+        "query": "Are blisters from a heat burn dangerous?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          283,
+          288,
+          289
+        ],
+        "retrieved_sections": [
+          "Friction blisters",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-01",
+        "category": "FRACTURE",
+        "query": "What should I do for a suspected broken bone?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          309,
+          301
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-02",
+        "category": "FRACTURE",
+        "query": "My leg is broken after a fall.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          309,
+          302,
+          301
+        ],
+        "retrieved_sections": [
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-03",
+        "category": "FRACTURE",
+        "query": "How to splint a fractured arm?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          301
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-FRC-04",
+        "category": "FRACTURE",
+        "query": "Someone dislocated their shoulder.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          301,
+          303
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-01",
+        "category": "CPR",
+        "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          154
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ARB-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          239
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          389,
+          258,
+          117
+        ],
+        "retrieved_sections": [
+          "Shock",
+          "Severe bleeding",
+          "General approach"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-ARB-04",
+        "category": "BURNS",
+        "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          335,
+          136
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Aquatic animal injuries",
+          "Hand hygiene"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-ARB-05",
+        "category": "FRACTURE",
+        "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          309
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6666666666666666,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-MIX-01",
+        "category": "CPR",
+        "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          402,
+          516
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Anxiety and panic"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-MIX-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-MIX-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          260
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 3
+      }
+    ]
+  },
+  "Top-K=8": {
+    "experiment_name": "Experiment B (Top-K=8)",
+    "evaluable_cases": 37,
+    "K": 8,
+    "query_expansion": false,
+    "overall_p1": 0.6756756756756757,
+    "overall_p3": 0.6576576576576576,
+    "overall_p5": 0.572972972972973,
+    "category_metrics": {
+      "CPR": {
+        "Precision@1": 0.1111111111111111,
+        "Precision@3": 0.07407407407407407,
+        "Precision@5": 0.06666666666666668
+      },
+      "ADULT_CHOKING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.9047619047619048,
+        "Precision@5": 0.6571428571428571
+      },
+      "INFANT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 0.9
+      },
+      "SEVERE_BLEEDING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.8095238095238095,
+        "Precision@5": 0.8285714285714285
+      },
+      "BURNS": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.7333333333333333,
+        "Precision@5": 0.72
+      },
+      "FRACTURE": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.8,
+        "Precision@5": 0.6
+      }
+    },
+    "language_metrics": {
+      "EN": {
+        "Precision@1": 0.6896551724137931,
+        "Precision@3": 0.6896551724137931,
+        "Precision@5": 0.593103448275862
+      },
+      "AR": {
+        "Precision@1": 0.6,
+        "Precision@3": 0.4666666666666666,
+        "Precision@5": 0.44000000000000006
+      },
+      "MIXED": {
+        "Precision@1": 0.6666666666666666,
+        "Precision@3": 0.6666666666666666,
+        "Precision@5": 0.6
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "EVAL-CPR-01",
+        "category": "CPR",
+        "query": "Someone is unconscious and not breathing normally. What should I do?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          234,
+          154,
+          159,
+          219,
+          402,
+          161
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Breathing difficulties",
+          "Unresponsive and breathing normally",
+          "",
+          "Drowning",
+          "Feeling faint",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-02",
+        "category": "CPR",
+        "query": "A man collapsed and has no pulse. Help!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          163,
+          309,
+          198,
+          220,
+          159,
+          402,
+          476
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "",
+          "Spinal injury",
+          "available",
+          "Drowning",
+          "",
+          "Feeling faint",
+          "Decompression illness"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-03",
+        "category": "CPR",
+        "query": "How to use an AED on a cardiac arrest patient?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          196,
+          198,
+          220,
+          209,
+          204,
+          163,
+          197,
+          161
+        ],
+        "retrieved_sections": [
+          "available",
+          "available",
+          "Drowning",
+          "overdose",
+          "available",
+          "",
+          "available",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-04",
+        "category": "CPR",
+        "query": "What is CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          163,
+          190,
+          165,
+          196,
+          164,
+          190,
+          159,
+          166
+        ],
+        "retrieved_sections": [
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "available",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.2,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-CPR-05",
+        "category": "CPR",
+        "query": "The person fainted and isn't breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          402,
+          401,
+          404,
+          220,
+          218,
+          309,
+          476,
+          154
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Feeling faint",
+          "Drowning",
+          "Drowning",
+          "Spinal injury",
+          "Decompression illness",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-06",
+        "category": "CPR",
+        "query": "How many chest compressions do I give in CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          187,
+          160,
+          159,
+          188,
+          162,
+          189,
+          186,
+          175
+        ],
+        "retrieved_sections": [
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-CPR-07",
+        "category": "CPR",
+        "query": "My friend passed out and stopped breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          234,
+          220,
+          215,
+          159,
+          516,
+          218,
+          210,
+          232
+        ],
+        "retrieved_sections": [
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "",
+          "Anxiety and panic",
+          "Drowning",
+          "overdose",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ACH-01",
+        "category": "ADULT_CHOKING",
+        "query": "Someone is choking and cannot breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          232,
+          215,
+          220,
+          219,
+          152
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "Drowning",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-02",
+        "category": "ADULT_CHOKING",
+        "query": "A woman is choking on food and turning blue.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          218,
+          239,
+          261,
+          242,
+          215
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Choking",
+          "Severe bleeding",
+          "Choking",
+          "Drowning"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ACH-03",
+        "category": "ADULT_CHOKING",
+        "query": "How do you do the Heimlich maneuver?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          239,
+          241,
+          240,
+          242,
+          188,
+          242,
+          220,
+          161
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Choking",
+          "Drowning",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ACH-04",
+        "category": "ADULT_CHOKING",
+        "query": "He swallowed something and can't breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          215,
+          238,
+          232,
+          241,
+          220,
+          219,
+          354,
+          346
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "Choking",
+          "Breathing difficulties",
+          "Choking",
+          "Drowning",
+          "Drowning",
+          "Nosebleeds",
+          "Poisoning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-ACH-05",
+        "category": "ADULT_CHOKING",
+        "query": "What should I do for an obstructed airway?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          240,
+          239,
+          241,
+          219,
+          161,
+          238,
+          152,
+          251
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "",
+          "Choking",
+          "Unresponsive and breathing normally",
+          "Croup"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ICH-01",
+        "category": "INFANT_CHOKING",
+        "query": "What should I do if a baby is choking?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          188,
+          240,
+          187,
+          421
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-02",
+        "category": "INFANT_CHOKING",
+        "query": "My newborn is choking!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          240,
+          188,
+          421,
+          187
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-03",
+        "category": "INFANT_CHOKING",
+        "query": "How to give back blows to a choking infant?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          242,
+          241,
+          238,
+          240,
+          242,
+          239,
+          219,
+          188
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-ICH-04",
+        "category": "INFANT_CHOKING",
+        "query": "Child is choking on a toy.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          239,
+          261,
+          313,
+          250,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Severe bleeding",
+          "Head injury and concussion",
+          "Croup",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-SBL-01",
+        "category": "SEVERE_BLEEDING",
+        "query": "What should I do for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          389,
+          258,
+          259,
+          260,
+          257,
+          260,
+          259
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-SBL-02",
+        "category": "SEVERE_BLEEDING",
+        "query": "My friend got stabbed and won't stop bleeding.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          258,
+          259,
+          256,
+          257,
+          257,
+          260,
+          309,
+          389
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Spinal injury",
+          "Shock"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-SBL-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "How do I apply a tourniquet?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          257,
+          261,
+          265,
+          260,
+          259,
+          342,
+          258,
+          266
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Snakebites",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-SBL-04",
+        "category": "SEVERE_BLEEDING",
+        "query": "They have an uncontrolled arterial hemorrhage.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          56,
+          401,
+          388,
+          476,
+          120,
+          271
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Conflict",
+          "Feeling faint",
+          "Shock",
+          "Decompression illness",
+          "General approach",
+          "Amputation"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-SBL-05",
+        "category": "SEVERE_BLEEDING",
+        "query": "What is the best way to stop bleeding from a deep cut?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          259,
+          259,
+          257,
+          265,
+          256,
+          272,
+          260,
+          275
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Amputation",
+          "Severe bleeding",
+          "Cuts and grazes"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-BRN-01",
+        "category": "BURNS",
+        "query": "What should I do for a burn from hot water?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          290,
+          290,
+          289,
+          291,
+          335,
+          338
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Aquatic animal injuries"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-BRN-02",
+        "category": "BURNS",
+        "query": "I spilled boiling oil on my hand.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          335,
+          289,
+          288,
+          136,
+          467,
+          334
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns",
+          "Hand hygiene",
+          "Frostbite",
+          "Aquatic animal injuries"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-BRN-03",
+        "category": "BURNS",
+        "query": "How to treat a chemical burn?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          291,
+          289,
+          288,
+          289,
+          290,
+          292,
+          288,
+          290
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 8
+      },
+      {
+        "case_id": "EVAL-BRN-04",
+        "category": "BURNS",
+        "query": "Are blisters from a heat burn dangerous?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          283,
+          288,
+          289,
+          284,
+          285,
+          286,
+          285,
+          287
+        ],
+        "retrieved_sections": [
+          "Friction blisters",
+          "Burns",
+          "Burns",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-01",
+        "category": "FRACTURE",
+        "query": "What should I do for a suspected broken bone?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          309,
+          301,
+          303,
+          309,
+          281,
+          303,
+          308
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Dental avulsion",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-FRC-02",
+        "category": "FRACTURE",
+        "query": "My leg is broken after a fall.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          309,
+          302,
+          301,
+          319,
+          308,
+          307,
+          302,
+          303
+        ],
+        "retrieved_sections": [
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Acute lower back pain",
+          "Spinal injury",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-FRC-03",
+        "category": "FRACTURE",
+        "query": "How to splint a fractured arm?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          301,
+          303,
+          272,
+          302,
+          309,
+          271
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Amputation",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Amputation"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-FRC-04",
+        "category": "FRACTURE",
+        "query": "Someone dislocated their shoulder.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          301,
+          303,
+          309,
+          156,
+          307,
+          303,
+          268
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Unresponsive and breathing normally",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Chest and abdomen injuries"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ARB-01",
+        "category": "CPR",
+        "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          154,
+          234,
+          402,
+          159,
+          198,
+          219
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Unresponsive and breathing normally",
+          "Breathing difficulties",
+          "Feeling faint",
+          "",
+          "available",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ARB-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          232,
+          220,
+          215,
+          234,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "Breathing difficulties",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ARB-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          389,
+          258,
+          117,
+          256,
+          259,
+          260,
+          309,
+          259
+        ],
+        "retrieved_sections": [
+          "Shock",
+          "Severe bleeding",
+          "General approach",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Spinal injury",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.6,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ARB-04",
+        "category": "BURNS",
+        "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          335,
+          136,
+          288,
+          467,
+          446,
+          334,
+          288
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Aquatic animal injuries",
+          "Hand hygiene",
+          "Burns",
+          "Frostbite",
+          "Hyperthermia",
+          "Aquatic animal injuries",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-05",
+        "category": "FRACTURE",
+        "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          309,
+          301,
+          308,
+          272,
+          120,
+          362
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Amputation",
+          "General approach",
+          "Chest pain (cardiac)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-MIX-01",
+        "category": "CPR",
+        "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          402,
+          516,
+          518,
+          220,
+          234,
+          218,
+          354
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Anxiety and panic",
+          "Anxiety and panic",
+          "Drowning",
+          "Breathing difficulties",
+          "Drowning",
+          "Nosebleeds"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-MIX-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          354,
+          242,
+          240,
+          215,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Nosebleeds",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-MIX-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          260,
+          259,
+          260,
+          389,
+          261,
+          257
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 7
+      }
+    ]
+  },
+  "Top-K=10": {
+    "experiment_name": "Experiment B (Top-K=10)",
+    "evaluable_cases": 37,
+    "K": 10,
+    "query_expansion": false,
+    "overall_p1": 0.6756756756756757,
+    "overall_p3": 0.6576576576576576,
+    "overall_p5": 0.572972972972973,
+    "category_metrics": {
+      "CPR": {
+        "Precision@1": 0.1111111111111111,
+        "Precision@3": 0.07407407407407407,
+        "Precision@5": 0.06666666666666668
+      },
+      "ADULT_CHOKING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.9047619047619048,
+        "Precision@5": 0.6571428571428571
+      },
+      "INFANT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 0.9
+      },
+      "SEVERE_BLEEDING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.8095238095238095,
+        "Precision@5": 0.8285714285714285
+      },
+      "BURNS": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.7333333333333333,
+        "Precision@5": 0.72
+      },
+      "FRACTURE": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.8,
+        "Precision@5": 0.6
+      }
+    },
+    "language_metrics": {
+      "EN": {
+        "Precision@1": 0.6896551724137931,
+        "Precision@3": 0.6896551724137931,
+        "Precision@5": 0.593103448275862
+      },
+      "AR": {
+        "Precision@1": 0.6,
+        "Precision@3": 0.4666666666666666,
+        "Precision@5": 0.44000000000000006
+      },
+      "MIXED": {
+        "Precision@1": 0.6666666666666666,
+        "Precision@3": 0.6666666666666666,
+        "Precision@5": 0.6
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "EVAL-CPR-01",
+        "category": "CPR",
+        "query": "Someone is unconscious and not breathing normally. What should I do?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          234,
+          154,
+          159,
+          219,
+          402,
+          161,
+          198,
+          161
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Breathing difficulties",
+          "Unresponsive and breathing normally",
+          "",
+          "Drowning",
+          "Feeling faint",
+          "",
+          "available",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-02",
+        "category": "CPR",
+        "query": "A man collapsed and has no pulse. Help!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          163,
+          309,
+          198,
+          220,
+          159,
+          402,
+          476,
+          154,
+          268
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "",
+          "Spinal injury",
+          "available",
+          "Drowning",
+          "",
+          "Feeling faint",
+          "Decompression illness",
+          "Unresponsive and breathing normally",
+          "Chest and abdomen injuries"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-03",
+        "category": "CPR",
+        "query": "How to use an AED on a cardiac arrest patient?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          196,
+          198,
+          220,
+          209,
+          204,
+          163,
+          197,
+          161,
+          198,
+          360
+        ],
+        "retrieved_sections": [
+          "available",
+          "available",
+          "Drowning",
+          "overdose",
+          "available",
+          "",
+          "available",
+          "",
+          "available",
+          "Chest pain (cardiac)"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-04",
+        "category": "CPR",
+        "query": "What is CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          163,
+          190,
+          165,
+          196,
+          164,
+          190,
+          159,
+          166,
+          223,
+          161
+        ],
+        "retrieved_sections": [
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "available",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          "Drowning",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.2,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-CPR-05",
+        "category": "CPR",
+        "query": "The person fainted and isn't breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          402,
+          401,
+          404,
+          220,
+          218,
+          309,
+          476,
+          154,
+          232,
+          388
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Feeling faint",
+          "Drowning",
+          "Drowning",
+          "Spinal injury",
+          "Decompression illness",
+          "Unresponsive and breathing normally",
+          "Breathing difficulties",
+          "Shock"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-06",
+        "category": "CPR",
+        "query": "How many chest compressions do I give in CPR?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          187,
+          160,
+          159,
+          188,
+          162,
+          189,
+          186,
+          175,
+          192,
+          169
+        ],
+        "retrieved_sections": [
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-CPR-07",
+        "category": "CPR",
+        "query": "My friend passed out and stopped breathing.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          234,
+          220,
+          215,
+          159,
+          516,
+          218,
+          210,
+          232,
+          152,
+          362
+        ],
+        "retrieved_sections": [
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "",
+          "Anxiety and panic",
+          "Drowning",
+          "overdose",
+          "Breathing difficulties",
+          "Unresponsive and breathing normally",
+          "Chest pain (cardiac)"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ACH-01",
+        "category": "ADULT_CHOKING",
+        "query": "Someone is choking and cannot breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          232,
+          215,
+          220,
+          219,
+          152,
+          242,
+          240
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "Drowning",
+          "Unresponsive and breathing normally",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ACH-02",
+        "category": "ADULT_CHOKING",
+        "query": "A woman is choking on food and turning blue.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          218,
+          239,
+          261,
+          242,
+          215,
+          240,
+          348
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Choking",
+          "Severe bleeding",
+          "Choking",
+          "Drowning",
+          "Choking",
+          "Poisoning"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-ACH-03",
+        "category": "ADULT_CHOKING",
+        "query": "How do you do the Heimlich maneuver?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          239,
+          241,
+          240,
+          242,
+          188,
+          242,
+          220,
+          161,
+          238,
+          154
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Choking",
+          "Drowning",
+          "",
+          "Choking",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-ACH-04",
+        "category": "ADULT_CHOKING",
+        "query": "He swallowed something and can't breathe.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          215,
+          238,
+          232,
+          241,
+          220,
+          219,
+          354,
+          346,
+          239,
+          227
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "Choking",
+          "Breathing difficulties",
+          "Choking",
+          "Drowning",
+          "Drowning",
+          "Nosebleeds",
+          "Poisoning",
+          "Choking",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ACH-05",
+        "category": "ADULT_CHOKING",
+        "query": "What should I do for an obstructed airway?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          240,
+          239,
+          241,
+          219,
+          161,
+          238,
+          152,
+          251,
+          220,
+          234
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "",
+          "Choking",
+          "Unresponsive and breathing normally",
+          "Croup",
+          "Drowning",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ICH-01",
+        "category": "INFANT_CHOKING",
+        "query": "What should I do if a baby is choking?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          188,
+          240,
+          187,
+          421,
+          219,
+          186
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth",
+          "Drowning",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-02",
+        "category": "INFANT_CHOKING",
+        "query": "My newborn is choking!",
+        "expanded_query": null,
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          242,
+          240,
+          188,
+          421,
+          187,
+          419,
+          250
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth",
+          "Croup"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-03",
+        "category": "INFANT_CHOKING",
+        "query": "How to give back blows to a choking infant?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          242,
+          241,
+          238,
+          240,
+          242,
+          239,
+          219,
+          188,
+          421,
+          220
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Emergency childbirth",
+          "Drowning"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-ICH-04",
+        "category": "INFANT_CHOKING",
+        "query": "Child is choking on a toy.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          242,
+          239,
+          261,
+          313,
+          250,
+          242,
+          187,
+          240
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Severe bleeding",
+          "Head injury and concussion",
+          "Croup",
+          "Choking",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-SBL-01",
+        "category": "SEVERE_BLEEDING",
+        "query": "What should I do for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          389,
+          258,
+          259,
+          260,
+          257,
+          260,
+          259,
+          117,
+          420
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "General approach",
+          "Emergency childbirth"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-SBL-02",
+        "category": "SEVERE_BLEEDING",
+        "query": "My friend got stabbed and won't stop bleeding.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          258,
+          259,
+          256,
+          257,
+          257,
+          260,
+          309,
+          389,
+          268,
+          259
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Spinal injury",
+          "Shock",
+          "Chest and abdomen injuries",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-SBL-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "How do I apply a tourniquet?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          257,
+          261,
+          265,
+          260,
+          259,
+          342,
+          258,
+          266,
+          257,
+          265
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Snakebites",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 9
+      },
+      {
+        "case_id": "EVAL-SBL-04",
+        "category": "SEVERE_BLEEDING",
+        "query": "They have an uncontrolled arterial hemorrhage.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          56,
+          401,
+          388,
+          476,
+          120,
+          271,
+          354,
+          257
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Conflict",
+          "Feeling faint",
+          "Shock",
+          "Decompression illness",
+          "General approach",
+          "Amputation",
+          "Nosebleeds",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-SBL-05",
+        "category": "SEVERE_BLEEDING",
+        "query": "What is the best way to stop bleeding from a deep cut?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          259,
+          259,
+          257,
+          265,
+          256,
+          272,
+          260,
+          275,
+          258,
+          276
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Amputation",
+          "Severe bleeding",
+          "Cuts and grazes",
+          "Severe bleeding",
+          "Cuts and grazes"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-BRN-01",
+        "category": "BURNS",
+        "query": "What should I do for a burn from hot water?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          290,
+          290,
+          289,
+          291,
+          335,
+          338,
+          448,
+          288
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Aquatic animal injuries",
+          "Hyperthermia",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 7
+      },
+      {
+        "case_id": "EVAL-BRN-02",
+        "category": "BURNS",
+        "query": "I spilled boiling oil on my hand.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          288,
+          335,
+          289,
+          288,
+          136,
+          467,
+          334,
+          290,
+          290
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns",
+          "Hand hygiene",
+          "Frostbite",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-BRN-03",
+        "category": "BURNS",
+        "query": "How to treat a chemical burn?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          291,
+          289,
+          288,
+          289,
+          290,
+          292,
+          288,
+          290,
+          276,
+          295
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Cuts and grazes",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 9
+      },
+      {
+        "case_id": "EVAL-BRN-04",
+        "category": "BURNS",
+        "query": "Are blisters from a heat burn dangerous?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          283,
+          288,
+          289,
+          284,
+          285,
+          286,
+          285,
+          287,
+          290,
+          286
+        ],
+        "retrieved_sections": [
+          "Friction blisters",
+          "Burns",
+          "Burns",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters",
+          "Friction blisters",
+          "Burns",
+          "Friction blisters"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-FRC-01",
+        "category": "FRACTURE",
+        "query": "What should I do for a suspected broken bone?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          309,
+          301,
+          303,
+          309,
+          281,
+          303,
+          308,
+          272,
+          307
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Dental avulsion",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Amputation",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-FRC-02",
+        "category": "FRACTURE",
+        "query": "My leg is broken after a fall.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          309,
+          302,
+          301,
+          319,
+          308,
+          307,
+          302,
+          303,
+          301,
+          303
+        ],
+        "retrieved_sections": [
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Acute lower back pain",
+          "Spinal injury",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-FRC-03",
+        "category": "FRACTURE",
+        "query": "How to splint a fractured arm?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          301,
+          303,
+          272,
+          302,
+          309,
+          271,
+          256,
+          304
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Amputation",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Amputation",
+          "Severe bleeding",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-FRC-04",
+        "category": "FRACTURE",
+        "query": "Someone dislocated their shoulder.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          302,
+          301,
+          303,
+          309,
+          156,
+          307,
+          303,
+          268,
+          354,
+          267
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Unresponsive and breathing normally",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Chest and abdomen injuries",
+          "Nosebleeds",
+          "Chest and abdomen injuries"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ARB-01",
+        "category": "CPR",
+        "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          220,
+          163,
+          154,
+          234,
+          402,
+          159,
+          198,
+          219,
+          161,
+          161
+        ],
+        "retrieved_sections": [
+          "Drowning",
+          "",
+          "Unresponsive and breathing normally",
+          "Breathing difficulties",
+          "Feeling faint",
+          "",
+          "available",
+          "Drowning",
+          "",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-ARB-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          232,
+          220,
+          215,
+          234,
+          242,
+          240,
+          152
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties",
+          "Drowning",
+          "Drowning",
+          "Breathing difficulties",
+          "Choking",
+          "Choking",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ARB-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+        "expanded_query": null,
+        "retrieved_pages": [
+          389,
+          258,
+          117,
+          256,
+          259,
+          260,
+          309,
+          259,
+          257,
+          388
+        ],
+        "retrieved_sections": [
+          "Shock",
+          "Severe bleeding",
+          "General approach",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Spinal injury",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Shock"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.6,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-ARB-04",
+        "category": "BURNS",
+        "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          289,
+          335,
+          136,
+          288,
+          467,
+          446,
+          334,
+          288,
+          289,
+          448
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Aquatic animal injuries",
+          "Hand hygiene",
+          "Burns",
+          "Frostbite",
+          "Hyperthermia",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns",
+          "Hyperthermia"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ARB-05",
+        "category": "FRACTURE",
+        "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          303,
+          302,
+          309,
+          301,
+          308,
+          272,
+          120,
+          362,
+          506,
+          301
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Amputation",
+          "General approach",
+          "Chest pain (cardiac)",
+          "Acute grief",
+          "Fractures, sprains and strains"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-MIX-01",
+        "category": "CPR",
+        "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          401,
+          402,
+          516,
+          518,
+          220,
+          234,
+          218,
+          354,
+          314,
+          398
+        ],
+        "retrieved_sections": [
+          "Feeling faint",
+          "Feeling faint",
+          "Anxiety and panic",
+          "Anxiety and panic",
+          "Drowning",
+          "Breathing difficulties",
+          "Drowning",
+          "Nosebleeds",
+          "Head injury and concussion",
+          "Seizure"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-MIX-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+        "expanded_query": null,
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          354,
+          242,
+          240,
+          215,
+          242,
+          313,
+          518
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Nosebleeds",
+          "Choking",
+          "Choking",
+          "Drowning",
+          "Choking",
+          "Head injury and concussion",
+          "Anxiety and panic"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 6
+      },
+      {
+        "case_id": "EVAL-MIX-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+        "expanded_query": null,
+        "retrieved_pages": [
+          256,
+          258,
+          260,
+          259,
+          260,
+          389,
+          261,
+          257,
+          263,
+          117
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "General approach"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 8
+      }
+    ]
+  },
+  "Query_Expansion": {
+    "experiment_name": "Experiment D (Query Expansion)",
+    "evaluable_cases": 37,
+    "K": 5,
+    "query_expansion": true,
+    "overall_p1": 0.7027027027027027,
+    "overall_p3": 0.6756756756756757,
+    "overall_p5": 0.6486486486486487,
+    "category_metrics": {
+      "CPR": {
+        "Precision@1": 0.1111111111111111,
+        "Precision@3": 0.07407407407407407,
+        "Precision@5": 0.13333333333333336
+      },
+      "ADULT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 0.9142857142857144
+      },
+      "INFANT_CHOKING": {
+        "Precision@1": 1.0,
+        "Precision@3": 1.0,
+        "Precision@5": 1.0
+      },
+      "SEVERE_BLEEDING": {
+        "Precision@1": 0.8571428571428571,
+        "Precision@3": 0.8095238095238094,
+        "Precision@5": 0.8285714285714285
+      },
+      "BURNS": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.7333333333333333,
+        "Precision@5": 0.72
+      },
+      "FRACTURE": {
+        "Precision@1": 0.8,
+        "Precision@3": 0.8,
+        "Precision@5": 0.6
+      }
+    },
+    "language_metrics": {
+      "EN": {
+        "Precision@1": 0.7241379310344828,
+        "Precision@3": 0.7011494252873562,
+        "Precision@5": 0.6689655172413793
+      },
+      "AR": {
+        "Precision@1": 0.6,
+        "Precision@3": 0.5333333333333333,
+        "Precision@5": 0.52
+      },
+      "MIXED": {
+        "Precision@1": 0.6666666666666666,
+        "Precision@3": 0.6666666666666666,
+        "Precision@5": 0.6666666666666666
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "EVAL-CPR-01",
+        "category": "CPR",
+        "query": "Someone is unconscious and not breathing normally. What should I do?",
+        "expanded_query": "Someone is unconscious and not breathing normally. What should I do?. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          163,
+          220,
+          186,
+          161
+        ],
+        "retrieved_sections": [
+          "",
+          "",
+          "Drowning",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-02",
+        "category": "CPR",
+        "query": "A man collapsed and has no pulse. Help!",
+        "expanded_query": "A man collapsed and has no pulse. Help!. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          163,
+          159,
+          198,
+          220,
+          161
+        ],
+        "retrieved_sections": [
+          "",
+          "",
+          "available",
+          "Drowning",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-03",
+        "category": "CPR",
+        "query": "How to use an AED on a cardiac arrest patient?",
+        "expanded_query": "How to use an AED on a cardiac arrest patient?. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          163,
+          198,
+          196,
+          159,
+          220
+        ],
+        "retrieved_sections": [
+          "",
+          "available",
+          "available",
+          "",
+          "Drowning"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-CPR-04",
+        "category": "CPR",
+        "query": "What is CPR?",
+        "expanded_query": "What is CPR?. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          186,
+          163,
+          160,
+          161
+        ],
+        "retrieved_sections": [
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-05",
+        "category": "CPR",
+        "query": "The person fainted and isn't breathing.",
+        "expanded_query": "The person fainted and isn't breathing.. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          163,
+          220,
+          186,
+          198
+        ],
+        "retrieved_sections": [
+          "",
+          "",
+          "Drowning",
+          "Unresponsive and abnormal breathing (baby and child)",
+          "available"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-06",
+        "category": "CPR",
+        "query": "How many chest compressions do I give in CPR?",
+        "expanded_query": "How many chest compressions do I give in CPR?. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          187,
+          159,
+          160,
+          159,
+          160
+        ],
+        "retrieved_sections": [
+          "Unresponsive and abnormal breathing (baby and child)",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-CPR-07",
+        "category": "CPR",
+        "query": "My friend passed out and stopped breathing.",
+        "expanded_query": "My friend passed out and stopped breathing.. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          220,
+          163,
+          186,
+          161
+        ],
+        "retrieved_sections": [
+          "",
+          "Drowning",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)",
+          ""
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-ACH-01",
+        "category": "ADULT_CHOKING",
+        "query": "Someone is choking and cannot breathe.",
+        "expanded_query": "Someone is choking and cannot breathe.. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          240,
+          232
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ACH-02",
+        "category": "ADULT_CHOKING",
+        "query": "A woman is choking on food and turning blue.",
+        "expanded_query": "A woman is choking on food and turning blue.. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ACH-03",
+        "category": "ADULT_CHOKING",
+        "query": "How do you do the Heimlich maneuver?",
+        "expanded_query": "How do you do the Heimlich maneuver?. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          240,
+          241,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ACH-04",
+        "category": "ADULT_CHOKING",
+        "query": "He swallowed something and can't breathe.",
+        "expanded_query": "He swallowed something and can't breathe.. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          240,
+          232
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ACH-05",
+        "category": "ADULT_CHOKING",
+        "query": "What should I do for an obstructed airway?",
+        "expanded_query": "What should I do for an obstructed airway?. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-01",
+        "category": "INFANT_CHOKING",
+        "query": "What should I do if a baby is choking?",
+        "expanded_query": "What should I do if a baby is choking?. infant baby child airway obstruction choking",
+        "retrieved_pages": [
+          241,
+          238,
+          239,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-02",
+        "category": "INFANT_CHOKING",
+        "query": "My newborn is choking!",
+        "expanded_query": "My newborn is choking!. infant baby child airway obstruction choking",
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-03",
+        "category": "INFANT_CHOKING",
+        "query": "How to give back blows to a choking infant?",
+        "expanded_query": "How to give back blows to a choking infant?. infant baby child airway obstruction choking",
+        "retrieved_pages": [
+          242,
+          238,
+          241,
+          240,
+          239
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-ICH-04",
+        "category": "INFANT_CHOKING",
+        "query": "Child is choking on a toy.",
+        "expanded_query": "Child is choking on a toy.. infant baby child airway obstruction choking",
+        "retrieved_pages": [
+          238,
+          241,
+          239,
+          242,
+          240
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-SBL-01",
+        "category": "SEVERE_BLEEDING",
+        "query": "What should I do for severe bleeding?",
+        "expanded_query": "What should I do for severe bleeding?. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          256,
+          389,
+          258,
+          260,
+          260
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-SBL-02",
+        "category": "SEVERE_BLEEDING",
+        "query": "My friend got stabbed and won't stop bleeding.",
+        "expanded_query": "My friend got stabbed and won't stop bleeding.. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          258,
+          256,
+          389,
+          259,
+          260
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-SBL-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "How do I apply a tourniquet?",
+        "expanded_query": "How do I apply a tourniquet?. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          260,
+          257,
+          258,
+          256,
+          259
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-SBL-04",
+        "category": "SEVERE_BLEEDING",
+        "query": "They have an uncontrolled arterial hemorrhage.",
+        "expanded_query": "They have an uncontrolled arterial hemorrhage.. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          256,
+          258,
+          388,
+          260,
+          401
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Shock",
+          "Severe bleeding",
+          "Feeling faint"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-SBL-05",
+        "category": "SEVERE_BLEEDING",
+        "query": "What is the best way to stop bleeding from a deep cut?",
+        "expanded_query": "What is the best way to stop bleeding from a deep cut?. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          259,
+          256,
+          257,
+          259,
+          258
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-01",
+        "category": "BURNS",
+        "query": "What should I do for a burn from hot water?",
+        "expanded_query": "What should I do for a burn from hot water?",
+        "retrieved_pages": [
+          289,
+          288,
+          290,
+          290,
+          289
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-02",
+        "category": "BURNS",
+        "query": "I spilled boiling oil on my hand.",
+        "expanded_query": "I spilled boiling oil on my hand.",
+        "retrieved_pages": [
+          289,
+          288,
+          335,
+          289,
+          288
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Aquatic animal injuries",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-BRN-03",
+        "category": "BURNS",
+        "query": "How to treat a chemical burn?",
+        "expanded_query": "How to treat a chemical burn?",
+        "retrieved_pages": [
+          291,
+          289,
+          288,
+          289,
+          290
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns",
+          "Burns"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-BRN-04",
+        "category": "BURNS",
+        "query": "Are blisters from a heat burn dangerous?",
+        "expanded_query": "Are blisters from a heat burn dangerous?",
+        "retrieved_pages": [
+          283,
+          288,
+          289,
+          284,
+          285
+        ],
+        "retrieved_sections": [
+          "Friction blisters",
+          "Burns",
+          "Burns",
+          "Friction blisters",
+          "Friction blisters"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-01",
+        "category": "FRACTURE",
+        "query": "What should I do for a suspected broken bone?",
+        "expanded_query": "What should I do for a suspected broken bone?",
+        "retrieved_pages": [
+          302,
+          309,
+          301,
+          303,
+          309
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-FRC-02",
+        "category": "FRACTURE",
+        "query": "My leg is broken after a fall.",
+        "expanded_query": "My leg is broken after a fall.",
+        "retrieved_pages": [
+          309,
+          302,
+          301,
+          319,
+          308
+        ],
+        "retrieved_sections": [
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Acute lower back pain",
+          "Spinal injury"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-FRC-03",
+        "category": "FRACTURE",
+        "query": "How to splint a fractured arm?",
+        "expanded_query": "How to splint a fractured arm?",
+        "retrieved_pages": [
+          303,
+          302,
+          301,
+          303,
+          272
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Amputation"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-FRC-04",
+        "category": "FRACTURE",
+        "query": "Someone dislocated their shoulder.",
+        "expanded_query": "Someone dislocated their shoulder.",
+        "retrieved_pages": [
+          302,
+          301,
+          303,
+          309,
+          156
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-01",
+        "category": "CPR",
+        "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+        "expanded_query": "Someone is unconscious and not breathing. What should I do?. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          163,
+          220,
+          161,
+          186
+        ],
+        "retrieved_sections": [
+          "",
+          "",
+          "Drowning",
+          "",
+          "Unresponsive and abnormal breathing (baby and child)"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "relevant_count": 1
+      },
+      {
+        "case_id": "EVAL-ARB-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+        "expanded_query": "My friend is choking and cannot breathe.. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          240,
+          232
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Breathing difficulties"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.8,
+        "relevant_count": 4
+      },
+      {
+        "case_id": "EVAL-ARB-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+        "expanded_query": "What should I do if someone is bleeding severely?. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          389,
+          258,
+          256,
+          117,
+          260
+        ],
+        "retrieved_sections": [
+          "Shock",
+          "Severe bleeding",
+          "Severe bleeding",
+          "General approach",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-ARB-04",
+        "category": "BURNS",
+        "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+        "expanded_query": "I spilled boiling water on my hand.",
+        "retrieved_pages": [
+          289,
+          335,
+          136,
+          288,
+          467
+        ],
+        "retrieved_sections": [
+          "Burns",
+          "Aquatic animal injuries",
+          "Hand hygiene",
+          "Burns",
+          "Frostbite"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.4,
+        "relevant_count": 2
+      },
+      {
+        "case_id": "EVAL-ARB-05",
+        "category": "FRACTURE",
+        "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+        "expanded_query": "I think my arm is broken.",
+        "retrieved_pages": [
+          303,
+          302,
+          309,
+          301,
+          308
+        ],
+        "retrieved_sections": [
+          "Fractures, sprains and strains",
+          "Fractures, sprains and strains",
+          "Spinal injury",
+          "Fractures, sprains and strains",
+          "Spinal injury"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.6,
+        "relevant_count": 3
+      },
+      {
+        "case_id": "EVAL-MIX-01",
+        "category": "CPR",
+        "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+        "expanded_query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.. cardiopulmonary resuscitation resuscitation cardiac arrest unresponsive abnormal breathing",
+        "retrieved_pages": [
+          159,
+          163,
+          220,
+          161,
+          154
+        ],
+        "retrieved_sections": [
+          "",
+          "",
+          "Drowning",
+          "",
+          "Unresponsive and breathing normally"
+        ],
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "relevant_count": 0
+      },
+      {
+        "case_id": "EVAL-MIX-02",
+        "category": "ADULT_CHOKING",
+        "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+        "expanded_query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.. airway obstruction choking foreign body airway obstruction",
+        "retrieved_pages": [
+          238,
+          239,
+          241,
+          240,
+          242
+        ],
+        "retrieved_sections": [
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking",
+          "Choking"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      },
+      {
+        "case_id": "EVAL-MIX-03",
+        "category": "SEVERE_BLEEDING",
+        "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+        "expanded_query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?. hemorrhage severe bleeding arterial bleeding",
+        "retrieved_pages": [
+          256,
+          258,
+          260,
+          260,
+          259
+        ],
+        "retrieved_sections": [
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding",
+          "Severe bleeding"
+        ],
+        "precision_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "relevant_count": 5
+      }
+    ]
+  }
+}

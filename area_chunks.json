@@ -1,0 +1,1622 @@
+{
+  "stats": {
+    "total_chunks": 825,
+    "min_tokens": 25,
+    "max_tokens": 480,
+    "mean_tokens": 325.1,
+    "median_tokens": 407.0,
+    "p25_tokens": 157,
+    "p75_tokens": 480,
+    "p95_tokens": 480,
+    "p99_tokens": 480,
+    "scope": {
+      "clinical": 797,
+      "education": 19,
+      "glossary": 9
+    },
+    "sections_top60": {
+      "": 98,
+      "Drowning": 29,
+      "General approach": 28,
+      "available": 23,
+      "Acute grief": 23,
+      "Burns": 22,
+      "Allergic reaction and anaphylaxis": 21,
+      "Severe bleeding": 20,
+      "Unresponsive and abnormal breathing (baby and child)": 19,
+      "Emergency childbirth": 19,
+      "Oxygen administration": 16,
+      "Stroke": 16,
+      "Insect bites or stings": 14,
+      "Poisoning": 14,
+      "Hyperthermia": 14,
+      "Traumatic event": 14,
+      "Psychological first aid": 13,
+      "overdose": 13,
+      "Suicidal ideation": 13,
+      "Anxiety and panic": 13,
+      "Chest pain (cardiac)": 12,
+      "Unresponsive and breathing normally": 11,
+      "Fractures, sprains and strains": 11,
+      "Head injury and concussion": 11,
+      "Aquatic animal injuries": 11,
+      "Abdominal pain": 11,
+      "Choking": 10,
+      "Fever": 10,
+      "Hypothermia": 10,
+      "Process to develop the 2025 Guidelines": 9,
+      "Feedback devices for education": 9,
+      "Hand hygiene": 9,
+      "Friction blisters": 9,
+      "Dehydration": 9,
+      "Glossary": 9,
+      "First aid across the urban–remote continuum": 8,
+      "Disaster": 8,
+      "Migration": 8,
+      "Epidemic and health crises": 8,
+      "Breathing difficulties": 8,
+      "Asthma attack": 8,
+      "Cuts and grazes": 8,
+      "Snakebites": 8,
+      "Altitude sickness": 8,
+      "Motion sickness": 8,
+      "Evidence to action": 7,
+      "Spinal injury": 7,
+      "Acute lower back pain": 7,
+      "Diabetic emergency (hypoglycemia)": 7,
+      "Seizure": 7,
+      "Feeling faint": 7,
+      "Sore throat": 7,
+      "Workplace": 6,
+      "Conflict": 6,
+      "Peer learning": 6,
+      "Refresh and retrain": 6,
+      "Croup": 6,
+      "Understanding contexts for first aid care and first aid education": 5,
+      "First aid education for children": 5,
+      "Online and blended learning": 5
+    }
+  },
+  "area_chunks": {
+    "unconscious_normal": [
+      {
+        "chunk_id": "35cda740-2814-50b1-9127-2d87d28dfa40",
+        "page": 152,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 478,
+        "text_preview": "maintain an open airway so the person can continue to breathe normally. an unresponsive and breathing person has normal, regular breaths ( the air moves through the mouth and / or nose at an even pace without any irregular sounds like gurgling ), but does not respond to any sound or touch from anoth"
+      },
+      {
+        "chunk_id": "112a3360-e2ca-54f4-8adc-117524eb91c6",
+        "page": 152,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 90,
+        "text_preview": "than one first aid provider present. providers can turn the person to a side - lying position while maintaining spinal alignment. ● a person who is pregnant and unresponsive may be placed in the recovery position on their left side. this prevents compression of blood vessels that feed the uterus. ● "
+      },
+      {
+        "chunk_id": "43139f97-4f17-51a1-94ff-ffd9172e310b",
+        "page": 153,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 444,
+        "text_preview": "●​ First aid providers should always access emergency medical services (EMS) for an unresponsive person who is breathing normally, as lack of response may indicate a serious condition. ●​ The AVPU scale, which stands for Alert – Verbal – Pain – Unresponsive, describes the type of stimulus a person r"
+      },
+      {
+        "chunk_id": "411ea4a4-9817-5101-9c7e-dc1d224c0cd3",
+        "page": 154,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 458,
+        "text_preview": "If medical care is some time away and if there is more than one first aid provider present, you can turn the person into a side-lying position while maintaining spinal alignment. If the person is breathing abnormally (gasping, taking irregular breaths or not breathing), start CPR immediately. Access"
+      },
+      {
+        "chunk_id": "16c44415-4671-5b8f-9d38-51dcb008fc80",
+        "page": 155,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "U",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "facilitation tips ● run relevant and realistic scenarios that allow learners to practise their general approach, recognition and first aid skills to care for an unresponsive person who is breathing. ● when facilitating learning about putting someone in the recovery position, focus on the desired out"
+      },
+      {
+        "chunk_id": "8368df47-76df-520a-b4f9-f5a3a5b10f06",
+        "page": 155,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "U",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 60,
+        "text_preview": "unresponsive, where alert indicates responsiveness and verbal, pain or unresponsive are abnormal, indicating unresponsiveness. learning connections ● explore some conditions that could cause unresponsiveness : head injury, stroke, diabetic emergency and seizure. first aid | 155"
+      },
+      {
+        "chunk_id": "7a5ecf54-e26d-5648-b6c3-36083c8350a5",
+        "page": 156,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● differentiate between someone feeling faint and someone who is unresponsive and breathing normally. someone who faints should be unresponsive only for a very short amount of time. systematic reviews recovery position the international liaison committee on resuscitation ( ilcor ) conducted a scopin"
+      },
+      {
+        "chunk_id": "528c96f2-4d2f-539e-a2c3-1fe0083138eb",
+        "page": 156,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 235,
+        "text_preview": "( with one leg bent at the knee ) and the side - lying trauma position ( which requires two rescuers and the use of a cervical collar ) to the side - lying recovery position. it was shown that the haines position resulted in a statistically significant decrease of movement in the cervical region and"
+      },
+      {
+        "chunk_id": "575f24de-43ce-5db6-9474-c5f2f0e9edc7",
+        "page": 157,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "imprecise due to the small number of participants, the large variability of results and the lack of data. a second cebap evidence summary compared the recovery position to only doing the jaw thrust, but no studies could be identified. use of the avpu scale cebap updated the evidence summary on the u"
+      },
+      {
+        "chunk_id": "5aac6f28-cc13-5f44-a7bc-bd0070f87412",
+        "page": 157,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 244,
+        "text_preview": "p = 0. 067 ). the authors concluded that in unresponsive trauma people, the side - lying trauma position or one of the two haines techniques is preferable to the standard recovery position in cases of an unstable cervical spine injury. in a cadaver study, the new side - lying trauma position and the"
+      },
+      {
+        "chunk_id": "1979da78-2d4a-5032-a038-e702cb7a365f",
+        "page": 158,
+        "section": "Unresponsive and breathing normally",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 140,
+        "text_preview": "move would require two first aid providers. When spinal precautions are necessary, providers should use the head-tilt/chin-lift or jaw thrust manoeuvre in addition to manual in-line stabilization to reduce the risk of worsening any spinal injuries. AVPU (Alert, Verbal, Pain, Unresponsive) Romanelli "
+      }
+    ],
+    "cpr_resuscitation": [
+      {
+        "chunk_id": "06dc54af-3de1-5b05-988e-00adf58fb4fc",
+        "page": 186,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Guidelines",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "unresponsive and abnormal breathing ( adolescent and adult ) immediately start rescue breaths and chest compressions and access emergency medical services ( ems ). if a baby or child is unresponsive with abnormal breathing ( e. g. taking irregular or noisy breaths, or has stopped breathing altogethe"
+      },
+      {
+        "chunk_id": "9afa3607-d7ad-5317-b647-8ce13da2b0c0",
+        "page": 186,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Guidelines",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 110,
+        "text_preview": "g. taking irregular or noisy breaths or has stopped breathing altogether ). * * ● lay providers should perform both rescue breaths and chest compressions for a baby or a child in cardiac arrest. if they are unable to provide rescue breaths, they should at least perform chest compressions. * * ● for "
+      },
+      {
+        "chunk_id": "04cc4c66-5fe4-50c9-8f2a-f16e37d5bbe2",
+        "page": 187,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● for a child, chest compressions may be performed with one or two hands. for example, if the first aid provider is small or the child is large, the first aid provider may use two hands. * ● a compression - to - rescue - breath ratio of 30 : 2 ( 30 compressions and two rescue breaths ) may be used o"
+      },
+      {
+        "chunk_id": "a0f33a26-6cd4-5b3c-9d33-6cb954b8233b",
+        "page": 187,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 83,
+        "text_preview": "an abnormal colour. ● child : gently tap the child ’ s shoulders. speak loudly and clearly, asking a question such as, “ are you alright? ” if the baby or child does not respond or react : ● open their airway : for a baby, tilt their head slightly to a neutral position and lift their chin. for a chi"
+      },
+      {
+        "chunk_id": "fff26e80-5083-5846-8b00-7a1b3064581f",
+        "page": 188,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 479,
+        "text_preview": "● check for breathing : look, listen and feel for normal breathing for up to 10 seconds. look for chest or abdominal movement, listen for breathing sounds, and feel for breath on your cheek. if you have any doubt whether breathing is normal, take action as though it is not. first aid steps if the ba"
+      },
+      {
+        "chunk_id": "3271070f-6f66-51ba-9e74-456cefc0e09d",
+        "page": 188,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 229,
+        "text_preview": ", perform cpr for one minute before pausing to call for help. ● while performing rescue breaths, be alert to any signs of life such as movement or coughing. ● if the baby or child is unresponsive and breathing normally, maintain an open airway. local adaptation ● in contexts that do not have an ems "
+      },
+      {
+        "chunk_id": "c8edb8ae-fc47-570b-a157-ebe49b57b48d",
+        "page": 189,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● 15 : 2 is appropriate for two rescuers and 30 : 2 for a single rescuer is recommended, although some recommendations require specific training to apply the 15 : 2 ratio. ● it is reasonable to perform compression - only cpr if the first aid provider is unable or unwilling to give ventilations. ● so"
+      },
+      {
+        "chunk_id": "5efeec82-67ab-59cb-9251-0c9441e9318d",
+        "page": 189,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 97,
+        "text_preview": "● consult local regulators to consider differences in regulation and liability protection for first aid providers. ● in some countries, specifically those with a high rate of tuberculosis, rescue breaths may be discouraged. teach first aid providers chest compression - only cpr ( or bag - valve - ma"
+      },
+      {
+        "chunk_id": "4595a0c0-2afc-5b2a-be91-c7e3d75e7073",
+        "page": 190,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 477,
+        "text_preview": "● be familiar with local culture, resources and local expectations of healthcare ahead of developing an education programme and contextualize it accordingly ( anderson & taira, 2018 ). ● programme designers could define within programmes two or five initial rescue breaths to be given, depending on w"
+      },
+      {
+        "chunk_id": "a417fbf0-8987-504b-a498-07c60a161ae4",
+        "page": 190,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 141,
+        "text_preview": "gesicki & longmore, 2019 ). ● help learners understand the desired outcomes of cpr : to get oxygen into the lungs ( rescue breaths ), to pump blood around the body ( chest compressions ), and to keep the brain and vital organs functioning until defibrillation can take place. ● emphasize that learner"
+      },
+      {
+        "chunk_id": "2fd34776-085c-5288-8d87-9a4776e25b5c",
+        "page": 191,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● highlight that the decision to start cpr should be immediate and without delay. time is critical to a positive outcome. emphasize that rapid and continuous compressions are also critical for a positive outcome. ● learners can gain knowledge and some basic skills through self - directed learning, w"
+      },
+      {
+        "chunk_id": "2ec41a6f-abff-527c-87e5-4efe507aebba",
+        "page": 191,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 164,
+        "text_preview": "ilcor pediatric life support task force for the 2025 consensus on cardiopulmonary resuscitation and emergency cardiovascular care science with treatment recommendations ( katzenschlager et al., 2024 ). the 2010 ilcor evidence summary on pulse checks versus no pulse checks found significant limitatio"
+      },
+      {
+        "chunk_id": "db989ef4-551d-5038-94df-b7e84ee027c2",
+        "page": 192,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "the 2020 ilcor update did not identify new studies regarding the accuracy of pulse checks compared to assessments of signs of life. consequently, the 2010 treatment recommendation was upheld, which states that palpation of a pulse ( or its absence ) is not reliable as the sole determinant of cardiac"
+      },
+      {
+        "chunk_id": "42a943e9-6402-5820-b447-76a6f23778bf",
+        "page": 192,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 306,
+        "text_preview": "##onary resuscitation and emergency cardiovascular care science with treatment recommendations about commencing cpr in adults and children with compressions first ( 30 : 2 ) versus commencing cpr with ventilations first ( 2 : 30 ). the ilcor bls task force considers that both an a - b - c ( ventilat"
+      },
+      {
+        "chunk_id": "8d09ed8f-5993-57eb-9542-a582578b7997",
+        "page": 193,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "an ilcor evidence summary and a systematic review, both from 2019, explored the impact of dispatcher - assisted - cpr on the survival and neurological outcomes in babies after they experienced out - of - hospital cardiac arrest ( nikolaou et al., 2019 ; soar et al, 2019a ; soar et al., 2019b ) ). in"
+      },
+      {
+        "chunk_id": "1d9bb221-8d11-5c5f-a174-b108a788dcdf",
+        "page": 193,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 270,
+        "text_preview": "##s, small case series published before 2010 support the current favoured practice of the two - thumb encircling hand technique for chest compressions compared to the two - finger technique. the two - thumb encircling method produces higher blood pressure and can sustain a consistent quality of comp"
+      },
+      {
+        "chunk_id": "6a5057ad-b66a-54ed-8031-0eba9bfc8bfa",
+        "page": 194,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "with insufficient human data to identify an optimal compression - to - rescue - breath ratio for cpr in babies and children, and ease of teaching and retention, the same compression - to - rescue breath as for adults ( 30 : 2 ) is proposed. chest compression depth the scientific foundation for this "
+      },
+      {
+        "chunk_id": "029bcbc4-db0c-5519-b24f-2b5113b5c2a5",
+        "page": 194,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 199,
+        "text_preview": "compression rate of 100 - 120 / min. rates of 120 - 140 / min or greater than 140 / min made no difference to survival with a favourable neurological outcome. in children who experienced cardiac arrest out - of - hospital, a compression rate of 100 - 120 / min, less than 100 / min, or more than 120 "
+      },
+      {
+        "chunk_id": "a50e7771-05fc-58b3-b99c-ab9132e7a319",
+        "page": 195,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 96,
+        "text_preview": "Chest compression recoil There were no studies reporting outcomes for chest compression recoil in baby or child cardiac arrest. Interactions between CPR parameters A 2020 ILCOR scoping review formed the basis of the interactions between CPR parameters (Considine et al., 2020). One study reported no "
+      }
+    ],
+    "infant_cpr": [
+      {
+        "chunk_id": "06dc54af-3de1-5b05-988e-00adf58fb4fc",
+        "page": 186,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Guidelines",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "unresponsive and abnormal breathing ( adolescent and adult ) immediately start rescue breaths and chest compressions and access emergency medical services ( ems ). if a baby or child is unresponsive with abnormal breathing ( e. g. taking irregular or noisy breaths, or has stopped breathing altogethe"
+      },
+      {
+        "chunk_id": "9afa3607-d7ad-5317-b647-8ce13da2b0c0",
+        "page": 186,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Guidelines",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 110,
+        "text_preview": "g. taking irregular or noisy breaths or has stopped breathing altogether ). * * ● lay providers should perform both rescue breaths and chest compressions for a baby or a child in cardiac arrest. if they are unable to provide rescue breaths, they should at least perform chest compressions. * * ● for "
+      },
+      {
+        "chunk_id": "04cc4c66-5fe4-50c9-8f2a-f16e37d5bbe2",
+        "page": 187,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● for a child, chest compressions may be performed with one or two hands. for example, if the first aid provider is small or the child is large, the first aid provider may use two hands. * ● a compression - to - rescue - breath ratio of 30 : 2 ( 30 compressions and two rescue breaths ) may be used o"
+      },
+      {
+        "chunk_id": "a0f33a26-6cd4-5b3c-9d33-6cb954b8233b",
+        "page": 187,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 83,
+        "text_preview": "an abnormal colour. ● child : gently tap the child ’ s shoulders. speak loudly and clearly, asking a question such as, “ are you alright? ” if the baby or child does not respond or react : ● open their airway : for a baby, tilt their head slightly to a neutral position and lift their chin. for a chi"
+      },
+      {
+        "chunk_id": "fff26e80-5083-5846-8b00-7a1b3064581f",
+        "page": 188,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 479,
+        "text_preview": "● check for breathing : look, listen and feel for normal breathing for up to 10 seconds. look for chest or abdominal movement, listen for breathing sounds, and feel for breath on your cheek. if you have any doubt whether breathing is normal, take action as though it is not. first aid steps if the ba"
+      },
+      {
+        "chunk_id": "3271070f-6f66-51ba-9e74-456cefc0e09d",
+        "page": 188,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 229,
+        "text_preview": ", perform cpr for one minute before pausing to call for help. ● while performing rescue breaths, be alert to any signs of life such as movement or coughing. ● if the baby or child is unresponsive and breathing normally, maintain an open airway. local adaptation ● in contexts that do not have an ems "
+      },
+      {
+        "chunk_id": "c8edb8ae-fc47-570b-a157-ebe49b57b48d",
+        "page": 189,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● 15 : 2 is appropriate for two rescuers and 30 : 2 for a single rescuer is recommended, although some recommendations require specific training to apply the 15 : 2 ratio. ● it is reasonable to perform compression - only cpr if the first aid provider is unable or unwilling to give ventilations. ● so"
+      },
+      {
+        "chunk_id": "5efeec82-67ab-59cb-9251-0c9441e9318d",
+        "page": 189,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 97,
+        "text_preview": "● consult local regulators to consider differences in regulation and liability protection for first aid providers. ● in some countries, specifically those with a high rate of tuberculosis, rescue breaths may be discouraged. teach first aid providers chest compression - only cpr ( or bag - valve - ma"
+      },
+      {
+        "chunk_id": "4595a0c0-2afc-5b2a-be91-c7e3d75e7073",
+        "page": 190,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 477,
+        "text_preview": "● be familiar with local culture, resources and local expectations of healthcare ahead of developing an education programme and contextualize it accordingly ( anderson & taira, 2018 ). ● programme designers could define within programmes two or five initial rescue breaths to be given, depending on w"
+      },
+      {
+        "chunk_id": "a417fbf0-8987-504b-a498-07c60a161ae4",
+        "page": 190,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 141,
+        "text_preview": "gesicki & longmore, 2019 ). ● help learners understand the desired outcomes of cpr : to get oxygen into the lungs ( rescue breaths ), to pump blood around the body ( chest compressions ), and to keep the brain and vital organs functioning until defibrillation can take place. ● emphasize that learner"
+      },
+      {
+        "chunk_id": "2fd34776-085c-5288-8d87-9a4776e25b5c",
+        "page": 191,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "● highlight that the decision to start cpr should be immediate and without delay. time is critical to a positive outcome. emphasize that rapid and continuous compressions are also critical for a positive outcome. ● learners can gain knowledge and some basic skills through self - directed learning, w"
+      },
+      {
+        "chunk_id": "2ec41a6f-abff-527c-87e5-4efe507aebba",
+        "page": 191,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 164,
+        "text_preview": "ilcor pediatric life support task force for the 2025 consensus on cardiopulmonary resuscitation and emergency cardiovascular care science with treatment recommendations ( katzenschlager et al., 2024 ). the 2010 ilcor evidence summary on pulse checks versus no pulse checks found significant limitatio"
+      },
+      {
+        "chunk_id": "db989ef4-551d-5038-94df-b7e84ee027c2",
+        "page": 192,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "the 2020 ilcor update did not identify new studies regarding the accuracy of pulse checks compared to assessments of signs of life. consequently, the 2010 treatment recommendation was upheld, which states that palpation of a pulse ( or its absence ) is not reliable as the sole determinant of cardiac"
+      },
+      {
+        "chunk_id": "42a943e9-6402-5820-b447-76a6f23778bf",
+        "page": 192,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 306,
+        "text_preview": "##onary resuscitation and emergency cardiovascular care science with treatment recommendations about commencing cpr in adults and children with compressions first ( 30 : 2 ) versus commencing cpr with ventilations first ( 2 : 30 ). the ilcor bls task force considers that both an a - b - c ( ventilat"
+      },
+      {
+        "chunk_id": "8d09ed8f-5993-57eb-9542-a582578b7997",
+        "page": 193,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "an ilcor evidence summary and a systematic review, both from 2019, explored the impact of dispatcher - assisted - cpr on the survival and neurological outcomes in babies after they experienced out - of - hospital cardiac arrest ( nikolaou et al., 2019 ; soar et al, 2019a ; soar et al., 2019b ) ). in"
+      },
+      {
+        "chunk_id": "1d9bb221-8d11-5c5f-a174-b108a788dcdf",
+        "page": 193,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 270,
+        "text_preview": "##s, small case series published before 2010 support the current favoured practice of the two - thumb encircling hand technique for chest compressions compared to the two - finger technique. the two - thumb encircling method produces higher blood pressure and can sustain a consistent quality of comp"
+      },
+      {
+        "chunk_id": "6a5057ad-b66a-54ed-8031-0eba9bfc8bfa",
+        "page": 194,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "with insufficient human data to identify an optimal compression - to - rescue - breath ratio for cpr in babies and children, and ease of teaching and retention, the same compression - to - rescue breath as for adults ( 30 : 2 ) is proposed. chest compression depth the scientific foundation for this "
+      },
+      {
+        "chunk_id": "029bcbc4-db0c-5519-b24f-2b5113b5c2a5",
+        "page": 194,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 199,
+        "text_preview": "compression rate of 100 - 120 / min. rates of 120 - 140 / min or greater than 140 / min made no difference to survival with a favourable neurological outcome. in children who experienced cardiac arrest out - of - hospital, a compression rate of 100 - 120 / min, less than 100 / min, or more than 120 "
+      },
+      {
+        "chunk_id": "a50e7771-05fc-58b3-b99c-ab9132e7a319",
+        "page": 195,
+        "section": "Unresponsive and abnormal breathing (baby and child)",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 96,
+        "text_preview": "Chest compression recoil There were no studies reporting outcomes for chest compression recoil in baby or child cardiac arrest. Interactions between CPR parameters A 2020 ILCOR scoping review formed the basis of the interactions between CPR parameters (Considine et al., 2020). One study reported no "
+      }
+    ],
+    "drowning": [
+      {
+        "chunk_id": "c8779876-287d-5c3a-b58b-abd1c9b1ad56",
+        "page": 215,
+        "section": "Drowning",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "provide flotation and get the person out of the water as soon as possible so you can support their breathing. drowning is the process of experiencing breathing difficulties due to being under or in a liquid, such as water. drowning results in a lack of oxygen reaching vital organs such as the brain "
+      },
+      {
+        "chunk_id": "238d55fb-b4f3-5cd2-96c5-3612f2035894",
+        "page": 215,
+        "section": "Drowning",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 111,
+        "text_preview": "has been dried. first aid providers should perform continuous cpr until the device begins to analyse and then restart cpr after analysis. * ● in - water resuscitation ( consisting of early rescue breaths and airway management ) is not recommended for first aid providers. in - water resuscitation sho"
+      },
+      {
+        "chunk_id": "d9278819-6558-5d09-9877-9d9d2a0a9d49",
+        "page": 216,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● an attempted rescue by first aid providers should be made without entering the water, either from land or a boat, by reaching with something rigid ( e. g. a pole or tree branch ), or by throwing a rope or buoyant object. providers should not touch an actively drowning person because of the risk of"
+      },
+      {
+        "chunk_id": "4963d322-8dfe-563b-85e5-3616c6193c90",
+        "page": 216,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 101,
+        "text_preview": "use it effectively. ● swimming courses should include all domains of the “ drowning chain of survival ” to improve water competencies. first aid for drowning incidents is often linked to demanding rescues, which endanger the life of the first aid provider. it is important to act quickly to help the "
+      },
+      {
+        "chunk_id": "571b3a72-90b4-5699-b0ca-28fa735f902f",
+        "page": 217,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "prevent drowning the following measures can be adapted locally to reduce risk factors or strengthen protective factors related to drowning. ● advocate for people to install barriers to control access to water ( world health organization, 2017, 2024d ). ● become competent in and around water and advo"
+      },
+      {
+        "chunk_id": "23d34a75-f2d5-5774-bd96-a95f2633952f",
+        "page": 217,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 157,
+        "text_preview": "safe boating, shipping and ferry regulations are set and enforced ( world health organization, 2017 ; world health organization, 2024 ). strategies ● strengthen public awareness of drowning through strategic communications ( world health organization, 2017 ; world health organization, 2024 ). ● prom"
+      },
+      {
+        "chunk_id": "d2ff6c30-7b4f-530a-9062-e269e9ffcaea",
+        "page": 218,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "recognize distress the first aid provider should recognize and interrupt the drowning process as soon as possible. often the drowning person experiences a triggering incident, then loses control of their ability to breathe or move in the water. they may struggle and then submerge and breathe in wate"
+      },
+      {
+        "chunk_id": "2d12ac8f-e1f4-5721-9001-0f3b0f25f049",
+        "page": 218,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 142,
+        "text_preview": "danger of drowning that can cause death ( franklin & pearn, 2010 ). their primary focus should be on maintaining their own safety. flotation can be provided by reaching out to the person with an object ( e. g. a pole, tree branch, or towel ) or by throwing something that floats ( e. g. a buoy, float"
+      },
+      {
+        "chunk_id": "14545a4f-561d-5bda-a167-9042742e60c3",
+        "page": 219,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "remove from the water the best way to remove a person will depend on the situation including the condition of the person needing rescue, available equipment, type and accessibility of the water body and availability of other bystanders. the first aid provider could pull the person to land or a boat "
+      },
+      {
+        "chunk_id": "cb2f5707-5a23-59ed-b78c-202dc7a431a6",
+        "page": 219,
+        "section": "Drowning",
+        "subsection": "Drowning chain of survival",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 112,
+        "text_preview": "person is experiencing breathing difficulties or coughing a lot, access medical care. unresponsive and breathing normally 1. move the person onto their side in a recovery position ( or into a neutral position if it is a baby ) to maintain an open airway and help fluids drain. a baby can be held in t"
+      },
+      {
+        "chunk_id": "7407f41d-331b-5189-921a-7f1fb781b5b4",
+        "page": 220,
+        "section": "Drowning",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "4. monitor the person closely as their condition may deteriorate rapidly. the person may vomit or their breathing may worsen. unresponsive and abnormal breathing in this context, examples of unresponsive and abnormal breathing include taking irregular or noisy breaths, or the person has stopped brea"
+      },
+      {
+        "chunk_id": "c4cadfc0-37d5-519f-89d5-8f402cedc097",
+        "page": 220,
+        "section": "Drowning",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 164,
+        "text_preview": "or an inadequate number of supervisors or lifeguards if near water. evaluate the plan after the session. ● using a mixture of both context - based learning ( on a beach, poolside, lakeside, etc. ) and more formal learning environments ( online, a classroom, etc. ) can be useful and complementary, al"
+      },
+      {
+        "chunk_id": "ecdf8662-d756-5633-bb1c-7f32991f9220",
+        "page": 221,
+        "section": "Drowning",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● prepare adaptable education sessions that can accommodate sudden changes in weather and water conditions. teach learners to be aware of changing weather conditions, including fast moving or changing tides, and how to recognize and respond urgently to such changes to avoid increased risk of drownin"
+      },
+      {
+        "chunk_id": "d21c4d6e-45e4-5761-9fb4-d63103f0f655",
+        "page": 221,
+        "section": "Drowning",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 130,
+        "text_preview": "educators who can culturally identify with learners as this may make education more effective. ● use hands - on ( experiential ) learning when and where safe to do so. give active opportunities to learners to practise how to develop competencies such as throwing a flotation aid. ● discuss and assess"
+      },
+      {
+        "chunk_id": "6a4dd5c8-cdbb-57fe-bbd2-49c21d71c88b",
+        "page": 222,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "that can lead to death. the rescue should be provided at the lowest risk to the first aid provider. flotation is essential to any water rescue. ● practise safely throwing floatation devices ( such as life jackets ) or using locally available objects such as long tree branches to pull a person to sho"
+      },
+      {
+        "chunk_id": "215019cb-b84c-509b-b1e0-5c407ac4cc83",
+        "page": 222,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 102,
+        "text_preview": "traumatic event. systematic reviews recognition of drowning by a lay person a systematic review on the recognition of drowning, including the visual cues or signs a lay person can use to identify a drowning person, was conducted and 23 studies were identified ( pascual - gomez & petrass, 2020 ). the"
+      },
+      {
+        "chunk_id": "dca880cf-9e7e-50ea-968d-e6bf75a6cd4f",
+        "page": 223,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "one study found that lifeguards are commonly taught to look for a specific set of behaviours that are considered to show drowning or distress, including splashing, frequent submersion, changes in body position, impairment of swimming effectiveness and a lack of progress through the water. another st"
+      },
+      {
+        "chunk_id": "7dd32720-7314-5648-93b8-240f682e9434",
+        "page": 223,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 221,
+        "text_preview": "committee on resuscitation ( ilcor ) basic life support task force, in collaboration with drowning researchers from around the world, carried out a scoping review on resuscitation and emergency care in drowning ( bierens et al., 2021 ). this was followed by a systematic review in 2023 ( bierens et a"
+      },
+      {
+        "chunk_id": "291afca6-2e78-5f0d-9fa2-c3974165278e",
+        "page": 224,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "furthermore, evidence regarding oxygen administration before arrival at the hospital ( 7 ) was analysed. this intervention is intended for trained responders. bystander cpr the scoping review by bierens et al. ( 2021 ) included 65 studies, and identified 19 observational studies that discussed bysta"
+      },
+      {
+        "chunk_id": "dde6ed27-e00e-58db-b8e5-0141b7c58d49",
+        "page": 224,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 242,
+        "text_preview": "##quin. some trained lifeguards and lay people were unable to complete the rescue. ilcor found that the use of ventilation adjuncts by well - trained lifeguards might facilitate in - water resuscitation. neither a systematic review from 2023 ( bierens et al. ), nor an ilcor evidence update conducted"
+      },
+      {
+        "chunk_id": "b44dd5ed-8962-5175-ad97-71a01a0216da",
+        "page": 225,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "resuscitation was affected by the boat speed and the sea conditions with ventilations more affected than chest compressions. one simulation study showed that defibrillator use on rigid inflatable rescue boats on calm water was feasible. in the ilcor systematic review in 2023 ( bierens et al., 2023 )"
+      },
+      {
+        "chunk_id": "5b27b0ba-cbf7-5af9-be04-2c19a5dfcd51",
+        "page": 225,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 267,
+        "text_preview": "( ventilation and compression ) during the resuscitation of patients with cardiac arrest following drowning. both studies compared the impact of both strategies on the return of spontaneous circulation ( rosc ) and a favorable neurological outcome. the results indicate that standard cpr leads to bet"
+      },
+      {
+        "chunk_id": "57a1ea66-f251-5a38-83d7-464a72bcb4c0",
+        "page": 226,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "study with lifeguards reported the mean time from arrival to defibrillation was 62 seconds. there was one case of inappropriate shock delivered to a person in an asystole in one study, with no obvious consequences. there were no adverse events identified in any of the studies listed. a systematic re"
+      },
+      {
+        "chunk_id": "7f612f2e-2604-5695-ae1e-6f7a97b3c537",
+        "page": 226,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 152,
+        "text_preview": "reflected on the sentiment of “ rescuer altruism ” in a lay person or bystander when a person needs rescue from the water ; they will initiate rescue despite the danger to themselves. lay rescuer techniques in drowning incidents a scoping review ( barcala - furelos et al., 2021 ) to identify the saf"
+      },
+      {
+        "chunk_id": "95a93510-5ee3-5e2f-a3b6-932d63a63377",
+        "page": 227,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "the review stated that the safest technique for a lay rescuer is the first option : to attempt a non - contact rescue using a pole, rope or flotation equipment without entering the water. despite the recommendation that an untrained person should not enter the water to rescue a drowning person, the "
+      },
+      {
+        "chunk_id": "ee859fc2-bd07-57ee-bd37-cb84e774f925",
+        "page": 227,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 239,
+        "text_preview": "##sive person who is breathing szpilman ( 2012 ) recommends placing the breathing person on their side in the recovery position, with their head positioned to allow free drainage of fluids. the position should be stable, without pressure on the chest. spinal injury in instances of drowning a person "
+      },
+      {
+        "chunk_id": "c15fb68e-8417-5121-a57b-f2ad0fd2a157",
+        "page": 228,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "education review prevention of drowning a paper by denny et al. ( 2019 ) summarized factors that contribute to the incidence of drowning in the us and then made recommendations to prevent drowning. these strategies to prevent drowning are particularly relevant to education and advocacy. factors that"
+      },
+      {
+        "chunk_id": "54dfad50-581e-5ba1-b4f9-ef76badf70d1",
+        "page": 228,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 195,
+        "text_preview": "in low - and middle - income countries ( de buck et al., 2021 ), and one on basic swimming and water safety skills training for drowning prevention in children, a review that was recently updated ( criel et al., 2025 ). lifeline rescues pearn and franklin ( 2009 ) carried out a study with 25 volunte"
+      },
+      {
+        "chunk_id": "2cedf3bd-3c31-5528-b97e-050b5c8694b9",
+        "page": 229,
+        "section": "Drowning",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 358,
+        "text_preview": "The study highlighted the importance of the safety of the rescuer and the use of non-contact rescue to maintain this. However, it emphasized that to be successful in non-contact rescues, people need training and practice in throwing a lifeline or buoy. Pearn and Franklin implied that a person’s firs"
+      }
+    ],
+    "choking": [
+      {
+        "chunk_id": "25dfc0fd-055b-5a43-8bf7-a9f3c9d7c689",
+        "page": 238,
+        "section": "Choking",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 453,
+        "text_preview": "Dislodge the obstruction in the person’s throat so they can breathe. Choking occurs when the airway is partially or completely blocked by a foreign body, such as a piece of food or an object (a magnet or small toy). Choking is also referred to as a foreign body airway obstruction and is a common cau"
+      },
+      {
+        "chunk_id": "c63c6ac9-a5cb-59db-a537-94b43666a3ab",
+        "page": 239,
+        "section": "Choking",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 408,
+        "text_preview": "●​ In infants who are choking, chest compressions with thumbs/hands in a circle, two fingers or the palm of one hand are equally effective. ●​ An unresponsive baby should receive a combination of rescue breaths and chest compressions to clear the obstruction from the airway. ●​ Chest thrusts may be "
+      },
+      {
+        "chunk_id": "d506b1e7-5300-5d90-be71-4b295650037b",
+        "page": 240,
+        "section": "Choking",
+        "subsection": "Babies",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 400,
+        "text_preview": "First aid steps Partial airway obstruction 1.​ Encourage the person to cough to clear the blockage. 2.​ Monitor the person until they improve, as it could develop into a complete airway obstruction. Complete airway obstruction 1.​ If the person cannot cough, speak or breathe, give up to five firm bl"
+      },
+      {
+        "chunk_id": "9bb10ff8-163f-55d0-92f7-1f8316cd24bb",
+        "page": 241,
+        "section": "Choking",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "if the baby becomes unresponsive, start standard cpr. only remove solid material in the airway with your fingers if you can see it. do not blindly sweep the mouth with your fingers. access help ● in the case of complete airway obstruction, always access ems. the person may have internal injuries fro"
+      },
+      {
+        "chunk_id": "0db5ed3f-3e43-569a-923a-d28450287135",
+        "page": 241,
+        "section": "Choking",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 59,
+        "text_preview": "##way obstruction frequently when they are learning to eat solids. while usually not serious, the experience can be very distressing for caregivers. include an opportunity for caregivers to share their fears and their experiences as a way of building confidence to help babies effectively. first aid "
+      },
+      {
+        "chunk_id": "82141c42-9a6a-5038-b83b-3ed0eb8048dd",
+        "page": 242,
+        "section": "Choking",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● learning to give back blows can be challenging as it is not possible to practise this on another person for fear of hurting them. stress that a gentle slap will not expel the object stuck in someone ’ s throat ; force is needed to dislodge the object, even if this might hurt the person. ● if the l"
+      },
+      {
+        "chunk_id": "52945969-5625-5c4c-9e89-5277c9f605e8",
+        "page": 242,
+        "section": "Choking",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 184,
+        "text_preview": "##cilitation tools ● use videos or demonstrations to help learners understand how to do back blows, chest thrusts or abdominal thrusts. emphasize that while these actions may seem aggressive, they could save the person ’ s life. explain that learners should adapt the force of their actions depending"
+      },
+      {
+        "chunk_id": "8c2c349f-10e4-5d5d-8a74-f94718345022",
+        "page": 243,
+        "section": "Choking",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "them to breathe again. see unresponsive and abnormal breathing adolescent and adult or baby and child. the international liaison committee on resuscitation ( ilcor ) conducted a systematic review on foreign body airway obstruction ( fbao ) in 2020 ( olasveengen et al., 2020a ; olasveengen et al., 20"
+      },
+      {
+        "chunk_id": "b8d76c6b-33f3-5dd2-b536-c6722736d81a",
+        "page": 243,
+        "section": "Choking",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 182,
+        "text_preview": "to date of bystander interventions and supports beginning with back blows. abdominal thrusts in 2020, multiple case series reported successful relief of fbao, but a substantial number of reports described associated injuries or complications. the 2025 evidence update did not materially change this b"
+      },
+      {
+        "chunk_id": "4c53f197-5ab3-5db4-8da8-9591cfd7ed85",
+        "page": 244,
+        "section": "Choking",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 371,
+        "text_preview": "associated with harm and no demonstrated benefit. However, manual extraction of visible foreign bodies in the mouth may be considered. Foreign body airway obstruction removal by bystanders Both the 2020 review and the 2025 Evidence Update suggest that early bystander intervention is associated with "
+      }
+    ],
+    "severe_bleeding": [
+      {
+        "chunk_id": "05a05650-21e1-5420-aa93-ddff041dc410",
+        "page": 256,
+        "section": "Severe bleeding",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "apply direct pressure to the area to control the bleeding as quickly as possible. severe external bleeding is a life - threatening condition requiring urgent first aid. the human body relies on blood circulating around the body to deliver oxygen and glucose to organs and tissues such as the heart, b"
+      },
+      {
+        "chunk_id": "b8fc7478-32de-5950-937b-a56b5c6723b1",
+        "page": 256,
+        "section": "Severe bleeding",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 57,
+        "text_preview": "by putting on gloves or covering their hands ( e. g. with plastic bags, bandages or clothing ). ● first aid providers ( or the injured person, if able ) should apply direct manual compression rather than applying a bandage that wraps around the body part to apply even pressure 256 |"
+      },
+      {
+        "chunk_id": "36f2bebc-e466-5e94-bffb-d7f1313edb89",
+        "page": 257,
+        "section": "Severe bleeding",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 477,
+        "text_preview": "( also called a circumferential pressure dressing ) to a severe bleed. if bandages are available, they can be used to apply pressure. once severe bleeding has been controlled, a bandage may be applied to the wound. however, if a bandage is unavailable, clean materials such as clothes or towels may b"
+      },
+      {
+        "chunk_id": "1fddc7fd-63db-505b-99f8-5723d0115646",
+        "page": 257,
+        "section": "Severe bleeding",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 81,
+        "text_preview": "can add a second tourniquet above the first. 6. shock is likely to develop from significant bleeding. help the person into a comfortable position and keep them warm by wrapping them in clothing or blankets if necessary. if the injured person can apply pressure to their own wound, this can reduce the"
+      },
+      {
+        "chunk_id": "7ecfd1a4-43fe-5d91-9de4-6ab17412a7b4",
+        "page": 258,
+        "section": "Severe bleeding",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 478,
+        "text_preview": "If the injured person becomes unresponsive , open their airway and check for breathing after stopping the bleeding. SPECIAL CASES ●​ In situations of disaster or conflict , including war, terror attack or violent attack (such as shooting or stabbing), the safety and security of the first aid provide"
+      },
+      {
+        "chunk_id": "6ce76dfa-bff6-5601-bb77-d324bda0b996",
+        "page": 259,
+        "section": "Severe bleeding",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● check whether learners have a first aid kit, dressings or manufactured tourniquets in their homes, or whether they might be able to access them ( andrade et al., 2020 ). ● consider only including haemostatic dressings in training for more advanced first aid providers and in instances where learner"
+      },
+      {
+        "chunk_id": "4f5c3c26-4fa9-5695-a371-3e6509dd4f60",
+        "page": 259,
+        "section": "Severe bleeding",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 283,
+        "text_preview": ". once the flow of blood has been stopped using pressure, help learners to practise applying a bandage so that it is secure and maintains sufficient pressure. try bandaging different body parts. ● the topic of bleeding has many potential barriers that could reduce learners ’ intention to help, such "
+      },
+      {
+        "chunk_id": "df363151-8a63-5084-b032-daa8d5e1590c",
+        "page": 260,
+        "section": "Severe bleeding",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 479,
+        "text_preview": "tourniquets and haemostatic dressings ● if teaching learners about tourniquets, train them on how and when to use them for safe and effective use. tourniquets are powerful tools for bleeding control but can also cause harm if used incorrectly. emphasize that tourniquets should only be used when dire"
+      },
+      {
+        "chunk_id": "45d541bf-9fca-5af8-96c3-b4488b94759d",
+        "page": 260,
+        "section": "Severe bleeding",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 208,
+        "text_preview": "using images and the questions : ■ what do you think has happened here? ■ how badly is this person bleeding? ■ what happens when someone loses a lot of blood? ■ how do they look? ■ how do you think they might be feeling or might behave? ■ what do you think will happen next? facilitators can use this"
+      },
+      {
+        "chunk_id": "bf74524b-07ff-5fab-9b8b-a2d9b44616c2",
+        "page": 261,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "to look less like a bottle. then an object ( such as a nail or knife ) could be pushed into it to simulate a penetrating object. with someone else squashing the bottle ( to simulate the blood pressure and cause the “ wound ” to bleed ), learners could practise how to apply pressure, how to stabilize"
+      },
+      {
+        "chunk_id": "d0116e5e-229a-56dd-90a1-988f1575a8d0",
+        "page": 261,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 204,
+        "text_preview": "ice or something cold may be beneficial for a minor or a closed bleeding injury, such as bruising or a haematoma. systematic reviews the international liaison committee on resuscitation ( ilcor ) conducted several systematic reviews on multiple interventions for the control of life - threatening ext"
+      },
+      {
+        "chunk_id": "82032a98-8d84-5069-ae03-289186c75f6f",
+        "page": 262,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "pressure. in contrast, one in - hospital cohort study showed a shorter time to haemostasis with the use of a mechanical clamp. for the outcome of cessation of bleeding, one in - hospital randomized controlled trial showed the benefit of a combined clamp and manual compression compared to pneumatic c"
+      },
+      {
+        "chunk_id": "858ef410-b22e-56a6-9908-aa0a5748d8ae",
+        "page": 262,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 252,
+        "text_preview": "was found, but there was a significant all - cause mortality risk reduction. however, in this study, the types and locations of wounds were not reported, and it is unknown if the injuries were comparable. for the outcomes of complications or adverse effects and time to haemostasis, no studies were i"
+      },
+      {
+        "chunk_id": "de8ec73f-ea70-5ff0-9728-bcb502302712",
+        "page": 263,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "provided information about the feasibility of the use of windlass - style manufactured tourniquets compared with other designs of manufactured tourniquets. in 2021, ilcor performed a systematic review of the use of paediatric tourniquet types. this review identified two cohort studies using a manufa"
+      },
+      {
+        "chunk_id": "3cf86737-6d2e-5ed4-915a-a0624e77df5d",
+        "page": 263,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 277,
+        "text_preview": "identified. the evidence is of low to very low certainty. three in - hospital civilian randomized controlled trials compared one type of haemostatic dressing to other types, but a difference in time to haemostasis ( moderate - certainty evidence ), all - cause mortality ( very low - certainty eviden"
+      },
+      {
+        "chunk_id": "2139be22-839d-51cf-8f36-1df8b6ba8abf",
+        "page": 264,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "education review several additional papers were found through the educational literature search. included below are papers which had specific educational considerations for learners on this topic. andrade et al. ( 2020 ) show the additional confidence learners gain by having access to bleeding contr"
+      },
+      {
+        "chunk_id": "c4de9e00-e1bc-5c0b-851f-d7184aa00723",
+        "page": 264,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 313,
+        "text_preview": "emergencies or large - scale disasters. goolsby et al. ( 2019 ) identified which haemostatic dressings first aid providers might best be trained in. they tested whether first aid providers could apply haemostatic dressings, and which they could use most successfully. 360 people participated in a ran"
+      },
+      {
+        "chunk_id": "ac83c45b-7aac-5555-b254-3949a65d862b",
+        "page": 265,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "was randomized to one of the postures and asked to apply force to a standardized haemorrhage control trainer with electronic feedback ( z - medica ), set to record a minimum pressure of 3 - psi ( 155 mmhg ) for a three - minute time period. when using bent arms, participants provided pressure at or "
+      },
+      {
+        "chunk_id": "ab3eb884-8211-5f0b-a500-607cb073ea7f",
+        "page": 265,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 352,
+        "text_preview": "were used for 73 people and 62 haemostatic dressings were applied to 52 people. seven people required both interventions. mean tourniquet time was 27 minutes, with 98. 7 % success. haemostatic bandage application had a 95 % success rate. training for both interventions was computer - based and hands"
+      },
+      {
+        "chunk_id": "b4e57056-1cdc-5e6f-abed-433db9ad45b9",
+        "page": 266,
+        "section": "Severe bleeding",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 223,
+        "text_preview": "(PVC) or wooden rods to act as a windlass. Improvised tourniquets were found to fail in a number of cases due to breakage of the windlass (70%) when using a plastic windlass, or the leather belt strap snapping (almost 45.8% of the cases) where a wooden windlass and belt were used together. For the “"
+      }
+    ],
+    "burns": [
+      {
+        "chunk_id": "d4a029ec-7ed9-56d6-ac0f-1887116dc87e",
+        "page": 288,
+        "section": "Burns",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "cool thermal burns with running water for at least 10 minutes, ideally 20 minutes. four of the main causes of burns are heat ( fire, steam ), chemicals ( acid ), radiation ( radioactive materials, the sun, sunlamps ) and electricity. mild burns in adults generally do not require medical care ; howev"
+      },
+      {
+        "chunk_id": "1ec15451-35d5-5a46-83ff-1cb713631407",
+        "page": 288,
+        "section": "Burns",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 53,
+        "text_preview": "cover a pot of hot oil. ● the first aid provider should avoid direct contact with any chemical substances. ● if rinsing a chemical substance from the skin, the first aid provider should take care that any diluted substance does not harm healthy tissue. 288 |"
+      },
+      {
+        "chunk_id": "a905c009-2278-5c6f-b43a-19e3d8f23d3c",
+        "page": 289,
+        "section": "Burns",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● potable ( clean ) water should be used to rinse out eyes that have had contact with a chemical substance. ● if a chemical substance was ingested, do not make any attempt to dilute it. access the poison control centre, emergency medical services ( ems ) or local equivalent. see poisoning. ● if cold"
+      },
+      {
+        "chunk_id": "0b24a76f-45fe-5c92-bbc9-fb2167831870",
+        "page": 289,
+        "section": "Burns",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 189,
+        "text_preview": "as the cooking area, to limit the spread of fire and potential harm. ● cover skin with long clothing, sunscreen ( spf 30 or more ) or zinc oxide when in the sun. ● avoid long periods in the sun. choose a time of day to be outside when there is more shade. ● wear protective equipment ( e. g. gloves )"
+      },
+      {
+        "chunk_id": "1ca612e4-8815-59e7-82f4-ec4db8bc80e8",
+        "page": 290,
+        "section": "Burns",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● sunburn can occur quite quickly or over a longer period. the person may not notice they are getting sunburned until they see a change in their skin colour or realize the area is painful. ● note the age of the person and the location of the burn, as these will impact the severity of the burn. ● be "
+      },
+      {
+        "chunk_id": "8e94fe39-ee4d-5369-9382-b7fc2e5f90bf",
+        "page": 290,
+        "section": "Burns",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 148,
+        "text_preview": "them to lie down and keep them warm. if possible, prevent the burn from coming into contact with the ground to keep the burn clean. local adaptation ● if there is no running water available, use alternative cool liquids ( juice, milk ) to cool the burn. ● if water or other liquid is in short supply,"
+      },
+      {
+        "chunk_id": "c4e16634-e4ae-58b9-8d8b-fe00dd479b32",
+        "page": 291,
+        "section": "Burns",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "chemical burn to eye ● in the case of a chemical burn to the eye, immediately rinse the eye with sterile saline eye wash devices or clean running water. if only one eye is injured, be careful not to contaminate the other eye when rinsing. ● remove any contact lenses during the rinse. ● when rinsing "
+      },
+      {
+        "chunk_id": "58a94713-f84b-56c8-9299-fd789d8eda0b",
+        "page": 291,
+        "section": "Burns",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 128,
+        "text_preview": ", those who are in remote or resource - limited settings ( such as wilderness ) will need to develop critical thinking skills to make use of their surroundings to treat a burn ( bitter & erickson, 2016 ). ● developing contextual education that considers the local environments in which learners live "
+      },
+      {
+        "chunk_id": "44ff0325-233d-5c03-9f1a-3dc4d8e6875f",
+        "page": 292,
+        "section": "Burns",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● the first aid treatment of burns varies across communities and, in some cases, is influenced by strong cultural traditions. acknowledge these traditions and explore the different types of local treatments with learners. be careful not to dismiss local remedies for which there is no evidence. build"
+      },
+      {
+        "chunk_id": "dd5556d1-587b-5cb7-9d0e-064eb105fe6b",
+        "page": 292,
+        "section": "Burns",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 141,
+        "text_preview": "sustained time ( 10 minutes minimum ). ● explore how burns look on different skin types and colours. ● provide learners with time to practise making the person comfortable while cooling their burn. while the recommended time to cool a burn is specific, this may present a challenge if the person does"
+      },
+      {
+        "chunk_id": "e2fda9d1-64bf-5246-a49b-6cd74baf79ad",
+        "page": 293,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "learning connections ● hypothermia and shock are both conditions that might develop following a burn. systematic reviews the scientific foundation for this section is based on a 2015 evidence review and 2020 scoping review from the international liaison committee on resuscitation ( ilcor ) first aid"
+      },
+      {
+        "chunk_id": "0a43c513-5c55-50f4-a481-1b1306c6efc4",
+        "page": 293,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 218,
+        "text_preview": "cannot be recommended at this time. ice a centre of evidence - based practice ( cebap ) evidence summary revealed there is limited evidence from one observational study, either in favour of using ice or of no treatment. a statistically significant decrease in the need for grafts, scar management, da"
+      },
+      {
+        "chunk_id": "343d411b-0f6e-5778-a9c9-80041b89705b",
+        "page": 294,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "a blister. evidence is of low certainty and results cannot be considered precise due to limited sample size, the low number of events and lack of data. the updated evidence summary did not identify any new studies. burn dressings a scoping review conducted by ilcor in 2020 identified no studies on b"
+      },
+      {
+        "chunk_id": "67c253c3-9beb-537c-9ab2-affbca64ac78",
+        "page": 294,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 286,
+        "text_preview": "that honey resulted in a statistically significant decrease in time to complete healing, mean time to healing and persistent infection compared to potato peelings. a statistically significant decrease in adverse events was not demonstrated when using honey compared to potato peelings. evidence is of"
+      },
+      {
+        "chunk_id": "0fa63dfc-eebb-56ee-ab33-21edff91b089",
+        "page": 295,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "significant decrease in discomfort score, dressing removal pain score, intake of pain medication and time to complete healing, and an increase in ease of dressing removal and satisfaction with dressing method, compared to using ordinary gauze dressings. in another study, it was shown that banana lea"
+      },
+      {
+        "chunk_id": "e6cbebe6-9782-5044-be5e-e08c051d49c4",
+        "page": 295,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 252,
+        "text_preview": "##ization could not be demonstrated when comparing plasticized polyvinylchloride film ( clingfilm ) with burnaid hydrogel. this suggests that clingfilm may be as effective as hydrogel dressings for the temporary coverage of burn wounds until specialized care is available. however, the certainty of t"
+      },
+      {
+        "chunk_id": "585cd92b-dee0-5f71-a75c-a5d0c48dfb25",
+        "page": 296,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "a second cebap evidence summary revealed that there is limited evidence from three observational studies in favour of immediate irrigation of the burned eye with tap water or diphoterine. it was shown that immediate irrigation ( with tap water ) resulted in a statistically significant decrease in th"
+      },
+      {
+        "chunk_id": "d536bec8-b360-5105-a3c3-948f8276ffbd",
+        "page": 296,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 181,
+        "text_preview": "low number of events and a lack of data. it was shown that aftersun lotion with 0. 1 % diclofenac resulted in a statistically significant reduction in erythema and pain, compared to a placebo gel ( kienzler et al., 2005 ; magnette et al., 2004 ). evidence is of moderate certainty and results cannot "
+      },
+      {
+        "chunk_id": "b2117ffc-2443-55fc-8401-3b411a1db4ae",
+        "page": 297,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● four studies on knowledge and awareness from alomar et al. ( 2016 ), ghosh and bharat ( 2000 ), graham et al. ( 2011 ) and wallace et al. ( 2013 ). language nurmatov et al. ( 2017 ) identified that awareness, knowledge and practice of burn first aid skills is low among caregivers worldwide ; many "
+      },
+      {
+        "chunk_id": "b24b3298-0202-55dc-8a44-3e1219618d36",
+        "page": 297,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 180,
+        "text_preview": "14. 3 % of people received the recommended form of care ( application of running water ). the study also found that 17. 5 % of people received nothing for their burns. the study highlighted that first aid providers are very aware that burns must be cooled ; however, there is still a great need to co"
+      },
+      {
+        "chunk_id": "a8857009-12a8-58e5-bb49-86b9762798e9",
+        "page": 298,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "ghosh and bharat ( 2000 ) conducted a review of a burns awareness strategy spanning several years in a steel - producing town in india. the study found that before the awareness strategy began, the majority ( 68. 5 % ) of patients admitted for burns were due to kitchen accidents, mostly of women and"
+      },
+      {
+        "chunk_id": "ef642b5e-3565-51dd-bd2a-f9dc0d885f40",
+        "page": 298,
+        "section": "Burns",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 114,
+        "text_preview": "the causes. the review identified a common thread of characteristics, such as seasons ( fewer fires or heating provisions in hotter climates ) and gender ( a higher instance for boys up to four years, and then a higher instance for girls as they are brought in to help in the kitchen ). it found that"
+      }
+    ],
+    "fractures": [
+      {
+        "chunk_id": "47c66f21-4957-5e9b-aafa-b8073207fccd",
+        "page": 301,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "keep the injury still to reduce pain. sprains and strains are considered minor injuries, while fractures can range from minor to major. while often not life - threatening, injuries to the extremities ( arms, legs, fingers or toes ) can lead to disabilities if left untreated. a fractured bone is ofte"
+      },
+      {
+        "chunk_id": "a69a36b3-7cbf-5db5-8ae7-19564fba304f",
+        "page": 301,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 67,
+        "text_preview": ". g. ice packs ) available. conversely, if going on a trip to a remote location, find out about local rescue organizations and practise immobilizing limbs before the trip. early recognition the person may have twisted a limb, fallen or taken a blow from an object. the person may have : first aid | 3"
+      },
+      {
+        "chunk_id": "35098618-6ec2-51cc-86f4-a80939452572",
+        "page": 302,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● deformity, swelling, haematoma or bruising at the site of the injury ● pain and or difficulty in moving the body part ● shortening, twisting or bending of the limb ● a broken bone or bone fragments sticking out of the skin ● the sound of a snap or a pop when the injury happened ● a sensation or so"
+      },
+      {
+        "chunk_id": "dfbfc739-ef95-5c4a-80e9-7bad12824de8",
+        "page": 302,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 78,
+        "text_preview": "the limb by splinting it in a way that limits pain, reduces chances for further injury and facilitates safe and quick transport. access help ● if you are in doubt whether the injury is a fracture, sprain or strain, access medical care. ● record the time of injury, as this information can be helpful "
+      },
+      {
+        "chunk_id": "0ed17173-adca-5445-984e-abbefa1fbba7",
+        "page": 303,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "recovery ● mobilization exercises can help with recovery from a sprain or strain ; however, avoid weight - bearing exercises as these could worsen the condition ( cebap review, 2015 ). context considerations ● ensure learners living in or visiting remote settings know how to contact local rescue org"
+      },
+      {
+        "chunk_id": "b503fdf3-ffff-57f6-81f2-a2eeee4fd22a",
+        "page": 303,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 152,
+        "text_preview": "you can stand on it or move on a limb, it must not be broken ” ( fractures often need an x - ray to confirm, and should not be walked on ). ● brainstorm as a group what you could use to improvise immobilization, such as a newspaper or wood for a splint or rolling your sweater up to support an arm. a"
+      },
+      {
+        "chunk_id": "92cc681a-dcdc-51ca-af04-3ef3a82bcc90",
+        "page": 304,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "facilitation tools ● use items found in the learning environment to make improvised splints. encourage learners to see what works best and what components are essential for a successful splint. ● use scenario - based learning to practise accessing medical care and how to minimize pain during transpo"
+      },
+      {
+        "chunk_id": "a5a5ed3f-a3a6-5ab0-a0b4-6de88220392d",
+        "page": 304,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 104,
+        "text_preview": ", pain, time to recovery or proportion of people showing recovery after two or 14 days. evidence is of very low certainty, and results cannot be considered precise due to low sample sizes, a low number of events, wide confidence intervals and a lack of data. when comparing different cooling duration"
+      },
+      {
+        "chunk_id": "23da5a9a-8516-516a-835b-a0e33a945ac8",
+        "page": 305,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 480,
+        "text_preview": "to cooling continuously for 20 minutes, but neither approach demonstrated a statistically significant decrease in pain and swelling, nor an increase in lower extremity function. cooling, compression, and elevation two randomized studies investigated the combined effect of cooling with compression an"
+      },
+      {
+        "chunk_id": "1b719ab6-75f0-5abb-9342-76eb2b79ec8c",
+        "page": 305,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 236,
+        "text_preview": "none of the trials reported a reduction of pain with the use of a compression bandage compared with no compressive bandage, a non - compressive bandage or a splint or brace. for the critical outcome, reduction of swelling or edema, very low - certainty evidence ( downgraded for risk of bias, indirec"
+      },
+      {
+        "chunk_id": "fa6a5257-e8a0-58ee-88d5-17976dc839db",
+        "page": 306,
+        "section": "Fractures, sprains and strains",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 146,
+        "text_preview": "ankle range of motion, and time to return to work or normal walking, stair climbing and full weight-bearing. For the important outcome of recovery time (measured by return to sports), very low-certainty evidence from one randomized trial enrolling 117 adults with ankle sprains was identified, showin"
+      }
+    ],
+    "spinal_injury": [
+      {
+        "chunk_id": "ab8ade4e-95fe-5162-962f-486c0595c6c4",
+        "page": 307,
+        "section": "Spinal injury",
+        "subsection": "Good practice points",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 401,
+        "text_preview": "Help the person to keep as still as possible to prevent further damage to their spine. Spinal injuries can be caused by falling or diving from a height, being crushed by machinery or a heavy object, or being involved in road traffic collisions or sporting accidents. Spinal injuries can result in dam"
+      },
+      {
+        "chunk_id": "e572a900-1fd1-5863-9b40-137fb0a62b61",
+        "page": 308,
+        "section": "Spinal injury",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 476,
+        "text_preview": "prevent and prepare ● promote and practise safe behaviours, such as wearing a seatbelt and using a headrest when travelling by car or wearing back protection when travelling by motorcycle or horse. ● players should not play sports if they experience spinal pain. ● junior sports coaches should consid"
+      },
+      {
+        "chunk_id": "28d4cf21-dd19-51f2-8ae2-0710fef50ff3",
+        "page": 308,
+        "section": "Spinal injury",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 65,
+        "text_preview": "injury. pelvic fracture first aid providers need specific training to recognize a pelvic fracture. pelvic fracture may be associated with spinal injury. a person with a pelvic fracture may : ● experience pain at the hip, pelvis, groin or even the knee. this gets worse when moving. 308 |"
+      },
+      {
+        "chunk_id": "90271851-66c4-563d-9f26-bb59f21674b4",
+        "page": 309,
+        "section": "Spinal injury",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● not be able to support their legs. sometimes, the foot ( on the side of the fracture ) is in an abnormal position. ● experience sensory disturbances and tingling sensations in the legs. ● no longer be able to pass urine. sometimes, there is a spontaneous loss of urine. in some cases, there is bloo"
+      },
+      {
+        "chunk_id": "9572ee3f-7cfe-5684-96fb-2a1860e2f8d4",
+        "page": 309,
+        "section": "Spinal injury",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 68,
+        "text_preview": "##vic fracture, do not “ rock ” or rotate the pelvis as this can restart or worsen bleeding. access help injuries to the spine may be difficult to confirm and difficult to manage in out - of - hospital settings. help should be sought as soon as possible if an injury to the spine is suspected. first "
+      },
+      {
+        "chunk_id": "7f7582f2-ad6c-5eb7-91f4-7d1cdb390eea",
+        "page": 310,
+        "section": "Spinal injury",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "context considerations ● knowing the mechanism of the injury is crucial to identifying a potential spinal injury. help learners practise identifying if incidents in relevant contexts may have involved an abnormal force to the body, resulting in a violent bending or twisting of the spine. ● equipment"
+      },
+      {
+        "chunk_id": "94c60ebb-cf7b-55bc-a4be-6624e0d0e739",
+        "page": 310,
+        "section": "Spinal injury",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 111,
+        "text_preview": "manual stabilization of the person with a suspected spinal injury is the most important action in order to limit unnecessary movement which might cause further damage. ● practise or demonstrate manual stabilization techniques with learners, with the injured person in different positions ( i. e. lyin"
+      }
+    ],
+    "shock": [
+      {
+        "chunk_id": "3c81fb33-d593-5af5-afd8-9b9e5e3d3da9",
+        "page": 388,
+        "section": "Shock",
+        "subsection": "Chain of survival behaviours",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 417,
+        "text_preview": "Identify the signs of shock and provide care to minimize stress on the body and support blood circulation to the brain and heart. A person experiences shock when their circulation system fails and major organs and tissues do not receive enough blood (and therefore, oxygen). A common cause of shock i"
+      },
+      {
+        "chunk_id": "3c89bc8f-59e5-5d70-82db-69843841b425",
+        "page": 389,
+        "section": "Shock",
+        "subsection": "Education considerations",
+        "scope": "clinical",
+        "contains_warning": false,
+        "token_count": 423,
+        "text_preview": "○​ If a person is losing a lot of blood, the first aid provider should apply pressure to the bleeding and keep the person warm. Observe for signs of shock. ○​ If the person is having a severe allergic reaction and has a known allergy requiring them to carry epinephrine or other medications, help the"
+      },
+      {
+        "chunk_id": "4226854c-91cb-52ac-9b4d-3f22c3e51f58",
+        "page": 390,
+        "section": "Shock",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 480,
+        "text_preview": "● because shock is always present with another condition, and clinically speaking, there are several different types of shock, learners may find the topic confusing which may reduce their confidence to act. try to keep the topic simple, emphasizing the common cause ( failure of getting oxygenated bl"
+      },
+      {
+        "chunk_id": "ad91c05c-fb7d-5a5e-b4a2-7c821842b297",
+        "page": 390,
+        "section": "Shock",
+        "subsection": "Scientific foundation",
+        "scope": "clinical",
+        "contains_warning": true,
+        "token_count": 60,
+        "text_preview": "improvement. the clinical significance of this improvement is uncertain. therefore, ilcor did not make a recommendation concerning passive leg raising. they were also unable to identify an optimal degree of elevation ; studies range between 30 and 60 degrees elevated. no study has reported negative "
+      }
+    ]
+  }
+}

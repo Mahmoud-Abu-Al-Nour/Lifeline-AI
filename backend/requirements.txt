@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+qdrant-client
+pydantic
+pydantic-settings
+python-dotenv
+google-genai
+sqlalchemy
+psycopg2-binary
+alembic
+groq

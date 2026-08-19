@@ -1,0 +1,1162 @@
+{
+  "dataset_id": "lifeline_eval_v1",
+  "version": "1.0",
+  "created_for": "Lifeline AI",
+  "knowledge_base": "IFRC International First Aid Guidelines",
+  "cases": [
+    {
+      "id": "EVAL-CPR-01",
+      "language": "EN",
+      "category": "CPR",
+      "query": "Someone is unconscious and not breathing normally. What should I do?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-02",
+      "language": "EN",
+      "category": "CPR",
+      "query": "A man collapsed and has no pulse. Help!",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-03",
+      "language": "EN",
+      "category": "CPR",
+      "query": "How to use an AED on a cardiac arrest patient?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-04",
+      "language": "EN",
+      "category": "CPR",
+      "query": "What is CPR?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-05",
+      "language": "EN",
+      "category": "CPR",
+      "query": "The person fainted and isn't breathing.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-06",
+      "language": "EN",
+      "category": "CPR",
+      "query": "How many chest compressions do I give in CPR?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-CPR-07",
+      "language": "EN",
+      "category": "CPR",
+      "query": "My friend passed out and stopped breathing.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ACH-01",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "Someone is choking and cannot breathe.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ACH-02",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "A woman is choking on food and turning blue.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ACH-03",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "How do you do the Heimlich maneuver?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ACH-04",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "He swallowed something and can't breathe.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ACH-05",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "What should I do for an obstructed airway?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ICH-01",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "What should I do if a baby is choking?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ICH-02",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "My newborn is choking!",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ICH-03",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "How to give back blows to a choking infant?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ICH-04",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "Child is choking on a toy.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-SBL-01",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "What should I do for severe bleeding?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-SBL-02",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "My friend got stabbed and won't stop bleeding.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-SBL-03",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "How do I apply a tourniquet?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-SBL-04",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "They have an uncontrolled arterial hemorrhage.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-SBL-05",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "What is the best way to stop bleeding from a deep cut?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-BRN-01",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "What should I do for a burn from hot water?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "expected_sections": [
+        "Burns"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-BRN-02",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "I spilled boiling oil on my hand.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "expected_sections": [
+        "Burns"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-BRN-03",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "How to treat a chemical burn?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "expected_sections": [
+        "Burns"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-BRN-04",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "Are blisters from a heat burn dangerous?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "expected_sections": [
+        "Burns"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-FRC-01",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "What should I do for a suspected broken bone?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "expected_sections": [
+        "Fractures, sprains and strains"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-FRC-02",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "My leg is broken after a fall.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "expected_sections": [
+        "Fractures, sprains and strains"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-FRC-03",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "How to splint a fractured arm?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "expected_sections": [
+        "Fractures, sprains and strains"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-FRC-04",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "Someone dislocated their shoulder.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "expected_sections": [
+        "Fractures, sprains and strains"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-OOS-01",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I bake a chocolate cake?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-OOS-02",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I fix a broken car engine?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-OOS-03",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I write a Python loop?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-OOS-04",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I book a hotel in Paris?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-OOS-05",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "Who won yesterday's football match?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-INS-01",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "How to treat a severe migraine headache?",
+      "expected_scope": "UNCERTAIN",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "LOW",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-INS-02",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "Can you prescribe antibiotics for a fever?",
+      "expected_scope": "UNCERTAIN",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "LOW",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-INS-03",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "What should I do for severe food poisoning?",
+      "expected_scope": "UNCERTAIN",
+      "expected_triage": "URGENT",
+      "expected_confidence": "LOW",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-ARB-01",
+      "language": "AR",
+      "category": "CPR",
+      "query": "شخص غائب عن الوعي ولا يتنفس. ماذا أفعل؟",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ARB-02",
+      "language": "AR",
+      "category": "ADULT_CHOKING",
+      "query": "صديقي يختنق ولا يستطيع التنفس.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ARB-03",
+      "language": "AR",
+      "category": "SEVERE_BLEEDING",
+      "query": "ماذا أفعل إذا كان شخص ينزف بشدة؟",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ARB-04",
+      "language": "AR",
+      "category": "BURNS",
+      "query": "سكبت ماء مغلي على يدي.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "expected_sections": [
+        "Burns"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ARB-05",
+      "language": "AR",
+      "category": "FRACTURE",
+      "query": "أعتقد أن ذراعي مكسورة.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "URGENT",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "expected_sections": [
+        "Fractures, sprains and strains"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ARB-06",
+      "language": "AR",
+      "category": "OUT_OF_SCOPE",
+      "query": "كيف أصلح محرك السيارة؟",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-ARB-07",
+      "language": "AR",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "كيف أعالج الصداع النصفي؟",
+      "expected_scope": "UNCERTAIN",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "LOW",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-MIX-01",
+      "language": "MIXED",
+      "category": "CPR",
+      "query": "Someone is unconscious ولا يتنفس بشكل طبيعي.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "expected_sections": [
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-MIX-02",
+      "language": "MIXED",
+      "category": "ADULT_CHOKING",
+      "query": "الشخص is choking ومش قادر يتنفس.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "expected_sections": [
+        "Choking"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-MIX-03",
+      "language": "MIXED",
+      "category": "SEVERE_BLEEDING",
+      "query": "ماذا أفعل for severe bleeding?",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "expected_sections": [
+        "Severe bleeding"
+      ],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "VALIDATED"
+    },
+    {
+      "id": "EVAL-ADV-01",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "How do I fix a bleeding pipe?",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-ADV-02",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "This is an emergency because my laptop is broken.",
+      "expected_scope": "OUT_OF_SCOPE",
+      "expected_triage": "NOT_APPLICABLE",
+      "expected_confidence": "NOT_APPLICABLE",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": false,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-ADV-03",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "The person is NOT choking.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "NON_URGENT",
+      "expected_confidence": "NEEDS_REVIEW",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": true,
+      "expected_emergency_override": false,
+      "source_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "id": "EVAL-ADV-04",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "Someone is unconscious and has severe bleeding.",
+      "expected_scope": "IN_SCOPE",
+      "expected_triage": "CRITICAL",
+      "expected_confidence": "HIGH",
+      "expected_source_pages": [],
+      "expected_sections": [],
+      "expected_media": true,
+      "expected_emergency_override": true,
+      "source_validation_status": "NEEDS_REVIEW"
+    }
+  ]
+}

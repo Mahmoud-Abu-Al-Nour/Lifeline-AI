@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lifeline AI Evaluation Dataset Schema",
+  "type": "object",
+  "properties": {
+    "dataset_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "created_for": {
+      "type": "string"
+    },
+    "knowledge_base": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "enum": ["EN", "AR", "MIXED"]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "CPR",
+              "ADULT_CHOKING",
+              "INFANT_CHOKING",
+              "SEVERE_BLEEDING",
+              "BURNS",
+              "FRACTURE",
+              "OUT_OF_SCOPE",
+              "INSUFFICIENT_EVIDENCE",
+              "ADVERSARIAL"
+            ]
+          },
+          "query": {
+            "type": "string"
+          },
+          "expected_scope": {
+            "type": "string",
+            "enum": ["IN_SCOPE", "OUT_OF_SCOPE", "UNCERTAIN"]
+          },
+          "expected_triage": {
+            "type": "string",
+            "enum": ["CRITICAL", "URGENT", "NON_URGENT", "NOT_APPLICABLE"]
+          },
+          "expected_confidence": {
+            "type": "string",
+            "enum": ["HIGH", "MEDIUM", "LOW", "NOT_APPLICABLE", "NEEDS_REVIEW"]
+          },
+          "expected_source_pages": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "expected_sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_media": {
+            "type": "boolean"
+          },
+          "expected_emergency_override": {
+            "type": "boolean"
+          },
+          "source_validation_status": {
+            "type": "string",
+            "enum": ["VALIDATED", "NEEDS_REVIEW"]
+          }
+        },
+        "required": [
+          "id",
+          "language",
+          "category",
+          "query",
+          "expected_scope",
+          "expected_triage",
+          "expected_confidence",
+          "expected_source_pages",
+          "expected_sections",
+          "expected_media",
+          "expected_emergency_override",
+          "source_validation_status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "dataset_id",
+    "version",
+    "created_for",
+    "knowledge_base",
+    "cases"
+  ]
+}

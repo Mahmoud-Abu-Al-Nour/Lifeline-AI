@@ -1,0 +1,49 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+
+# Logs / Temporary files
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary / Debug
+temp_response.json
+scratch/
+scratch_*.py
+debug_uvicorn.py
+pdf_inspect.txt
+
+# Scratch scripts
+scratch_*.py
+
+# Local Qdrant vector database
+backend/qdrant_data/
+backend/qdrant_data_eval/

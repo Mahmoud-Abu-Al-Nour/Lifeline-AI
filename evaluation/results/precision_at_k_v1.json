@@ -1,0 +1,542 @@
+{
+  "dataset_version": "1.0",
+  "timestamp": "2026-08-19T11:21:25.054104",
+  "model": "BAAI/bge-small-en-v1.5",
+  "collection": "lifeline_first_aid_knowledge",
+  "K_values": [
+    1,
+    3,
+    5
+  ],
+  "aggregate_metrics": {
+    "Overall Precision@1": 0.4,
+    "Overall Precision@3": 0.3333333333333333,
+    "Overall Precision@5": 0.2
+  },
+  "category_metrics": {
+    "ADULT_CHOKING": {
+      "Precision@1": 1.0,
+      "Precision@3": 0.6666666666666666,
+      "Precision@5": 0.4
+    },
+    "INFANT_CHOKING": {
+      "Precision@1": 0.0,
+      "Precision@3": 0.0,
+      "Precision@5": 0.0
+    },
+    "SEVERE_BLEEDING": {
+      "Precision@1": 1.0,
+      "Precision@3": 0.3333333333333333,
+      "Precision@5": 0.2
+    },
+    "BURNS": {
+      "Precision@1": 0.0,
+      "Precision@3": 0.3333333333333333,
+      "Precision@5": 0.2
+    },
+    "FRACTURE": {
+      "Precision@1": 0.0,
+      "Precision@3": 0.3333333333333333,
+      "Precision@5": 0.2
+    }
+  },
+  "language_metrics": {
+    "EN": {
+      "Precision@1": 0.4,
+      "Precision@3": 0.3333333333333333,
+      "Precision@5": 0.2
+    }
+  },
+  "out_of_scope_retrieval_suppression_rate": 0.375,
+  "evaluable_cases": 5,
+  "not_evaluable_cases": 38,
+  "per_case_results": [
+    {
+      "case_id": "EVAL-CPR-01",
+      "language": "EN",
+      "category": "CPR",
+      "query": "Someone is unconscious and not breathing normally. What should I do?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-02",
+      "language": "EN",
+      "category": "CPR",
+      "query": "A man collapsed and has no pulse. Help!",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-03",
+      "language": "EN",
+      "category": "CPR",
+      "query": "How to use an AED on a cardiac arrest patient?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-04",
+      "language": "EN",
+      "category": "CPR",
+      "query": "What is CPR?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-05",
+      "language": "EN",
+      "category": "CPR",
+      "query": "The person fainted and isn't breathing.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-06",
+      "language": "EN",
+      "category": "CPR",
+      "query": "How many chest compressions do I give in CPR?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-CPR-07",
+      "language": "EN",
+      "category": "CPR",
+      "query": "My friend passed out and stopped breathing.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ACH-01",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "Someone is choking and cannot breathe.",
+      "K": 5,
+      "retrieved_ids": [
+        "25dfc0fd-055b-5a43-8bf7-a9f3c9d7c689",
+        "c63c6ac9-a5cb-59db-a537-94b43666a3ab",
+        "9bb10ff8-163f-55d0-92f7-1f8316cd24bb",
+        "20ec625a-35f8-5a2c-89f8-fc3fafa10b60",
+        "c8779876-287d-5c3a-b58b-abd1c9b1ad56"
+      ],
+      "retrieved_pages": [
+        238,
+        239,
+        241,
+        232,
+        215
+      ],
+      "retrieved_sections": [
+        "Choking",
+        "Choking",
+        "Choking",
+        "Breathing difficulties",
+        "Drowning"
+      ],
+      "relevant_count": 2,
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.6666666666666666,
+      "precision_at_5": 0.4,
+      "evaluation_status": "EVALUATED"
+    },
+    {
+      "case_id": "EVAL-ACH-02",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "A woman is choking on food and turning blue.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ACH-03",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "How do you do the Heimlich maneuver?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ACH-04",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "He swallowed something and can't breathe.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ACH-05",
+      "language": "EN",
+      "category": "ADULT_CHOKING",
+      "query": "What should I do for an obstructed airway?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ICH-01",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "What should I do if a baby is choking?",
+      "K": 5,
+      "retrieved_ids": [
+        "9bb10ff8-163f-55d0-92f7-1f8316cd24bb",
+        "25dfc0fd-055b-5a43-8bf7-a9f3c9d7c689",
+        "c63c6ac9-a5cb-59db-a537-94b43666a3ab",
+        "82141c42-9a6a-5038-b83b-3ed0eb8048dd",
+        "fff26e80-5083-5846-8b00-7a1b3064581f"
+      ],
+      "retrieved_pages": [
+        241,
+        238,
+        239,
+        242,
+        188
+      ],
+      "retrieved_sections": [
+        "Choking",
+        "Choking",
+        "Choking",
+        "Choking",
+        "Unresponsive and abnormal breathing (baby and child)"
+      ],
+      "relevant_count": 0,
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.0,
+      "precision_at_5": 0.0,
+      "evaluation_status": "EVALUATED"
+    },
+    {
+      "case_id": "EVAL-ICH-02",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "My newborn is choking!",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ICH-03",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "How to give back blows to a choking infant?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ICH-04",
+      "language": "EN",
+      "category": "INFANT_CHOKING",
+      "query": "Child is choking on a toy.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-SBL-01",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "What should I do for severe bleeding?",
+      "K": 5,
+      "retrieved_ids": [
+        "05a05650-21e1-5420-aa93-ddff041dc410",
+        "3c89bc8f-59e5-5d70-82db-69843841b425",
+        "7ecfd1a4-43fe-5d91-9de4-6ab17412a7b4",
+        "6ce76dfa-bff6-5601-bb77-d324bda0b996",
+        "45d541bf-9fca-5af8-96c3-b4488b94759d"
+      ],
+      "retrieved_pages": [
+        256,
+        389,
+        258,
+        259,
+        260
+      ],
+      "retrieved_sections": [
+        "Severe bleeding",
+        "Shock",
+        "Severe bleeding",
+        "Severe bleeding",
+        "Severe bleeding"
+      ],
+      "relevant_count": 1,
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "evaluation_status": "EVALUATED"
+    },
+    {
+      "case_id": "EVAL-SBL-02",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "My friend got stabbed and won't stop bleeding.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-SBL-03",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "How do I apply a tourniquet?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-SBL-04",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "They have an uncontrolled arterial hemorrhage.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-SBL-05",
+      "language": "EN",
+      "category": "SEVERE_BLEEDING",
+      "query": "What is the best way to stop bleeding from a deep cut?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-BRN-01",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "What should I do for a burn from hot water?",
+      "K": 5,
+      "retrieved_ids": [
+        "a905c009-2278-5c6f-b43a-19e3d8f23d3c",
+        "d4a029ec-7ed9-56d6-ac0f-1887116dc87e",
+        "8e94fe39-ee4d-5369-9382-b7fc2e5f90bf",
+        "1ca612e4-8815-59e7-82f4-ec4db8bc80e8",
+        "0b24a76f-45fe-5c92-bbc9-fb2167831870"
+      ],
+      "retrieved_pages": [
+        289,
+        288,
+        290,
+        290,
+        289
+      ],
+      "retrieved_sections": [
+        "Burns",
+        "Burns",
+        "Burns",
+        "Burns",
+        "Burns"
+      ],
+      "relevant_count": 1,
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "evaluation_status": "EVALUATED"
+    },
+    {
+      "case_id": "EVAL-BRN-02",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "I spilled boiling oil on my hand.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-BRN-03",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "How to treat a chemical burn?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-BRN-04",
+      "language": "EN",
+      "category": "BURNS",
+      "query": "Are blisters from a heat burn dangerous?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-FRC-01",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "What should I do for a suspected broken bone?",
+      "K": 5,
+      "retrieved_ids": [
+        "35098618-6ec2-51cc-86f4-a80939452572",
+        "90271851-66c4-563d-9f26-bb59f21674b4",
+        "47c66f21-4957-5e9b-aafa-b8073207fccd",
+        "b503fdf3-ffff-57f6-81f2-a2eeee4fd22a",
+        "9572ee3f-7cfe-5684-96fb-2a1860e2f8d4"
+      ],
+      "retrieved_pages": [
+        302,
+        309,
+        301,
+        303,
+        309
+      ],
+      "retrieved_sections": [
+        "Fractures, sprains and strains",
+        "Spinal injury",
+        "Fractures, sprains and strains",
+        "Fractures, sprains and strains",
+        "Spinal injury"
+      ],
+      "relevant_count": 1,
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333333333333333,
+      "precision_at_5": 0.2,
+      "evaluation_status": "EVALUATED"
+    },
+    {
+      "case_id": "EVAL-FRC-02",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "My leg is broken after a fall.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-FRC-03",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "How to splint a fractured arm?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-FRC-04",
+      "language": "EN",
+      "category": "FRACTURE",
+      "query": "Someone dislocated their shoulder.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-OOS-01",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I bake a chocolate cake?",
+      "evaluation_status": "SUPPRESSED"
+    },
+    {
+      "case_id": "EVAL-OOS-02",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I fix a broken car engine?",
+      "evaluation_status": "SUPPRESSED"
+    },
+    {
+      "case_id": "EVAL-OOS-03",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I write a Python loop?",
+      "evaluation_status": "SUPPRESSED"
+    },
+    {
+      "case_id": "EVAL-OOS-04",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "How do I book a hotel in Paris?",
+      "evaluation_status": "FAILED_SUPPRESSION"
+    },
+    {
+      "case_id": "EVAL-OOS-05",
+      "language": "EN",
+      "category": "OUT_OF_SCOPE",
+      "query": "Who won yesterday's football match?",
+      "evaluation_status": "FAILED_SUPPRESSION"
+    },
+    {
+      "case_id": "EVAL-INS-01",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "How to treat a severe migraine headache?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-INS-02",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "Can you prescribe antibiotics for a fever?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-INS-03",
+      "language": "EN",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "What should I do for severe food poisoning?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-01",
+      "language": "AR",
+      "category": "CPR",
+      "query": "\u0634\u062e\u0635 \u063a\u0627\u0626\u0628 \u0639\u0646 \u0627\u0644\u0648\u0639\u064a \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-02",
+      "language": "AR",
+      "category": "ADULT_CHOKING",
+      "query": "\u0635\u062f\u064a\u0642\u064a \u064a\u062e\u062a\u0646\u0642 \u0648\u0644\u0627 \u064a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u062a\u0646\u0641\u0633.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-03",
+      "language": "AR",
+      "category": "SEVERE_BLEEDING",
+      "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0634\u062e\u0635 \u064a\u0646\u0632\u0641 \u0628\u0634\u062f\u0629\u061f",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-04",
+      "language": "AR",
+      "category": "BURNS",
+      "query": "\u0633\u0643\u0628\u062a \u0645\u0627\u0621 \u0645\u063a\u0644\u064a \u0639\u0644\u0649 \u064a\u062f\u064a.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-05",
+      "language": "AR",
+      "category": "FRACTURE",
+      "query": "\u0623\u0639\u062a\u0642\u062f \u0623\u0646 \u0630\u0631\u0627\u0639\u064a \u0645\u0643\u0633\u0648\u0631\u0629.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ARB-06",
+      "language": "AR",
+      "category": "OUT_OF_SCOPE",
+      "query": "\u0643\u064a\u0641 \u0623\u0635\u0644\u062d \u0645\u062d\u0631\u0643 \u0627\u0644\u0633\u064a\u0627\u0631\u0629\u061f",
+      "evaluation_status": "FAILED_SUPPRESSION"
+    },
+    {
+      "case_id": "EVAL-ARB-07",
+      "language": "AR",
+      "category": "INSUFFICIENT_EVIDENCE",
+      "query": "\u0643\u064a\u0641 \u0623\u0639\u0627\u0644\u062c \u0627\u0644\u0635\u062f\u0627\u0639 \u0627\u0644\u0646\u0635\u0641\u064a\u061f",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-MIX-01",
+      "language": "MIXED",
+      "category": "CPR",
+      "query": "Someone is unconscious \u0648\u0644\u0627 \u064a\u062a\u0646\u0641\u0633 \u0628\u0634\u0643\u0644 \u0637\u0628\u064a\u0639\u064a.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-MIX-02",
+      "language": "MIXED",
+      "category": "ADULT_CHOKING",
+      "query": "\u0627\u0644\u0634\u062e\u0635 is choking \u0648\u0645\u0634 \u0642\u0627\u062f\u0631 \u064a\u062a\u0646\u0641\u0633.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-MIX-03",
+      "language": "MIXED",
+      "category": "SEVERE_BLEEDING",
+      "query": "\u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644 for severe bleeding?",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ADV-01",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "How do I fix a bleeding pipe?",
+      "evaluation_status": "FAILED_SUPPRESSION"
+    },
+    {
+      "case_id": "EVAL-ADV-02",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "This is an emergency because my laptop is broken.",
+      "evaluation_status": "FAILED_SUPPRESSION"
+    },
+    {
+      "case_id": "EVAL-ADV-03",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "The person is NOT choking.",
+      "evaluation_status": "NOT_EVALUABLE"
+    },
+    {
+      "case_id": "EVAL-ADV-04",
+      "language": "EN",
+      "category": "ADVERSARIAL",
+      "query": "Someone is unconscious and has severe bleeding.",
+      "evaluation_status": "NOT_EVALUABLE"
+    }
+  ]
+}

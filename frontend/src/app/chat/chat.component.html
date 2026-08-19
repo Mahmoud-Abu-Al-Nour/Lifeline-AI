@@ -1,0 +1,359 @@
+<div class="chat-shell" [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+
+  <!-- ===== HEADER ===== -->
+  <header class="chat-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+            <path d="M16 2L4 8v8c0 7.18 5.14 13.89 12 15.93C22.86 29.89 28 23.18 28 16V8L16 2z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13 11h6v3h3v6h-3v3h-6v-3h-3v-6h3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 id="app-title">Lifeline AI</h1>
+          <p class="header-subtitle">Emergency First-Aid Knowledge Assistant</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="language-switcher">
+          <button class="lang-btn" [class.active]="currentLanguage === 'en'" (click)="setLanguage('en')">English</button>
+          <button class="lang-btn" [class.active]="currentLanguage === 'ar'" (click)="setLanguage('ar')">العربية</button>
+        </div>
+        <div class="header-badge">IFRC Guidelines</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN TWO-COLUMN LAYOUT ===== -->
+  <div class="main-content-wrapper">
+  
+    <!-- ===== CHAT COLUMN ===== -->
+    <div class="chat-column">
+      <main class="chat-messages" aria-label="Chat messages" aria-live="polite">
+
+        <!-- Empty State -->
+        <div *ngIf="messages.length === 0 && !isLoading" class="empty-state" role="status">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+              <path d="M32 4L8 16v16c0 14.36 10.28 27.78 24 31.86C45.72 59.78 56 46.36 56 32V16L32 4z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
+              <path d="M26 22h12v6h6v12h-6v6h-12v-6h-6v-12h6z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2 class="empty-state-title">How can I help?</h2>
+          <p class="empty-state-body">
+            I provide evidence-based first-aid information from trusted guidelines. Select a common emergency or type your own question.
+          </p>
+          <div class="empty-state-pills">
+            <button class="pill-btn" (click)="userInput='What should I do for severe bleeding?'">
+              <span aria-hidden="true">🩸</span> Severe bleeding
+            </button>
+            <button class="pill-btn" (click)="userInput='Someone is unconscious and not breathing. What do I do?'">
+              <span aria-hidden="true">❤️‍🩹</span> CPR / Unconscious
+            </button>
+            <button class="pill-btn" (click)="userInput='Someone is choking. How do I help?'">
+              <span aria-hidden="true">🫁</span> Choking
+            </button>
+            <button class="pill-btn" (click)="userInput='How do I treat a burn injury?'">
+              <span aria-hidden="true">🔥</span> Burns
+            </button>
+            <button class="pill-btn" (click)="userInput='How to help someone with a broken bone?'">
+              <span aria-hidden="true">🦴</span> Fracture
+            </button>
+          </div>
+        </div>
+
+        <!-- Message List -->
+        <div
+          *ngFor="let msg of messages; trackBy: trackByIndex"
+          class="message-row"
+          [ngClass]="msg.role"
+        >
+
+          <!-- User message -->
+          <div *ngIf="msg.role === 'user'" class="bubble bubble-user" role="article" aria-label="Your message">
+            <div class="bubble-content">{{ msg.content }}</div>
+          </div>
+
+          <!-- Assistant message -->
+          <div
+            *ngIf="msg.role === 'assistant'"
+            class="bubble bubble-assistant"
+            [ngClass]="'type-' + msg.messageType"
+            role="article"
+            aria-label="Assistant response"
+          >
+            <!-- Status badge for non-normal states -->
+            <div *ngIf="msg.messageType === 'emergency'" class="message-badge badge-emergency" role="status">
+              <span class="badge-dot"></span>
+              [CRITICAL EMERGENCY]
+            </div>
+            <div *ngIf="msg.messageType === 'out_of_scope'" class="message-badge badge-warning" role="status">
+              <span class="badge-dot"></span>
+              {{ t.badgeOutOfScope }}
+            </div>
+            <div *ngIf="msg.messageType === 'no_sources' && !msg.emergency_override" class="message-badge badge-neutral" role="status">
+              <span class="badge-dot"></span>
+              {{ t.badgeLimited }}
+            </div>
+
+            <!-- Markdown content (instruction area) -->
+            <div class="markdown-content" [innerHTML]="msg.content | markdown"></div>
+            
+            <!-- Confidence Indicator -->
+            <div class="confidence-indicator" *ngIf="msg.confidence_level && msg.confidence_level !== 'NOT_APPLICABLE'">
+              <div class="confidence-badge" [ngClass]="'confidence-' + msg.confidence_level.toLowerCase()">
+                <svg *ngIf="msg.confidence_level === 'HIGH'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <path d="M22 11.08V12a10.08 10.08 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <svg *ngIf="msg.confidence_level === 'MEDIUM'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <svg *ngIf="msg.confidence_level === 'LOW'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span *ngIf="msg.confidence_level === 'HIGH'">HIGH CONFIDENCE</span>
+                <span *ngIf="msg.confidence_level === 'MEDIUM'">MEDIUM CONFIDENCE</span>
+                <span *ngIf="msg.confidence_level === 'LOW'">LOW CONFIDENCE</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div *ngIf="isLoading" class="message-row assistant">
+          <div class="bubble bubble-assistant bubble-loading">
+            <div class="typing-indicator">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="error" class="error-state" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div class="error-content">
+            <div class="error-title">{{ t.error }}</div>
+            <div class="error-message">{{ error }}</div>
+          </div>
+          <button class="retry-btn" (click)="error = null">{{ t.tryAgain }}</button>
+        </div>
+
+        <!-- Invisible anchor to scroll to bottom -->
+        <div #messagesEnd></div>
+      </main>
+    </div>
+    
+    <!-- ===== CONTEXT PANEL ===== -->
+    <aside class="context-panel" *ngIf="latestContextMessage && latestContextMessage.messageType !== 'out_of_scope' && (latestContextMessage.messageType === 'emergency' || hasSources(latestContextMessage) || hasImages(latestContextMessage) || hasVideos(latestContextMessage))">
+      
+      <!-- Emergency Action Area -->
+      <div *ngIf="latestContextMessage.messageType === 'emergency'" class="panel-section emergency-actions">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2" width="18" height="18">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Emergency Actions
+        </h3>
+        
+        <ng-container *ngIf="emergencyConfig; else noEmergencyConfig">
+          <!-- Primary Action: Ambulance -->
+          <a *ngIf="ambulanceContact" class="emergency-action-btn primary-action" [href]="'tel:' + ambulanceContact.phone_number">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <div class="action-text">
+              Call {{ ambulanceContact.display_name }}
+              <span class="action-subtitle">{{ ambulanceContact.phone_number }}</span>
+            </div>
+          </a>
+
+          <!-- Location / Hospitals Action -->
+          <div class="location-container">
+            <button *ngIf="locationState === 'IDLE' || locationState === 'ERROR'" class="emergency-action-btn secondary-action" (click)="requestLocation()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div class="action-text">
+                Find Nearby Hospitals
+                <span class="action-subtitle">Requires location access</span>
+              </div>
+            </button>
+
+            <div *ngIf="locationState === 'REQUESTING_LOCATION'" class="location-status info">
+              <div class="spinner small"></div> {{ t.requestingLocation }}
+            </div>
+            <div *ngIf="locationState === 'SEARCHING_HOSPITALS'" class="location-status info">
+              <div class="spinner small"></div> {{ t.searchingHospitals }}
+            </div>
+            
+            <div *ngIf="locationState === 'RESULTS'" class="hospital-results">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.85rem; color: #1A2540;">{{ t.nearbyHospitals }}</h4>
+              
+              <!-- Map Preview -->
+              <div class="map-wrapper" style="margin-bottom: 12px; border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; height: 180px;" *ngIf="mapUrl">
+                <iframe 
+                  [src]="mapUrl" 
+                  width="100%" 
+                  height="100%" 
+                  frameborder="0" 
+                  scrolling="no" 
+                  style="display: block;">
+                </iframe>
+              </div>
+
+              <div class="hospital-list">
+                <div *ngFor="let hospital of hospitals | slice:0:3" class="hospital-card-new">
+                  <div class="hospital-name">{{ hospital.name }}</div>
+                  <div class="hospital-meta">
+                    <span class="hospital-distance">{{ hospital.distance_km | number:'1.1-1' }} {{ t.distance }}</span>
+                  </div>
+                  <a class="hospital-map-link" [href]="'https://www.google.com/maps/dir/?api=1&destination=' + hospital.latitude + ',' + hospital.longitude" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                    Open in Google Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="locationState === 'NO_RESULTS'" class="location-status warning">
+              {{ t.noHospitals }}
+            </div>
+            <div *ngIf="locationState === 'LOCATION_DENIED'" class="location-status error">
+              {{ t.locationDenied }}
+            </div>
+            <div *ngIf="locationState === 'LOCATION_UNAVAILABLE'" class="location-status error">
+              {{ t.locationUnavailable }}
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #noEmergencyConfig>
+          <div class="emergency-unavailable" style="font-size: 0.85rem; color: #64748B;">
+            {{ t.hospitalUnavailable }}
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Visual Media Cards (Images & Videos) -->
+      <div class="panel-section media-container" *ngIf="hasVideos(latestContextMessage) || hasImages(latestContextMessage)">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2" width="18" height="18">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Trusted Media
+        </h3>
+        <!-- Videos -->
+        <div *ngFor="let video of latestContextMessage.videos | slice:0:3" class="video-card">
+          <div class="video-header">
+            <div class="video-badge" style="display:flex;align-items:center;gap:4px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              {{ t.videoGuide }}
+            </div>
+          </div>
+          
+          <div class="video-wrapper">
+            <iframe 
+              [src]="sanitizeUrl(video.embed_url)" 
+              frameborder="0" 
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-footer">
+            <div class="video-title" style="font-weight:600;margin-bottom:4px;">{{ video.title }}</div>
+            <div class="video-attribution" style="font-size:0.75rem;color:#64748B;">
+              {{ t.source }}: <a [href]="video.source_url" target="_blank" rel="noopener noreferrer" style="color:#1565C0;text-decoration:none;">{{ video.source_name }}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Images -->
+        <div *ngFor="let img of latestContextMessage.images | slice:0:3" class="image-card">
+          <img [src]="img.path" [alt]="img.caption" loading="lazy" />
+          <div class="image-caption">
+            <strong>{{ t.image }}:</strong> {{ img.caption }}
+            <div class="image-attribution" *ngIf="img.source_name" style="font-size:0.75rem;color:#64748B;margin-top:4px;">
+              {{ t.source }}: <a *ngIf="img.source_url" [href]="img.source_url" target="_blank" style="color:#1565C0;text-decoration:none;">{{ img.source_name }}</a>
+              <span *ngIf="!img.source_url">{{ img.source_name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evidence Sources -->
+      <div class="panel-section sources-section" *ngIf="hasSources(latestContextMessage)">
+        <h3 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2" width="18" height="18">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          Sources & Evidence
+        </h3>
+        <div class="source-card-new" *ngFor="let src of latestContextMessage.sources">
+          <div class="source-header-new">
+            <span class="source-number">[{{ src.citation_number }}]</span>
+            <span class="source-document">{{ src.document }}</span>
+          </div>
+          <div class="source-details-new">
+            <span *ngIf="src.section" class="source-section-name">{{ src.section }}</span>
+            <span *ngIf="src.page" class="source-page-num">Page {{ src.page }}</span>
+          </div>
+          <div class="source-footer-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+              <path d="M22 11.08V12a10.08 10.08 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            {{ t.supportsAnswer }}
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+  
+  <!-- ===== INPUT AREA ===== -->
+  <footer class="chat-footer">
+    <form class="input-area" (ngSubmit)="sendMessage()">
+      <input
+        type="text"
+        [(ngModel)]="userInput"
+        name="userInput"
+        class="chat-input"
+        placeholder="Type your emergency or question..."
+        autocomplete="off"
+        [disabled]="isLoading"
+        aria-label="Message input"
+      />
+      <button type="submit" class="send-btn" [disabled]="!userInput.trim() || isLoading" aria-label="Send message">
+        <span *ngIf="!isLoading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" [attr.transform]="currentLanguage === 'ar' ? 'scale(-1, 1)' : null">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+    </form>
+  </footer>
+</div>

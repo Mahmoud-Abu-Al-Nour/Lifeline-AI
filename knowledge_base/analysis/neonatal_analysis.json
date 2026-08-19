@@ -1,0 +1,9 @@
+{
+  "document": "Neonatal_Resuscitation_Algorithm.pdf",
+  "total_pages": 1,
+  "total_text_blocks": 51,
+  "total_drawings": 81,
+  "raw_text_extract_preview": "Yes\nNo\nYes\n1 minute\nYes\nYes\nYes\nNo\nNo\nYes\nNo\nNo\nTarget Oxygen Saturation Table\n\u2002\u20022 min\n65%-70%\n\u2002\u20023 min\n70%-75%\n\u2002\u20024 min\n75%-80%\n\u2002\u20025 min\n80%-85%\n\u200210 min\n85%-95%\nTerm gestation?\nGood tone?\nBreathing or crying?\nApnea or gasping? \nHR <100/min?\nLabored breathing or \npersistent cyanosis?\nHR <100/min?\nSkin to skin with parent\nRoutine care\nMaintain normal temperature\nOngoing evaluation\n\u00a9 2025 American Heart Association and American Academy of Pediatrics\nCPAP indicates continuous positive airway \npressure",
+  "can_safely_reconstruct": false,
+  "reason": "Flowchart logic relies heavily on vector drawings and absolute positioning, which simple text extraction scrambles."
+}

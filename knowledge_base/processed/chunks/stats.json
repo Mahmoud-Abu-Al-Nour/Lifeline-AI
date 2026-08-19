@@ -1,0 +1,20 @@
+{
+  "total_chunks": 825,
+  "warning_chunks": 309,
+  "warning_percentage": 37.45454545454546,
+  "clinical_chunks": 797,
+  "education_chunks": 19,
+  "glossary_chunks": 9,
+  "excluded_refs": 60,
+  "table_chunks": 4,
+  "visual_linked_chunks": 10,
+  "min_tokens": 25,
+  "median_tokens": 407,
+  "mean_tokens": 325.13575757575757,
+  "p95_tokens": 480,
+  "p99_tokens": 480,
+  "max_tokens": 480,
+  "chunks_over_480": 0,
+  "chunks_over_512": 0,
+  "problematic_records": 21
+}

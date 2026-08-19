@@ -1,0 +1,7522 @@
+{
+  "metadata": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "collection": "lifeline_first_aid_knowledge",
+    "production_k": 5,
+    "k_values_evaluated": [
+      3,
+      5,
+      8,
+      10
+    ],
+    "total_in_scope_items": 53,
+    "items_evaluated": 53,
+    "relevance_method": "section_name_AND_page_matching_no_llm",
+    "avg_retrieval_time_ms": 2072.0,
+    "current_retrieval_strategy": "pure_cosine_similarity_top_k"
+  },
+  "overall_precision": {
+    "3": 0.6918,
+    "5": 0.6377,
+    "8": 0.5401,
+    "10": 0.4981
+  },
+  "category_precision": {
+    "Adult Choking": {
+      "3": 0.7143,
+      "5": 0.6571,
+      "8": 0.5536,
+      "10": 0.5286
+    },
+    "Bone Fracture": {
+      "3": 0.7667,
+      "5": 0.66,
+      "8": 0.55,
+      "10": 0.48
+    },
+    "Burns": {
+      "3": 0.8333,
+      "5": 0.82,
+      "8": 0.7875,
+      "10": 0.73
+    },
+    "CPR / Resuscitation": {
+      "3": 0.3333,
+      "5": 0.2727,
+      "8": 0.1705,
+      "10": 0.1727
+    },
+    "Infant Choking": {
+      "3": 0.9333,
+      "5": 0.88,
+      "8": 0.625,
+      "10": 0.5
+    },
+    "Severe Bleeding": {
+      "3": 0.7333,
+      "5": 0.7,
+      "8": 0.6375,
+      "10": 0.62
+    }
+  },
+  "strategy_comparison_at_k5": {
+    "A_baseline_top5_no_threshold": 0.6377,
+    "B_top5_with_score_threshold_0.55": 0.6377,
+    "C_top5_clinical_scope_filter": 0.6377
+  },
+  "failure_summary": {
+    "page_mismatch": 3,
+    "section_miss": 6,
+    "low_precision": 2
+  },
+  "failures": [
+    {
+      "item_id": "SB-005",
+      "category": "Severe Bleeding",
+      "question": "Should I remove an object embedded in a wound?",
+      "type": "page_mismatch",
+      "detail": "Section 'Severe bleeding' retrieved but pages {261, 267, 272, 275, 276} not in expected {258, 259}"
+    },
+    {
+      "item_id": "CPR-002",
+      "category": "CPR / Resuscitation",
+      "question": "How do I perform chest compressions correctly?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+    },
+    {
+      "item_id": "CPR-003",
+      "category": "CPR / Resuscitation",
+      "question": "What is the compression-to-breath ratio for CPR?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+    },
+    {
+      "item_id": "CPR-006",
+      "category": "CPR / Resuscitation",
+      "question": "When should I stop CPR?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)', 'Drowning']"
+    },
+    {
+      "item_id": "CPR-007",
+      "category": "CPR / Resuscitation",
+      "question": "What does AED stand for and how do I use it?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['available']"
+    },
+    {
+      "item_id": "CPR-008",
+      "category": "CPR / Resuscitation",
+      "question": "The person is breathing but unconscious. Should I still do CPR?",
+      "type": "low_precision",
+      "detail": "P@5=0.20. Expected section: 'Unresponsive and breathing normally'. Retrieved: ['', 'Unresponsive and breathing normally', 'Drowning']"
+    },
+    {
+      "item_id": "CPR-010",
+      "category": "CPR / Resuscitation",
+      "question": "Someone had a cardiac arrest. What are the immediate steps?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'overdose', 'Drowning']"
+    },
+    {
+      "item_id": "CPR-011",
+      "category": "CPR / Resuscitation",
+      "question": "How deep should chest compressions be for an adult?",
+      "type": "section_miss",
+      "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+    },
+    {
+      "item_id": "CHK-002",
+      "category": "Adult Choking",
+      "question": "How do I perform the Heimlich manoeuvre?",
+      "type": "page_mismatch",
+      "detail": "Section 'Choking' retrieved but pages {239, 209, 220, 219, 188} not in expected {232, 233}"
+    },
+    {
+      "item_id": "CHK-003",
+      "category": "Adult Choking",
+      "question": "A person cannot breathe and is turning blue. What do I do?",
+      "type": "low_precision",
+      "detail": "P@5=0.20. Expected section: 'Choking'. Retrieved: ['Breathing difficulties', '', 'Drowning']"
+    },
+    {
+      "item_id": "BRN-004",
+      "category": "Burns",
+      "question": "A child spilled boiling water on their arm. What should I do first?",
+      "type": "page_mismatch",
+      "detail": "Section 'Burns' retrieved but pages {448, 289, 456, 347, 446} not in expected {273, 274}"
+    }
+  ],
+  "item_results": [
+    {
+      "id": "SB-001",
+      "question": "What should I do for severe external bleeding?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            256,
+            389,
+            258
+          ],
+          "scores": [
+            0.8105,
+            0.7236,
+            0.7112
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            256,
+            389,
+            258,
+            257,
+            259
+          ],
+          "scores": [
+            0.8105,
+            0.7236,
+            0.7112,
+            0.7085,
+            0.6953
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.75,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            256,
+            389,
+            258,
+            257,
+            259,
+            261,
+            259,
+            268
+          ],
+          "scores": [
+            0.8105,
+            0.7236,
+            0.7112,
+            0.7085,
+            0.6953,
+            0.6849,
+            0.6829,
+            0.6822
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Severe bleeding",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            256,
+            389,
+            258,
+            257,
+            259,
+            261,
+            259,
+            268,
+            260,
+            309
+          ],
+          "scores": [
+            0.8105,
+            0.7236,
+            0.7112,
+            0.7085,
+            0.6953,
+            0.6849,
+            0.6829,
+            0.6822,
+            0.672,
+            0.6702
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2056.1
+      ]
+    },
+    {
+      "id": "SB-002",
+      "question": "How do I apply direct pressure to stop bleeding?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265
+          ],
+          "scores": [
+            0.8114,
+            0.7991,
+            0.7982
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            256,
+            259
+          ],
+          "scores": [
+            0.8114,
+            0.7991,
+            0.7982,
+            0.7936,
+            0.7909
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            256,
+            259,
+            258,
+            261,
+            257
+          ],
+          "scores": [
+            0.8114,
+            0.7991,
+            0.7982,
+            0.7936,
+            0.7909,
+            0.7417,
+            0.7316,
+            0.7266
+          ]
+        },
+        "10": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 10,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            256,
+            259,
+            258,
+            261,
+            257,
+            261,
+            264
+          ],
+          "scores": [
+            0.8114,
+            0.7991,
+            0.7982,
+            0.7936,
+            0.7909,
+            0.7417,
+            0.7316,
+            0.7266,
+            0.7257,
+            0.7242
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2059.4
+      ]
+    },
+    {
+      "id": "SB-003",
+      "question": "When should I use a tourniquet?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            260,
+            265,
+            258
+          ],
+          "scores": [
+            0.792,
+            0.7585,
+            0.7575
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Snakebites"
+          ],
+          "retrieved_pages": [
+            260,
+            265,
+            258,
+            257,
+            344
+          ],
+          "scores": [
+            0.792,
+            0.7585,
+            0.7575,
+            0.755,
+            0.7441
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Snakebites",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            260,
+            265,
+            258,
+            257,
+            344,
+            261,
+            257,
+            263
+          ],
+          "scores": [
+            0.792,
+            0.7585,
+            0.7575,
+            0.755,
+            0.7441,
+            0.7362,
+            0.7341,
+            0.7332
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Snakebites",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            260,
+            265,
+            258,
+            257,
+            344,
+            261,
+            257,
+            263,
+            262,
+            259
+          ],
+          "scores": [
+            0.792,
+            0.7585,
+            0.7575,
+            0.755,
+            0.7441,
+            0.7362,
+            0.7341,
+            0.7332,
+            0.7259,
+            0.7219
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2061.4
+      ]
+    },
+    {
+      "id": "SB-004",
+      "question": "What are the signs of shock from blood loss?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Shock",
+            "Shock",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            388,
+            389,
+            309
+          ],
+          "scores": [
+            0.7646,
+            0.7624,
+            0.7297
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": 0.4,
+          "precision_scope_filter": 0.4,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Shock",
+            "Shock",
+            "Spinal injury",
+            "Decompression illness",
+            "Feeling faint"
+          ],
+          "retrieved_pages": [
+            388,
+            389,
+            309,
+            476,
+            402
+          ],
+          "scores": [
+            0.7646,
+            0.7624,
+            0.7297,
+            0.7119,
+            0.6992
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.25,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Shock",
+            "Shock",
+            "Spinal injury",
+            "Decompression illness",
+            "Feeling faint",
+            "Acute grief",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            388,
+            389,
+            309,
+            476,
+            402,
+            513,
+            260,
+            256
+          ],
+          "scores": [
+            0.7646,
+            0.7624,
+            0.7297,
+            0.7119,
+            0.6992,
+            0.6943,
+            0.6925,
+            0.6899
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.3,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Shock",
+            "Shock",
+            "Spinal injury",
+            "Decompression illness",
+            "Feeling faint",
+            "Acute grief",
+            "Severe bleeding",
+            "Severe bleeding",
+            "General approach",
+            "Shock"
+          ],
+          "retrieved_pages": [
+            388,
+            389,
+            309,
+            476,
+            402,
+            513,
+            260,
+            256,
+            117,
+            390
+          ],
+          "scores": [
+            0.7646,
+            0.7624,
+            0.7297,
+            0.7119,
+            0.6992,
+            0.6943,
+            0.6925,
+            0.6899,
+            0.686,
+            0.6853
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2068.7
+      ]
+    },
+    {
+      "id": "SB-005",
+      "question": "Should I remove an object embedded in a wound?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Cuts and grazes",
+            "Cuts and grazes",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            276,
+            275,
+            261
+          ],
+          "scores": [
+            0.7447,
+            0.7296,
+            0.7282
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Cuts and grazes",
+            "Cuts and grazes",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Amputation"
+          ],
+          "retrieved_pages": [
+            276,
+            275,
+            261,
+            267,
+            272
+          ],
+          "scores": [
+            0.7447,
+            0.7296,
+            0.7282,
+            0.7276,
+            0.7254
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.125,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Cuts and grazes",
+            "Cuts and grazes",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Amputation",
+            "Chest and abdomen injuries",
+            "Amputation",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            276,
+            275,
+            261,
+            267,
+            272,
+            269,
+            271,
+            269
+          ],
+          "scores": [
+            0.7447,
+            0.7296,
+            0.7282,
+            0.7276,
+            0.7254,
+            0.7236,
+            0.7162,
+            0.7161
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.1,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Cuts and grazes",
+            "Cuts and grazes",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Amputation",
+            "Chest and abdomen injuries",
+            "Amputation",
+            "Chest and abdomen injuries",
+            "Friction blisters",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            276,
+            275,
+            261,
+            267,
+            272,
+            269,
+            271,
+            269,
+            287,
+            267
+          ],
+          "scores": [
+            0.7447,
+            0.7296,
+            0.7282,
+            0.7276,
+            0.7254,
+            0.7236,
+            0.7162,
+            0.7161,
+            0.7063,
+            0.7049
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "page_mismatch",
+          "detail": "Section 'Severe bleeding' retrieved but pages {261, 267, 272, 275, 276} not in expected {258, 259}"
+        }
+      ],
+      "retrieval_times_ms": [
+        2057.4
+      ]
+    },
+    {
+      "id": "SB-006",
+      "question": "How do I help someone who is bleeding heavily from their arm?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock"
+          ],
+          "retrieved_pages": [
+            259,
+            256,
+            389
+          ],
+          "scores": [
+            0.7435,
+            0.7286,
+            0.7264
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            259,
+            256,
+            389,
+            259,
+            309
+          ],
+          "scores": [
+            0.7435,
+            0.7286,
+            0.7264,
+            0.7241,
+            0.7182
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Spinal injury",
+            "Chest pain (cardiac)",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            259,
+            256,
+            389,
+            259,
+            309,
+            360,
+            303,
+            302
+          ],
+          "scores": [
+            0.7435,
+            0.7286,
+            0.7264,
+            0.7241,
+            0.7182,
+            0.7131,
+            0.7108,
+            0.7108
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Spinal injury",
+            "Chest pain (cardiac)",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Amputation",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            259,
+            256,
+            389,
+            259,
+            309,
+            360,
+            303,
+            302,
+            272,
+            258
+          ],
+          "scores": [
+            0.7435,
+            0.7286,
+            0.7264,
+            0.7241,
+            0.7182,
+            0.7131,
+            0.7108,
+            0.7108,
+            0.7102,
+            0.7082
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2073.8
+      ]
+    },
+    {
+      "id": "SB-007",
+      "question": "What protective measures should I take before helping someone who is bleeding?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock"
+          ],
+          "retrieved_pages": [
+            259,
+            258,
+            389
+          ],
+          "scores": [
+            0.7909,
+            0.7877,
+            0.7827
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            259,
+            258,
+            389,
+            257,
+            259
+          ],
+          "scores": [
+            0.7909,
+            0.7877,
+            0.7827,
+            0.7793,
+            0.7689
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            259,
+            258,
+            389,
+            257,
+            259,
+            256,
+            268,
+            309
+          ],
+          "scores": [
+            0.7909,
+            0.7877,
+            0.7827,
+            0.7793,
+            0.7689,
+            0.7669,
+            0.7614,
+            0.7492
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest and abdomen injuries",
+            "Spinal injury",
+            "General approach",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            259,
+            258,
+            389,
+            257,
+            259,
+            256,
+            268,
+            309,
+            117,
+            257
+          ],
+          "scores": [
+            0.7909,
+            0.7877,
+            0.7827,
+            0.7793,
+            0.7689,
+            0.7669,
+            0.7614,
+            0.7492,
+            0.7468,
+            0.7457
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2060.5
+      ]
+    },
+    {
+      "id": "SB-008",
+      "question": "My friend has been stabbed and is bleeding. What are the first steps?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Chest and abdomen injuries",
+            "Spinal injury",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            268,
+            309,
+            258
+          ],
+          "scores": [
+            0.7214,
+            0.7133,
+            0.7094
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Chest and abdomen injuries",
+            "Spinal injury",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            268,
+            309,
+            258,
+            256,
+            259
+          ],
+          "scores": [
+            0.7214,
+            0.7133,
+            0.7094,
+            0.7016,
+            0.6999
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Chest and abdomen injuries",
+            "Spinal injury",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            268,
+            309,
+            258,
+            256,
+            259,
+            389,
+            257,
+            259
+          ],
+          "scores": [
+            0.7214,
+            0.7133,
+            0.7094,
+            0.7016,
+            0.6999,
+            0.696,
+            0.6945,
+            0.6942
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Chest and abdomen injuries",
+            "Spinal injury",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest pain (cardiac)",
+            "Amputation"
+          ],
+          "retrieved_pages": [
+            268,
+            309,
+            258,
+            256,
+            259,
+            389,
+            257,
+            259,
+            360,
+            272
+          ],
+          "scores": [
+            0.7214,
+            0.7133,
+            0.7094,
+            0.7016,
+            0.6999,
+            0.696,
+            0.6945,
+            0.6942,
+            0.6864,
+            0.6857
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2071.7
+      ]
+    },
+    {
+      "id": "SB-009",
+      "question": "Can I use a cloth to stop bleeding if I have no gloves?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265
+          ],
+          "scores": [
+            0.7653,
+            0.7573,
+            0.7517
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            259,
+            258
+          ],
+          "scores": [
+            0.7653,
+            0.7573,
+            0.7517,
+            0.7506,
+            0.7469
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            259,
+            258,
+            261,
+            257,
+            256
+          ],
+          "scores": [
+            0.7653,
+            0.7573,
+            0.7517,
+            0.7506,
+            0.7469,
+            0.7375,
+            0.7279,
+            0.7278
+          ]
+        },
+        "10": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 10,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            257,
+            259,
+            265,
+            259,
+            258,
+            261,
+            257,
+            256,
+            264,
+            256
+          ],
+          "scores": [
+            0.7653,
+            0.7573,
+            0.7517,
+            0.7506,
+            0.7469,
+            0.7375,
+            0.7279,
+            0.7278,
+            0.7266,
+            0.7209
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2057.8
+      ]
+    },
+    {
+      "id": "SB-010",
+      "question": "What is the difference between a minor cut and severe bleeding that needs first aid?",
+      "category": "Severe Bleeding",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            256,
+            258,
+            257
+          ],
+          "scores": [
+            0.8001,
+            0.7801,
+            0.7414
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            256,
+            258,
+            257,
+            389,
+            261
+          ],
+          "scores": [
+            0.8001,
+            0.7801,
+            0.7414,
+            0.7385,
+            0.7323
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.75,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Cuts and grazes",
+            "Severe bleeding",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            256,
+            258,
+            257,
+            389,
+            261,
+            275,
+            259,
+            257
+          ],
+          "scores": [
+            0.8001,
+            0.7801,
+            0.7414,
+            0.7385,
+            0.7323,
+            0.7302,
+            0.729,
+            0.7276
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Shock",
+            "Severe bleeding",
+            "Cuts and grazes",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            256,
+            258,
+            257,
+            389,
+            261,
+            275,
+            259,
+            257,
+            260,
+            268
+          ],
+          "scores": [
+            0.8001,
+            0.7801,
+            0.7414,
+            0.7385,
+            0.7323,
+            0.7302,
+            0.729,
+            0.7276,
+            0.7243,
+            0.7219
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2052.0
+      ]
+    },
+    {
+      "id": "CPR-001",
+      "question": "Someone is unconscious and not breathing normally. What should I do?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Drowning",
+            "",
+            "Breathing difficulties"
+          ],
+          "retrieved_pages": [
+            220,
+            163,
+            234
+          ],
+          "scores": [
+            0.8024,
+            0.7822,
+            0.7778
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": 0.4,
+          "precision_scope_filter": 0.4,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Drowning",
+            "",
+            "Breathing difficulties",
+            "Unresponsive and breathing normally",
+            ""
+          ],
+          "retrieved_pages": [
+            220,
+            163,
+            234,
+            154,
+            159
+          ],
+          "scores": [
+            0.8024,
+            0.7822,
+            0.7778,
+            0.7759,
+            0.7756
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.25,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Drowning",
+            "",
+            "Breathing difficulties",
+            "Unresponsive and breathing normally",
+            "",
+            "Drowning",
+            "Feeling faint",
+            ""
+          ],
+          "retrieved_pages": [
+            220,
+            163,
+            234,
+            154,
+            159,
+            219,
+            402,
+            161
+          ],
+          "scores": [
+            0.8024,
+            0.7822,
+            0.7778,
+            0.7759,
+            0.7756,
+            0.7705,
+            0.7687,
+            0.7653
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Drowning",
+            "",
+            "Breathing difficulties",
+            "Unresponsive and breathing normally",
+            "",
+            "Drowning",
+            "Feeling faint",
+            "",
+            "available",
+            ""
+          ],
+          "retrieved_pages": [
+            220,
+            163,
+            234,
+            154,
+            159,
+            219,
+            402,
+            161,
+            198,
+            161
+          ],
+          "scores": [
+            0.8024,
+            0.7822,
+            0.7778,
+            0.7759,
+            0.7756,
+            0.7705,
+            0.7687,
+            0.7653,
+            0.7613,
+            0.7585
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2068.8
+      ]
+    },
+    {
+      "id": "CPR-002",
+      "question": "How do I perform chest compressions correctly?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            160,
+            187,
+            159
+          ],
+          "scores": [
+            0.8116,
+            0.7995,
+            0.7722
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": 0.0,
+          "precision_scope_filter": 0.0,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            160,
+            187,
+            159,
+            186,
+            162
+          ],
+          "scores": [
+            0.8116,
+            0.7995,
+            0.7722,
+            0.7693,
+            0.7619
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            160,
+            187,
+            159,
+            186,
+            162,
+            188,
+            189,
+            268
+          ],
+          "scores": [
+            0.8116,
+            0.7995,
+            0.7722,
+            0.7693,
+            0.7619,
+            0.7394,
+            0.7372,
+            0.7356
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Chest and abdomen injuries",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            160,
+            187,
+            159,
+            186,
+            162,
+            188,
+            189,
+            268,
+            193,
+            160
+          ],
+          "scores": [
+            0.8116,
+            0.7995,
+            0.7722,
+            0.7693,
+            0.7619,
+            0.7394,
+            0.7372,
+            0.7356,
+            0.7303,
+            0.7294
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2081.4
+      ]
+    },
+    {
+      "id": "CPR-003",
+      "question": "What is the compression-to-breath ratio for CPR?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            194,
+            173,
+            187
+          ],
+          "scores": [
+            0.8355,
+            0.8349,
+            0.83
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            194,
+            173,
+            187,
+            166,
+            188
+          ],
+          "scores": [
+            0.8355,
+            0.8349,
+            0.83,
+            0.8274,
+            0.8145
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.125,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            194,
+            173,
+            187,
+            166,
+            188,
+            167,
+            173,
+            194
+          ],
+          "scores": [
+            0.8355,
+            0.8349,
+            0.83,
+            0.8274,
+            0.8145,
+            0.8129,
+            0.8004,
+            0.799
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.1,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            194,
+            173,
+            187,
+            166,
+            188,
+            167,
+            173,
+            194,
+            177,
+            160
+          ],
+          "scores": [
+            0.8355,
+            0.8349,
+            0.83,
+            0.8274,
+            0.8145,
+            0.8129,
+            0.8004,
+            0.799,
+            0.7942,
+            0.7897
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2085.1
+      ]
+    },
+    {
+      "id": "CPR-004",
+      "question": "A person collapsed and has no pulse. Should I start CPR?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            159,
+            159
+          ],
+          "scores": [
+            0.828,
+            0.8193,
+            0.8113
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "available",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            163,
+            159,
+            159,
+            198,
+            154
+          ],
+          "scores": [
+            0.828,
+            0.8193,
+            0.8113,
+            0.803,
+            0.7958
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "available",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            163,
+            159,
+            159,
+            198,
+            154,
+            220,
+            161,
+            188
+          ],
+          "scores": [
+            0.828,
+            0.8193,
+            0.8113,
+            0.803,
+            0.7958,
+            0.7934,
+            0.7898,
+            0.7894
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.3,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "available",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            159,
+            159,
+            198,
+            154,
+            220,
+            161,
+            188,
+            160,
+            162
+          ],
+          "scores": [
+            0.828,
+            0.8193,
+            0.8113,
+            0.803,
+            0.7958,
+            0.7934,
+            0.7898,
+            0.7894,
+            0.7891,
+            0.7808
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2051.4
+      ]
+    },
+    {
+      "id": "CPR-005",
+      "question": "Is it safe to do CPR if I am not trained?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            164,
+            165
+          ],
+          "scores": [
+            0.8008,
+            0.7903,
+            0.7823
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": 0.4,
+          "precision_scope_filter": 0.4,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            164,
+            165,
+            190,
+            159
+          ],
+          "scores": [
+            0.8008,
+            0.7903,
+            0.7823,
+            0.7821,
+            0.7743
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.25,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available"
+          ],
+          "retrieved_pages": [
+            163,
+            164,
+            165,
+            190,
+            159,
+            188,
+            171,
+            201
+          ],
+          "scores": [
+            0.8008,
+            0.7903,
+            0.7823,
+            0.7821,
+            0.7743,
+            0.7695,
+            0.7695,
+            0.7675
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available",
+            "",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            163,
+            164,
+            165,
+            190,
+            159,
+            188,
+            171,
+            201,
+            172,
+            220
+          ],
+          "scores": [
+            0.8008,
+            0.7903,
+            0.7823,
+            0.7821,
+            0.7743,
+            0.7695,
+            0.7695,
+            0.7675,
+            0.7628,
+            0.7627
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2084.6
+      ]
+    },
+    {
+      "id": "CPR-006",
+      "question": "When should I stop CPR?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available"
+          ],
+          "retrieved_pages": [
+            188,
+            161,
+            201
+          ],
+          "scores": [
+            0.7901,
+            0.7644,
+            0.7568
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": 0.0,
+          "precision_scope_filter": 0.0,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available",
+            "",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            188,
+            161,
+            201,
+            175,
+            220
+          ],
+          "scores": [
+            0.7901,
+            0.7644,
+            0.7568,
+            0.7554,
+            0.7522
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available",
+            "",
+            "Drowning",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            188,
+            161,
+            201,
+            175,
+            220,
+            181,
+            159,
+            192
+          ],
+          "scores": [
+            0.7901,
+            0.7644,
+            0.7568,
+            0.7554,
+            0.7522,
+            0.7521,
+            0.7507,
+            0.7423
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.1,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available",
+            "",
+            "Drowning",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "available"
+          ],
+          "retrieved_pages": [
+            188,
+            161,
+            201,
+            175,
+            220,
+            181,
+            159,
+            192,
+            163,
+            198
+          ],
+          "scores": [
+            0.7901,
+            0.7644,
+            0.7568,
+            0.7554,
+            0.7522,
+            0.7521,
+            0.7507,
+            0.7423,
+            0.7413,
+            0.7363
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)', 'Drowning']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2061.4
+      ]
+    },
+    {
+      "id": "CPR-007",
+      "question": "What does AED stand for and how do I use it?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "available",
+            "available",
+            "available"
+          ],
+          "retrieved_pages": [
+            196,
+            204,
+            204
+          ],
+          "scores": [
+            0.6882,
+            0.6858,
+            0.6711
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": 0.0,
+          "precision_scope_filter": 0.0,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "available",
+            "available",
+            "available",
+            "available",
+            "available"
+          ],
+          "retrieved_pages": [
+            196,
+            204,
+            204,
+            198,
+            197
+          ],
+          "scores": [
+            0.6882,
+            0.6858,
+            0.6711,
+            0.626,
+            0.616
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available"
+          ],
+          "retrieved_pages": [
+            196,
+            204,
+            204,
+            198,
+            197,
+            200,
+            196,
+            198
+          ],
+          "scores": [
+            0.6882,
+            0.6858,
+            0.6711,
+            0.626,
+            0.616,
+            0.6096,
+            0.6083,
+            0.6082
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "available",
+            "Glossary",
+            "available"
+          ],
+          "retrieved_pages": [
+            196,
+            204,
+            204,
+            198,
+            197,
+            200,
+            196,
+            198,
+            524,
+            203
+          ],
+          "scores": [
+            0.6882,
+            0.6858,
+            0.6711,
+            0.626,
+            0.616,
+            0.6096,
+            0.6083,
+            0.6082,
+            0.6052,
+            0.5964
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['available']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2074.2
+      ]
+    },
+    {
+      "id": "CPR-008",
+      "question": "The person is breathing but unconscious. Should I still do CPR?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and breathing normally",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            163,
+            154,
+            220
+          ],
+          "scores": [
+            0.803,
+            0.7795,
+            0.7752
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            154,
+            220,
+            161,
+            159
+          ],
+          "scores": [
+            0.803,
+            0.7795,
+            0.7752,
+            0.7711,
+            0.7695
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.125,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "",
+            "",
+            "available",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            163,
+            154,
+            220,
+            161,
+            159,
+            198,
+            188,
+            159
+          ],
+          "scores": [
+            0.803,
+            0.7795,
+            0.7752,
+            0.7711,
+            0.7695,
+            0.7574,
+            0.7523,
+            0.7514
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.1,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "",
+            "",
+            "available",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "overdose",
+            "overdose"
+          ],
+          "retrieved_pages": [
+            163,
+            154,
+            220,
+            161,
+            159,
+            198,
+            188,
+            159,
+            210,
+            209
+          ],
+          "scores": [
+            0.803,
+            0.7795,
+            0.7752,
+            0.7711,
+            0.7695,
+            0.7574,
+            0.7523,
+            0.7514,
+            0.7477,
+            0.7444
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "low_precision",
+          "detail": "P@5=0.20. Expected section: 'Unresponsive and breathing normally'. Retrieved: ['', 'Unresponsive and breathing normally', 'Drowning']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2063.0
+      ]
+    },
+    {
+      "id": "CPR-009",
+      "question": "What is the recovery position and when should I use it?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            156,
+            157,
+            157
+          ],
+          "scores": [
+            0.7308,
+            0.7084,
+            0.7076
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            156,
+            157,
+            157,
+            156,
+            152
+          ],
+          "scores": [
+            0.7308,
+            0.7084,
+            0.7076,
+            0.704,
+            0.6931
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "available",
+            "Fractures, sprains and strains",
+            "available"
+          ],
+          "retrieved_pages": [
+            156,
+            157,
+            157,
+            156,
+            152,
+            199,
+            303,
+            197
+          ],
+          "scores": [
+            0.7308,
+            0.7084,
+            0.7076,
+            0.704,
+            0.6931,
+            0.6853,
+            0.6745,
+            0.6654
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "available",
+            "Fractures, sprains and strains",
+            "available",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            156,
+            157,
+            157,
+            156,
+            152,
+            199,
+            303,
+            197,
+            154,
+            158
+          ],
+          "scores": [
+            0.7308,
+            0.7084,
+            0.7076,
+            0.704,
+            0.6931,
+            0.6853,
+            0.6745,
+            0.6654,
+            0.6613,
+            0.6594
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2058.4
+      ]
+    },
+    {
+      "id": "CPR-010",
+      "question": "Someone had a cardiac arrest. What are the immediate steps?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "",
+            "available",
+            "overdose"
+          ],
+          "retrieved_pages": [
+            161,
+            198,
+            209
+          ],
+          "scores": [
+            0.8303,
+            0.8183,
+            0.81
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "available",
+            "overdose",
+            "Drowning",
+            ""
+          ],
+          "retrieved_pages": [
+            161,
+            198,
+            209,
+            220,
+            159
+          ],
+          "scores": [
+            0.8303,
+            0.8183,
+            0.81,
+            0.8061,
+            0.7879
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.125,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "",
+            "available",
+            "overdose",
+            "Drowning",
+            "",
+            "Unresponsive and breathing normally",
+            "Hyperthermia",
+            ""
+          ],
+          "retrieved_pages": [
+            161,
+            198,
+            209,
+            220,
+            159,
+            154,
+            448,
+            162
+          ],
+          "scores": [
+            0.8303,
+            0.8183,
+            0.81,
+            0.8061,
+            0.7879,
+            0.7858,
+            0.784,
+            0.7809
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "",
+            "available",
+            "overdose",
+            "Drowning",
+            "",
+            "Unresponsive and breathing normally",
+            "Hyperthermia",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            161,
+            198,
+            209,
+            220,
+            159,
+            154,
+            448,
+            162,
+            188,
+            163
+          ],
+          "scores": [
+            0.8303,
+            0.8183,
+            0.81,
+            0.8061,
+            0.7879,
+            0.7858,
+            0.784,
+            0.7809,
+            0.7807,
+            0.774
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'overdose', 'Drowning']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2067.3
+      ]
+    },
+    {
+      "id": "CPR-011",
+      "question": "How deep should chest compressions be for an adult?",
+      "category": "CPR / Resuscitation",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            ""
+          ],
+          "retrieved_pages": [
+            187,
+            160,
+            170
+          ],
+          "scores": [
+            0.8011,
+            0.7983,
+            0.7958
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": 0.0,
+          "precision_scope_filter": 0.0,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            187,
+            160,
+            170,
+            194,
+            159
+          ],
+          "scores": [
+            0.8011,
+            0.7983,
+            0.7958,
+            0.7886,
+            0.7727
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            187,
+            160,
+            170,
+            194,
+            159,
+            171,
+            194,
+            169
+          ],
+          "scores": [
+            0.8011,
+            0.7983,
+            0.7958,
+            0.7886,
+            0.7727,
+            0.7593,
+            0.7468,
+            0.7466
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "",
+            "Unresponsive and abnormal breathing (baby and child)",
+            ""
+          ],
+          "retrieved_pages": [
+            187,
+            160,
+            170,
+            194,
+            159,
+            171,
+            194,
+            169,
+            192,
+            175
+          ],
+          "scores": [
+            0.8011,
+            0.7983,
+            0.7958,
+            0.7886,
+            0.7727,
+            0.7593,
+            0.7468,
+            0.7466,
+            0.7354,
+            0.7302
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "section_miss",
+          "detail": "Section 'Unresponsive and abnormal breathing' not in top-10. Retrieved: ['', 'Unresponsive and abnormal breathing (baby and child)']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2060.5
+      ]
+    },
+    {
+      "id": "CHK-001",
+      "question": "Someone is choking on food. How do I help them?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242
+          ],
+          "scores": [
+            0.7482,
+            0.7355,
+            0.7284
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            242
+          ],
+          "scores": [
+            0.7482,
+            0.7355,
+            0.7284,
+            0.7236,
+            0.7132
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Severe bleeding",
+            "Anxiety and panic"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            242,
+            220,
+            261,
+            517
+          ],
+          "scores": [
+            0.7482,
+            0.7355,
+            0.7284,
+            0.7236,
+            0.7132,
+            0.7084,
+            0.6919,
+            0.6882
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Severe bleeding",
+            "Anxiety and panic",
+            "Choking",
+            "Anxiety and panic"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            242,
+            220,
+            261,
+            517,
+            240,
+            518
+          ],
+          "scores": [
+            0.7482,
+            0.7355,
+            0.7284,
+            0.7236,
+            0.7132,
+            0.7084,
+            0.6919,
+            0.6882,
+            0.6862,
+            0.6861
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2052.5
+      ]
+    },
+    {
+      "id": "CHK-002",
+      "question": "How do I perform the Heimlich manoeuvre?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Drowning",
+            "Choking",
+            "overdose"
+          ],
+          "retrieved_pages": [
+            220,
+            239,
+            209
+          ],
+          "scores": [
+            0.6809,
+            0.6748,
+            0.6702
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Drowning",
+            "Choking",
+            "overdose",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            220,
+            239,
+            209,
+            188,
+            219
+          ],
+          "scores": [
+            0.6809,
+            0.6748,
+            0.6702,
+            0.6697,
+            0.6669
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Drowning",
+            "Choking",
+            "overdose",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Choking",
+            "Choking",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            220,
+            239,
+            209,
+            188,
+            219,
+            242,
+            242,
+            268
+          ],
+          "scores": [
+            0.6809,
+            0.6748,
+            0.6702,
+            0.6697,
+            0.6669,
+            0.6631,
+            0.6619,
+            0.6591
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Drowning",
+            "Choking",
+            "overdose",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Choking",
+            "Choking",
+            "Chest and abdomen injuries",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            220,
+            239,
+            209,
+            188,
+            219,
+            242,
+            242,
+            268,
+            240,
+            241
+          ],
+          "scores": [
+            0.6809,
+            0.6748,
+            0.6702,
+            0.6697,
+            0.6669,
+            0.6631,
+            0.6619,
+            0.6591,
+            0.6589,
+            0.6587
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "page_mismatch",
+          "detail": "Section 'Choking' retrieved but pages {239, 209, 220, 219, 188} not in expected {232, 233}"
+        }
+      ],
+      "retrieval_times_ms": [
+        2060.7
+      ]
+    },
+    {
+      "id": "CHK-003",
+      "question": "A person cannot breathe and is turning blue. What do I do?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 0,
+          "retrieved_sections": [
+            "Drowning",
+            "Drowning",
+            "Breathing difficulties"
+          ],
+          "retrieved_pages": [
+            220,
+            219,
+            234
+          ],
+          "scores": [
+            0.7108,
+            0.6956,
+            0.6844
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Drowning",
+            "Drowning",
+            "Breathing difficulties",
+            "",
+            "Breathing difficulties"
+          ],
+          "retrieved_pages": [
+            220,
+            219,
+            234,
+            161,
+            232
+          ],
+          "scores": [
+            0.7108,
+            0.6956,
+            0.6844,
+            0.676,
+            0.6715
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.125,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Drowning",
+            "Drowning",
+            "Breathing difficulties",
+            "",
+            "Breathing difficulties",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Hyperthermia"
+          ],
+          "retrieved_pages": [
+            220,
+            219,
+            234,
+            161,
+            232,
+            188,
+            215,
+            448
+          ],
+          "scores": [
+            0.7108,
+            0.6956,
+            0.6844,
+            0.676,
+            0.6715,
+            0.6664,
+            0.6641,
+            0.6639
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.3,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Drowning",
+            "Drowning",
+            "Breathing difficulties",
+            "",
+            "Breathing difficulties",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Hyperthermia",
+            "Breathing difficulties",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            220,
+            219,
+            234,
+            161,
+            232,
+            188,
+            215,
+            448,
+            233,
+            240
+          ],
+          "scores": [
+            0.7108,
+            0.6956,
+            0.6844,
+            0.676,
+            0.6715,
+            0.6664,
+            0.6641,
+            0.6639,
+            0.6627,
+            0.6621
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "low_precision",
+          "detail": "P@5=0.20. Expected section: 'Choking'. Retrieved: ['Breathing difficulties', '', 'Drowning']"
+        }
+      ],
+      "retrieval_times_ms": [
+        2062.1
+      ]
+    },
+    {
+      "id": "CHK-004",
+      "question": "Should I give back blows or abdominal thrusts first for a choking adult?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            242,
+            238
+          ],
+          "scores": [
+            0.8283,
+            0.8026,
+            0.7876
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            242,
+            238,
+            241,
+            239
+          ],
+          "scores": [
+            0.8283,
+            0.8026,
+            0.7876,
+            0.7801,
+            0.761
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            242,
+            238,
+            241,
+            239,
+            240,
+            243,
+            243
+          ],
+          "scores": [
+            0.8283,
+            0.8026,
+            0.7876,
+            0.7801,
+            0.761,
+            0.7385,
+            0.7375,
+            0.7235
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and breathing normally",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            242,
+            242,
+            238,
+            241,
+            239,
+            240,
+            243,
+            243,
+            154,
+            268
+          ],
+          "scores": [
+            0.8283,
+            0.8026,
+            0.7876,
+            0.7801,
+            0.761,
+            0.7385,
+            0.7375,
+            0.7235,
+            0.7075,
+            0.707
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2069.6
+      ]
+    },
+    {
+      "id": "CHK-005",
+      "question": "An adult is conscious but can only cough weakly. Is this a choking emergency?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            238,
+            239,
+            241
+          ],
+          "scores": [
+            0.7608,
+            0.7534,
+            0.7468
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Breathing difficulties",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            238,
+            239,
+            241,
+            232,
+            219
+          ],
+          "scores": [
+            0.7608,
+            0.7534,
+            0.7468,
+            0.7309,
+            0.7276
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Breathing difficulties",
+            "Drowning",
+            "Choking",
+            "Drowning",
+            "Nosebleeds"
+          ],
+          "retrieved_pages": [
+            238,
+            239,
+            241,
+            232,
+            219,
+            240,
+            220,
+            354
+          ],
+          "scores": [
+            0.7608,
+            0.7534,
+            0.7468,
+            0.7309,
+            0.7276,
+            0.7198,
+            0.7171,
+            0.7141
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Breathing difficulties",
+            "Drowning",
+            "Choking",
+            "Drowning",
+            "Nosebleeds",
+            "Sore throat",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            238,
+            239,
+            241,
+            232,
+            219,
+            240,
+            220,
+            354,
+            431,
+            152
+          ],
+          "scores": [
+            0.7608,
+            0.7534,
+            0.7468,
+            0.7309,
+            0.7276,
+            0.7198,
+            0.7171,
+            0.7141,
+            0.7104,
+            0.707
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2062.6
+      ]
+    },
+    {
+      "id": "CHK-006",
+      "question": "What should I do if the choking person loses consciousness?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Choking",
+            "Drowning",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            220,
+            238
+          ],
+          "scores": [
+            0.7693,
+            0.7677,
+            0.7502
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Drowning",
+            "Choking",
+            "Choking",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            241,
+            220,
+            238,
+            239,
+            218
+          ],
+          "scores": [
+            0.7693,
+            0.7677,
+            0.7502,
+            0.7476,
+            0.7246
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Drowning",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "available",
+            "Drowning",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            241,
+            220,
+            238,
+            239,
+            218,
+            198,
+            215,
+            219
+          ],
+          "scores": [
+            0.7693,
+            0.7677,
+            0.7502,
+            0.7476,
+            0.7246,
+            0.7232,
+            0.7174,
+            0.7159
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Drowning",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "available",
+            "Drowning",
+            "Drowning",
+            "Choking",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            241,
+            220,
+            238,
+            239,
+            218,
+            198,
+            215,
+            219,
+            242,
+            154
+          ],
+          "scores": [
+            0.7693,
+            0.7677,
+            0.7502,
+            0.7476,
+            0.7246,
+            0.7232,
+            0.7174,
+            0.7159,
+            0.7151,
+            0.7119
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2076.2
+      ]
+    },
+    {
+      "id": "CHK-007",
+      "question": "How do I help a pregnant woman who is choking?",
+      "category": "Adult Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            241,
+            239
+          ],
+          "scores": [
+            0.7715,
+            0.7441,
+            0.7299
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Emergency childbirth",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            241,
+            239,
+            421,
+            240
+          ],
+          "scores": [
+            0.7715,
+            0.7441,
+            0.7299,
+            0.7299,
+            0.7236
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.75,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Emergency childbirth",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            241,
+            239,
+            421,
+            240,
+            238,
+            219,
+            242
+          ],
+          "scores": [
+            0.7715,
+            0.7441,
+            0.7299,
+            0.7299,
+            0.7236,
+            0.7219,
+            0.7154,
+            0.714
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Emergency childbirth",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Anxiety and panic"
+          ],
+          "retrieved_pages": [
+            242,
+            241,
+            239,
+            421,
+            240,
+            238,
+            219,
+            242,
+            188,
+            518
+          ],
+          "scores": [
+            0.7715,
+            0.7441,
+            0.7299,
+            0.7299,
+            0.7236,
+            0.7219,
+            0.7154,
+            0.714,
+            0.7134,
+            0.6988
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2058.8
+      ]
+    },
+    {
+      "id": "ICHK-001",
+      "question": "My baby is choking. What should I do?",
+      "category": "Infant Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242
+          ],
+          "scores": [
+            0.7843,
+            0.7469,
+            0.7459
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            240
+          ],
+          "scores": [
+            0.7843,
+            0.7469,
+            0.7459,
+            0.7402,
+            0.7178
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Emergency childbirth"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            240,
+            188,
+            187,
+            421
+          ],
+          "scores": [
+            0.7843,
+            0.7469,
+            0.7459,
+            0.7402,
+            0.7178,
+            0.7171,
+            0.7133,
+            0.6949
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Emergency childbirth",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            241,
+            238,
+            242,
+            239,
+            240,
+            188,
+            187,
+            421,
+            187,
+            219
+          ],
+          "scores": [
+            0.7843,
+            0.7469,
+            0.7459,
+            0.7402,
+            0.7178,
+            0.7171,
+            0.7133,
+            0.6949,
+            0.6936,
+            0.6853
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2079.2
+      ]
+    },
+    {
+      "id": "ICHK-002",
+      "question": "How do I perform back blows on an infant who is choking?",
+      "category": "Infant Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            238,
+            242
+          ],
+          "scores": [
+            0.8315,
+            0.7716,
+            0.7649
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            238,
+            242,
+            240,
+            241
+          ],
+          "scores": [
+            0.8315,
+            0.7716,
+            0.7649,
+            0.7632,
+            0.7548
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.75,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            242,
+            238,
+            242,
+            240,
+            241,
+            239,
+            219,
+            188
+          ],
+          "scores": [
+            0.8315,
+            0.7716,
+            0.7649,
+            0.7632,
+            0.7548,
+            0.7441,
+            0.6961,
+            0.6949
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Drowning",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            242,
+            238,
+            242,
+            240,
+            241,
+            239,
+            219,
+            188,
+            187,
+            187
+          ],
+          "scores": [
+            0.8315,
+            0.7716,
+            0.7649,
+            0.7632,
+            0.7548,
+            0.7441,
+            0.6961,
+            0.6949,
+            0.6914,
+            0.6902
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2067.2
+      ]
+    },
+    {
+      "id": "ICHK-003",
+      "question": "A toddler has swallowed something and is not breathing. What do I do?",
+      "category": "Infant Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Choking",
+            "Croup",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            250,
+            239
+          ],
+          "scores": [
+            0.7124,
+            0.6933,
+            0.6878
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Croup",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            241,
+            250,
+            239,
+            238,
+            187
+          ],
+          "scores": [
+            0.7124,
+            0.6933,
+            0.6878,
+            0.6838,
+            0.6832
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Croup",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            241,
+            250,
+            239,
+            238,
+            187,
+            219,
+            188,
+            240
+          ],
+          "scores": [
+            0.7124,
+            0.6933,
+            0.6878,
+            0.6838,
+            0.6832,
+            0.6797,
+            0.6769,
+            0.6656
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Croup",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Drowning",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Choking",
+            "Croup",
+            "Poisoning"
+          ],
+          "retrieved_pages": [
+            241,
+            250,
+            239,
+            238,
+            187,
+            219,
+            188,
+            240,
+            251,
+            352
+          ],
+          "scores": [
+            0.7124,
+            0.6933,
+            0.6878,
+            0.6838,
+            0.6832,
+            0.6797,
+            0.6769,
+            0.6656,
+            0.6608,
+            0.6511
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2078.4
+      ]
+    },
+    {
+      "id": "ICHK-004",
+      "question": "Is it safe to do abdominal thrusts on a baby?",
+      "category": "Infant Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            243,
+            241
+          ],
+          "scores": [
+            0.736,
+            0.7195,
+            0.7185
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "available"
+          ],
+          "retrieved_pages": [
+            242,
+            243,
+            241,
+            239,
+            204
+          ],
+          "scores": [
+            0.736,
+            0.7195,
+            0.7185,
+            0.6781,
+            0.6775
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "available",
+            "Chest and abdomen injuries",
+            "Emergency childbirth",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            242,
+            243,
+            241,
+            239,
+            204,
+            267,
+            424,
+            238
+          ],
+          "scores": [
+            0.736,
+            0.7195,
+            0.7185,
+            0.6781,
+            0.6775,
+            0.6767,
+            0.6751,
+            0.672
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "available",
+            "Chest and abdomen injuries",
+            "Emergency childbirth",
+            "Choking",
+            "Emergency childbirth",
+            "Emergency childbirth"
+          ],
+          "retrieved_pages": [
+            242,
+            243,
+            241,
+            239,
+            204,
+            267,
+            424,
+            238,
+            421,
+            425
+          ],
+          "scores": [
+            0.736,
+            0.7195,
+            0.7185,
+            0.6781,
+            0.6775,
+            0.6767,
+            0.6751,
+            0.672,
+            0.6637,
+            0.6627
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2080.1
+      ]
+    },
+    {
+      "id": "ICHK-005",
+      "question": "How does infant choking first aid differ from adult choking?",
+      "category": "Infant Choking",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking"
+          ],
+          "retrieved_pages": [
+            239,
+            238,
+            241
+          ],
+          "scores": [
+            0.7844,
+            0.7796,
+            0.7758
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            239,
+            238,
+            241,
+            242,
+            192
+          ],
+          "scores": [
+            0.7844,
+            0.7796,
+            0.7758,
+            0.7428,
+            0.7403
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "available",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            239,
+            238,
+            241,
+            242,
+            192,
+            204,
+            186,
+            189
+          ],
+          "scores": [
+            0.7844,
+            0.7796,
+            0.7758,
+            0.7428,
+            0.7403,
+            0.7239,
+            0.7238,
+            0.7222
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Choking",
+            "Choking",
+            "Choking",
+            "Choking",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "available",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)",
+            "Unresponsive and abnormal breathing (baby and child)"
+          ],
+          "retrieved_pages": [
+            239,
+            238,
+            241,
+            242,
+            192,
+            204,
+            186,
+            189,
+            190,
+            193
+          ],
+          "scores": [
+            0.7844,
+            0.7796,
+            0.7758,
+            0.7428,
+            0.7403,
+            0.7239,
+            0.7238,
+            0.7222,
+            0.722,
+            0.7213
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2075.1
+      ]
+    },
+    {
+      "id": "BRN-001",
+      "question": "How do I treat a burn injury?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            292,
+            290
+          ],
+          "scores": [
+            0.7795,
+            0.7771,
+            0.7769
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            292,
+            290,
+            291,
+            289
+          ],
+          "scores": [
+            0.7795,
+            0.7771,
+            0.7769,
+            0.7597,
+            0.7535
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Fractures, sprains and strains",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            292,
+            290,
+            291,
+            289,
+            288,
+            302,
+            291
+          ],
+          "scores": [
+            0.7795,
+            0.7771,
+            0.7769,
+            0.7597,
+            0.7535,
+            0.7516,
+            0.7349,
+            0.7344
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Fractures, sprains and strains",
+            "Burns",
+            "Aquatic animal injuries",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            289,
+            292,
+            290,
+            291,
+            289,
+            288,
+            302,
+            291,
+            335,
+            268
+          ],
+          "scores": [
+            0.7795,
+            0.7771,
+            0.7769,
+            0.7597,
+            0.7535,
+            0.7516,
+            0.7349,
+            0.7344,
+            0.7343,
+            0.7263
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2064.6
+      ]
+    },
+    {
+      "id": "BRN-002",
+      "question": "Should I put ice on a burn?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290
+          ],
+          "scores": [
+            0.7616,
+            0.7605,
+            0.7534
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Hypothermia"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            290,
+            463
+          ],
+          "scores": [
+            0.7616,
+            0.7605,
+            0.7534,
+            0.7356,
+            0.7254
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Hypothermia",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            290,
+            463,
+            289,
+            291,
+            292
+          ],
+          "scores": [
+            0.7616,
+            0.7605,
+            0.7534,
+            0.7356,
+            0.7254,
+            0.7178,
+            0.7072,
+            0.7061
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Hypothermia",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            290,
+            463,
+            289,
+            291,
+            292,
+            292,
+            293
+          ],
+          "scores": [
+            0.7616,
+            0.7605,
+            0.7534,
+            0.7356,
+            0.7254,
+            0.7178,
+            0.7072,
+            0.7061,
+            0.7032,
+            0.7023
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2068.7
+      ]
+    },
+    {
+      "id": "BRN-003",
+      "question": "How long should I cool a burn under running water?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Aquatic animal injuries"
+          ],
+          "retrieved_pages": [
+            288,
+            290,
+            335
+          ],
+          "scores": [
+            0.8016,
+            0.7996,
+            0.7702
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Aquatic animal injuries",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            288,
+            290,
+            335,
+            289,
+            292
+          ],
+          "scores": [
+            0.8016,
+            0.7996,
+            0.7702,
+            0.7697,
+            0.7537
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Aquatic animal injuries",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            288,
+            290,
+            335,
+            289,
+            292,
+            290,
+            289,
+            291
+          ],
+          "scores": [
+            0.8016,
+            0.7996,
+            0.7702,
+            0.7697,
+            0.7537,
+            0.7495,
+            0.7163,
+            0.6895
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Aquatic animal injuries",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            288,
+            290,
+            335,
+            289,
+            292,
+            290,
+            289,
+            291,
+            295,
+            291
+          ],
+          "scores": [
+            0.8016,
+            0.7996,
+            0.7702,
+            0.7697,
+            0.7537,
+            0.7495,
+            0.7163,
+            0.6895,
+            0.6881,
+            0.6877
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2080.7
+      ]
+    },
+    {
+      "id": "BRN-004",
+      "question": "A child spilled boiling water on their arm. What should I do first?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Burns",
+            "Hyperthermia",
+            "Hyperthermia"
+          ],
+          "retrieved_pages": [
+            289,
+            448,
+            446
+          ],
+          "scores": [
+            0.7013,
+            0.6606,
+            0.6458
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": 0.2,
+          "precision_scope_filter": 0.2,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Burns",
+            "Hyperthermia",
+            "Hyperthermia",
+            "Poisoning",
+            "Dehydration"
+          ],
+          "retrieved_pages": [
+            289,
+            448,
+            446,
+            347,
+            456
+          ],
+          "scores": [
+            0.7013,
+            0.6606,
+            0.6458,
+            0.6445,
+            0.6381
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.25,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Burns",
+            "Hyperthermia",
+            "Hyperthermia",
+            "Poisoning",
+            "Dehydration",
+            "Burns",
+            "Aquatic animal injuries",
+            "Dehydration"
+          ],
+          "retrieved_pages": [
+            289,
+            448,
+            446,
+            347,
+            456,
+            288,
+            335,
+            454
+          ],
+          "scores": [
+            0.7013,
+            0.6606,
+            0.6458,
+            0.6445,
+            0.6381,
+            0.6366,
+            0.635,
+            0.634
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.2,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Burns",
+            "Hyperthermia",
+            "Hyperthermia",
+            "Poisoning",
+            "Dehydration",
+            "Burns",
+            "Aquatic animal injuries",
+            "Dehydration",
+            "Aquatic animal injuries",
+            "Poisoning"
+          ],
+          "retrieved_pages": [
+            289,
+            448,
+            446,
+            347,
+            456,
+            288,
+            335,
+            454,
+            335,
+            349
+          ],
+          "scores": [
+            0.7013,
+            0.6606,
+            0.6458,
+            0.6445,
+            0.6381,
+            0.6366,
+            0.635,
+            0.634,
+            0.6333,
+            0.6312
+          ]
+        }
+      },
+      "failure_modes": [
+        {
+          "type": "page_mismatch",
+          "detail": "Section 'Burns' retrieved but pages {448, 289, 456, 347, 446} not in expected {273, 274}"
+        }
+      ],
+      "retrieval_times_ms": [
+        2065.3
+      ]
+    },
+    {
+      "id": "BRN-005",
+      "question": "Should I burst a blister from a burn?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Friction blisters",
+            "Friction blisters",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            284,
+            287,
+            288
+          ],
+          "scores": [
+            0.755,
+            0.7465,
+            0.7403
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Friction blisters",
+            "Friction blisters",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            284,
+            287,
+            288,
+            289,
+            290
+          ],
+          "scores": [
+            0.755,
+            0.7465,
+            0.7403,
+            0.7403,
+            0.7382
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Friction blisters",
+            "Friction blisters",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Friction blisters",
+            "Friction blisters",
+            "Friction blisters"
+          ],
+          "retrieved_pages": [
+            284,
+            287,
+            288,
+            289,
+            290,
+            283,
+            284,
+            285
+          ],
+          "scores": [
+            0.755,
+            0.7465,
+            0.7403,
+            0.7403,
+            0.7382,
+            0.7308,
+            0.7295,
+            0.7229
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.3,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Friction blisters",
+            "Friction blisters",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Friction blisters",
+            "Friction blisters",
+            "Friction blisters",
+            "Friction blisters",
+            "Friction blisters"
+          ],
+          "retrieved_pages": [
+            284,
+            287,
+            288,
+            289,
+            290,
+            283,
+            284,
+            285,
+            285,
+            286
+          ],
+          "scores": [
+            0.755,
+            0.7465,
+            0.7403,
+            0.7403,
+            0.7382,
+            0.7308,
+            0.7295,
+            0.7229,
+            0.7078,
+            0.7054
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2039.1
+      ]
+    },
+    {
+      "id": "BRN-006",
+      "question": "How do I classify the severity of a burn?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            290,
+            289,
+            292
+          ],
+          "scores": [
+            0.7588,
+            0.7511,
+            0.7331
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            290,
+            289,
+            292,
+            289,
+            288
+          ],
+          "scores": [
+            0.7588,
+            0.7511,
+            0.7331,
+            0.7183,
+            0.7119
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            290,
+            289,
+            292,
+            289,
+            288,
+            292,
+            291,
+            291
+          ],
+          "scores": [
+            0.7588,
+            0.7511,
+            0.7331,
+            0.7183,
+            0.7119,
+            0.7012,
+            0.6944,
+            0.677
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Shock",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            290,
+            289,
+            292,
+            289,
+            288,
+            292,
+            291,
+            291,
+            389,
+            293
+          ],
+          "scores": [
+            0.7588,
+            0.7511,
+            0.7331,
+            0.7183,
+            0.7119,
+            0.7012,
+            0.6944,
+            0.677,
+            0.6719,
+            0.6706
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2057.1
+      ]
+    },
+    {
+      "id": "BRN-007",
+      "question": "What should I NOT do when treating a burn?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            289,
+            288
+          ],
+          "scores": [
+            0.7746,
+            0.7736,
+            0.7655
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            289,
+            288,
+            290,
+            292
+          ],
+          "scores": [
+            0.7746,
+            0.7736,
+            0.7655,
+            0.7618,
+            0.752
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            289,
+            288,
+            290,
+            292,
+            291,
+            290,
+            288
+          ],
+          "scores": [
+            0.7746,
+            0.7736,
+            0.7655,
+            0.7618,
+            0.752,
+            0.7446,
+            0.733,
+            0.733
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Hypothermia"
+          ],
+          "retrieved_pages": [
+            289,
+            289,
+            288,
+            290,
+            292,
+            291,
+            290,
+            288,
+            291,
+            463
+          ],
+          "scores": [
+            0.7746,
+            0.7736,
+            0.7655,
+            0.7618,
+            0.752,
+            0.7446,
+            0.733,
+            0.733,
+            0.7024,
+            0.6989
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2076.5
+      ]
+    },
+    {
+      "id": "BRN-008",
+      "question": "How do I treat a chemical burn?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            291,
+            289,
+            289
+          ],
+          "scores": [
+            0.8133,
+            0.7952,
+            0.7841
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            291,
+            289,
+            289,
+            288,
+            290
+          ],
+          "scores": [
+            0.8133,
+            0.7952,
+            0.7841,
+            0.7824,
+            0.7634
+          ]
+        },
+        "8": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 8,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            291,
+            289,
+            289,
+            288,
+            290,
+            292,
+            288,
+            290
+          ],
+          "scores": [
+            0.8133,
+            0.7952,
+            0.7841,
+            0.7824,
+            0.7634,
+            0.7438,
+            0.7229,
+            0.7184
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Cuts and grazes",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            291,
+            289,
+            289,
+            288,
+            290,
+            292,
+            288,
+            290,
+            276,
+            295
+          ],
+          "scores": [
+            0.8133,
+            0.7952,
+            0.7841,
+            0.7824,
+            0.7634,
+            0.7438,
+            0.7229,
+            0.7184,
+            0.7152,
+            0.7089
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2047.8
+      ]
+    },
+    {
+      "id": "BRN-009",
+      "question": "When is a burn considered a medical emergency requiring hospital treatment?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290
+          ],
+          "scores": [
+            0.7478,
+            0.7298,
+            0.7195
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            292,
+            292
+          ],
+          "scores": [
+            0.7478,
+            0.7298,
+            0.7195,
+            0.7098,
+            0.7035
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.75,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Glossary",
+            "Workplace"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            292,
+            292,
+            291,
+            525,
+            46
+          ],
+          "scores": [
+            0.7478,
+            0.7298,
+            0.7195,
+            0.7098,
+            0.7035,
+            0.6961,
+            0.6959,
+            0.6954
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Glossary",
+            "Workplace",
+            "Shock",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            288,
+            290,
+            292,
+            292,
+            291,
+            525,
+            46,
+            388,
+            293
+          ],
+          "scores": [
+            0.7478,
+            0.7298,
+            0.7195,
+            0.7098,
+            0.7035,
+            0.6961,
+            0.6959,
+            0.6954,
+            0.6945,
+            0.692
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2052.4
+      ]
+    },
+    {
+      "id": "BRN-010",
+      "question": "What is the best way to cover a burn wound?",
+      "category": "Burns",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            290,
+            289
+          ],
+          "scores": [
+            0.7945,
+            0.7741,
+            0.7645
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Cuts and grazes"
+          ],
+          "retrieved_pages": [
+            289,
+            290,
+            289,
+            290,
+            276
+          ],
+          "scores": [
+            0.7945,
+            0.7741,
+            0.7645,
+            0.7571,
+            0.7554
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Cuts and grazes",
+            "Burns",
+            "Burns",
+            "Cuts and grazes"
+          ],
+          "retrieved_pages": [
+            289,
+            290,
+            289,
+            290,
+            276,
+            288,
+            291,
+            275
+          ],
+          "scores": [
+            0.7945,
+            0.7741,
+            0.7645,
+            0.7571,
+            0.7554,
+            0.7527,
+            0.7423,
+            0.7417
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.9,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 9,
+          "retrieved_sections": [
+            "Burns",
+            "Burns",
+            "Burns",
+            "Burns",
+            "Cuts and grazes",
+            "Burns",
+            "Burns",
+            "Cuts and grazes",
+            "Burns",
+            "Burns"
+          ],
+          "retrieved_pages": [
+            289,
+            290,
+            289,
+            290,
+            276,
+            288,
+            291,
+            275,
+            292,
+            291
+          ],
+          "scores": [
+            0.7945,
+            0.7741,
+            0.7645,
+            0.7571,
+            0.7554,
+            0.7527,
+            0.7423,
+            0.7417,
+            0.7348,
+            0.7135
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2070.9
+      ]
+    },
+    {
+      "id": "FRX-001",
+      "question": "How do I help someone with a suspected fracture?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            309
+          ],
+          "scores": [
+            0.8233,
+            0.7987,
+            0.7372
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            309,
+            303,
+            301
+          ],
+          "scores": [
+            0.8233,
+            0.7987,
+            0.7372,
+            0.7343,
+            0.7325
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Chest and abdomen injuries",
+            "General approach"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            309,
+            303,
+            301,
+            303,
+            268,
+            117
+          ],
+          "scores": [
+            0.8233,
+            0.7987,
+            0.7372,
+            0.7343,
+            0.7325,
+            0.7271,
+            0.7136,
+            0.7121
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Chest and abdomen injuries",
+            "General approach",
+            "Spinal injury",
+            "General approach"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            309,
+            303,
+            301,
+            303,
+            268,
+            117,
+            308,
+            121
+          ],
+          "scores": [
+            0.8233,
+            0.7987,
+            0.7372,
+            0.7343,
+            0.7325,
+            0.7271,
+            0.7136,
+            0.7121,
+            0.706,
+            0.6995
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2074.1
+      ]
+    },
+    {
+      "id": "FRX-002",
+      "question": "Should I try to straighten a broken bone?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            301,
+            309,
+            302
+          ],
+          "scores": [
+            0.7257,
+            0.7109,
+            0.7019
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            301,
+            309,
+            302,
+            303,
+            309
+          ],
+          "scores": [
+            0.7257,
+            0.7109,
+            0.7019,
+            0.6865,
+            0.6789
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            301,
+            309,
+            302,
+            303,
+            309,
+            305,
+            303,
+            308
+          ],
+          "scores": [
+            0.7257,
+            0.7109,
+            0.7019,
+            0.6865,
+            0.6789,
+            0.6511,
+            0.6338,
+            0.6311
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Dental avulsion",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            301,
+            309,
+            302,
+            303,
+            309,
+            305,
+            303,
+            308,
+            281,
+            261
+          ],
+          "scores": [
+            0.7257,
+            0.7109,
+            0.7019,
+            0.6865,
+            0.6789,
+            0.6511,
+            0.6338,
+            0.6311,
+            0.6283,
+            0.6272
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2396.2
+      ]
+    },
+    {
+      "id": "FRX-003",
+      "question": "How do I make a splint for a broken arm?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301
+          ],
+          "scores": [
+            0.7783,
+            0.7067,
+            0.7022
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Amputation"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            303,
+            272
+          ],
+          "scores": [
+            0.7783,
+            0.7067,
+            0.7022,
+            0.6756,
+            0.6581
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Amputation",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Severe bleeding"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            303,
+            272,
+            309,
+            302,
+            261
+          ],
+          "scores": [
+            0.7783,
+            0.7067,
+            0.7022,
+            0.6756,
+            0.6581,
+            0.6556,
+            0.6428,
+            0.6395
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 6,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Amputation",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Severe bleeding",
+            "Severe bleeding",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            303,
+            272,
+            309,
+            302,
+            261,
+            256,
+            304
+          ],
+          "scores": [
+            0.7783,
+            0.7067,
+            0.7022,
+            0.6756,
+            0.6581,
+            0.6556,
+            0.6428,
+            0.6395,
+            0.6326,
+            0.6242
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2081.5
+      ]
+    },
+    {
+      "id": "FRX-004",
+      "question": "What are the signs of a broken bone?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            301
+          ],
+          "scores": [
+            0.7195,
+            0.7037,
+            0.7019
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": 0.4,
+          "precision_scope_filter": 0.4,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            301,
+            308,
+            309
+          ],
+          "scores": [
+            0.7195,
+            0.7037,
+            0.7019,
+            0.659,
+            0.643
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.25,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury",
+            "",
+            "Head injury and concussion",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            301,
+            308,
+            309,
+            5,
+            314,
+            307
+          ],
+          "scores": [
+            0.7195,
+            0.7037,
+            0.7019,
+            0.659,
+            0.643,
+            0.6385,
+            0.6325,
+            0.621
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury",
+            "",
+            "Head injury and concussion",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            302,
+            309,
+            301,
+            308,
+            309,
+            5,
+            314,
+            307,
+            302,
+            303
+          ],
+          "scores": [
+            0.7195,
+            0.7037,
+            0.7019,
+            0.659,
+            0.643,
+            0.6385,
+            0.6325,
+            0.621,
+            0.6114,
+            0.6086
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2060.6
+      ]
+    },
+    {
+      "id": "FRX-005",
+      "question": "Someone fell and I think their leg might be broken. What should I do?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.3333,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 1,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            307
+          ],
+          "scores": [
+            0.7537,
+            0.7437,
+            0.6856
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            307,
+            301,
+            301
+          ],
+          "scores": [
+            0.7537,
+            0.7437,
+            0.6856,
+            0.6851,
+            0.677
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Acute lower back pain",
+            "Chest and abdomen injuries",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            307,
+            301,
+            301,
+            319,
+            268,
+            303
+          ],
+          "scores": [
+            0.7537,
+            0.7437,
+            0.6856,
+            0.6851,
+            0.677,
+            0.6752,
+            0.6678,
+            0.6597
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Acute lower back pain",
+            "Chest and abdomen injuries",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Head injury and concussion"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            307,
+            301,
+            301,
+            319,
+            268,
+            303,
+            302,
+            314
+          ],
+          "scores": [
+            0.7537,
+            0.7437,
+            0.6856,
+            0.6851,
+            0.677,
+            0.6752,
+            0.6678,
+            0.6597,
+            0.6542,
+            0.6477
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2059.4
+      ]
+    },
+    {
+      "id": "FRX-006",
+      "question": "How is a sprain different from a fracture?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            301,
+            302,
+            302
+          ],
+          "scores": [
+            0.791,
+            0.777,
+            0.7584
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.8,
+          "precision_threshold_0.55": 0.8,
+          "precision_scope_filter": 0.8,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            301,
+            302,
+            302,
+            303,
+            308
+          ],
+          "scores": [
+            0.791,
+            0.777,
+            0.7584,
+            0.7421,
+            0.7248
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.875,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            301,
+            302,
+            302,
+            303,
+            308,
+            305,
+            306,
+            305
+          ],
+          "scores": [
+            0.791,
+            0.777,
+            0.7584,
+            0.7421,
+            0.7248,
+            0.7046,
+            0.6873,
+            0.684
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.7,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 7,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            301,
+            302,
+            302,
+            303,
+            308,
+            305,
+            306,
+            305,
+            309,
+            309
+          ],
+          "scores": [
+            0.791,
+            0.777,
+            0.7584,
+            0.7421,
+            0.7248,
+            0.7046,
+            0.6873,
+            0.684,
+            0.683,
+            0.6796
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2072.5
+      ]
+    },
+    {
+      "id": "FRX-007",
+      "question": "What is the RICE method for treating sprains?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301
+          ],
+          "scores": [
+            0.7114,
+            0.6912,
+            0.6845
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Acute lower back pain",
+            "Cuts and grazes"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            320,
+            276
+          ],
+          "scores": [
+            0.7114,
+            0.6912,
+            0.6845,
+            0.6795,
+            0.6535
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Acute lower back pain",
+            "Cuts and grazes",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            320,
+            276,
+            309,
+            304,
+            303
+          ],
+          "scores": [
+            0.7114,
+            0.6912,
+            0.6845,
+            0.6795,
+            0.6535,
+            0.6446,
+            0.6435,
+            0.6387
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Acute lower back pain",
+            "Cuts and grazes",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Feeling faint",
+            "Acute lower back pain"
+          ],
+          "retrieved_pages": [
+            303,
+            302,
+            301,
+            320,
+            276,
+            309,
+            304,
+            303,
+            403,
+            318
+          ],
+          "scores": [
+            0.7114,
+            0.6912,
+            0.6845,
+            0.6795,
+            0.6535,
+            0.6446,
+            0.6435,
+            0.6387,
+            0.6385,
+            0.637
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2057.6
+      ]
+    },
+    {
+      "id": "FRX-008",
+      "question": "I suspect someone has a spinal injury after a fall. How should I position them?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308
+          ],
+          "scores": [
+            0.8194,
+            0.7897,
+            0.7736
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Unresponsive and breathing normally",
+            "Drowning"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            154,
+            227
+          ],
+          "scores": [
+            0.8194,
+            0.7897,
+            0.7736,
+            0.7606,
+            0.7525
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "Spinal injury",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            154,
+            227,
+            310,
+            157,
+            156
+          ],
+          "scores": [
+            0.8194,
+            0.7897,
+            0.7736,
+            0.7606,
+            0.7525,
+            0.746,
+            0.745,
+            0.7418
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.4,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 4,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Unresponsive and breathing normally",
+            "Drowning",
+            "Spinal injury",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            154,
+            227,
+            310,
+            157,
+            156,
+            152,
+            302
+          ],
+          "scores": [
+            0.8194,
+            0.7897,
+            0.7736,
+            0.7606,
+            0.7525,
+            0.746,
+            0.745,
+            0.7418,
+            0.7398,
+            0.7364
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2061.8
+      ]
+    },
+    {
+      "id": "FRX-009",
+      "question": "Should I move someone with a suspected spine fracture?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308
+          ],
+          "scores": [
+            0.7595,
+            0.7435,
+            0.74
+          ]
+        },
+        "5": {
+          "precision_baseline": 1.0,
+          "precision_threshold_0.55": 1.0,
+          "precision_scope_filter": 1.0,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            309,
+            310
+          ],
+          "scores": [
+            0.7595,
+            0.7435,
+            0.74,
+            0.7389,
+            0.7299
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.625,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            309,
+            310,
+            302,
+            158,
+            154
+          ],
+          "scores": [
+            0.7595,
+            0.7435,
+            0.74,
+            0.7389,
+            0.7299,
+            0.7296,
+            0.7146,
+            0.7142
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.5,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 5,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Unresponsive and breathing normally",
+            "Unresponsive and breathing normally",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            307,
+            309,
+            308,
+            309,
+            310,
+            302,
+            158,
+            154,
+            301,
+            303
+          ],
+          "scores": [
+            0.7595,
+            0.7435,
+            0.74,
+            0.7389,
+            0.7299,
+            0.7296,
+            0.7146,
+            0.7142,
+            0.7121,
+            0.7049
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2068.0
+      ]
+    },
+    {
+      "id": "FRX-010",
+      "question": "What should I do while waiting for the ambulance after a suspected fracture?",
+      "category": "Bone Fracture",
+      "scope": "IN_SCOPE",
+      "k_results": {
+        "3": {
+          "precision_baseline": 0.6667,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 2,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            303
+          ],
+          "scores": [
+            0.7946,
+            0.789,
+            0.7336
+          ]
+        },
+        "5": {
+          "precision_baseline": 0.6,
+          "precision_threshold_0.55": 0.6,
+          "precision_scope_filter": 0.6,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "overdose"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            303,
+            301,
+            209
+          ],
+          "scores": [
+            0.7946,
+            0.789,
+            0.7336,
+            0.7301,
+            0.73
+          ]
+        },
+        "8": {
+          "precision_baseline": 0.375,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "overdose",
+            "Chest pain (cardiac)",
+            "Spinal injury",
+            "Chest and abdomen injuries"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            303,
+            301,
+            209,
+            360,
+            309,
+            268
+          ],
+          "scores": [
+            0.7946,
+            0.789,
+            0.7336,
+            0.7301,
+            0.73,
+            0.7218,
+            0.7179,
+            0.7171
+          ]
+        },
+        "10": {
+          "precision_baseline": 0.3,
+          "precision_threshold_0.55": null,
+          "precision_scope_filter": null,
+          "relevant_count": 3,
+          "retrieved_sections": [
+            "Spinal injury",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "Fractures, sprains and strains",
+            "overdose",
+            "Chest pain (cardiac)",
+            "Spinal injury",
+            "Chest and abdomen injuries",
+            "Stroke",
+            "Seizure"
+          ],
+          "retrieved_pages": [
+            309,
+            302,
+            303,
+            301,
+            209,
+            360,
+            309,
+            268,
+            368,
+            398
+          ],
+          "scores": [
+            0.7946,
+            0.789,
+            0.7336,
+            0.7301,
+            0.73,
+            0.7218,
+            0.7179,
+            0.7171,
+            0.7169,
+            0.7151
+          ]
+        }
+      },
+      "failure_modes": [],
+      "retrieval_times_ms": [
+        2064.4
+      ]
+    }
+  ]
+}

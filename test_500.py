@@ -1,0 +1,1 @@
+import sys; sys.path.insert(0, 'backend'); from fastapi.testclient import TestClient; from main import app; client = TestClient(app); response = client.post('/api/v1/chat', json={'message': 'What should I do for severe bleeding?'}); print('STATUS_CODE:', response.status_code); print('RESPONSE:', response.text)
