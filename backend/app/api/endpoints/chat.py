@@ -56,14 +56,32 @@ class ChatResponse(BaseModel):
 def chat_endpoint(request: ChatRequest):
     try:
         result = process_chat_query(request.message, language=request.language)
+        
+        # Safely convert Enums to values for Pydantic V2
+        triage_lvl = result.get("triage_level")
+        if hasattr(triage_lvl, "value"):
+            triage_lvl = triage_lvl.value
+            
+        risk_lvl = result.get("risk_level")
+        if hasattr(risk_lvl, "value"):
+            risk_lvl = risk_lvl.value
+            
+        videos = result.get("videos", [])
+        for v in videos:
+            if hasattr(v.get("category"), "value"):
+                v["category"] = v["category"].value
+        
+        import logging
+        logging.error(f"DEBUG VIDEOS BEFORE ChatResponse: {videos}")
+
         return ChatResponse(
             answer=result["answer"],
             sources=result["sources"],
             images=result["images"],
             videos=result.get("videos", []),
             claims=result.get("claims", []),
-            risk_level=result.get("risk_level"),
-            triage_level=result.get("triage_level"),
+            risk_level=risk_lvl,
+            triage_level=triage_lvl,
             emergency_override=result.get("emergency_override", False),
             emergency=result.get("emergency"),
             confidence_level=result.get("confidence_level"),

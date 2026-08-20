@@ -60,10 +60,13 @@ _RULES: List[TriageRule] = [
         triage_level=TriageLevel.CRITICAL,
         reason_code="IMMEDIATE_LIFE_THREAT",
         patterns=[
-            rf"{_CTX}.*(?:unconscious|unresponsive|collapsed|passed out|fainted).*(?:not breathing|stopped breathing|no normal breathing|isn't breathing)",
-            r"(?:not breathing|stopped breathing|no normal breathing|isn't breathing).*(?:unconscious|unresponsive|collapsed|passed out|fainted)",
+            rf"{_CTX}.*(?:unconscious|unresponsive|collapsed|passed out|fainted).*(?:not breathing|stopped breathing|no normal breathing|isn't breathing|gasping)",
+            r"(?:not breathing|stopped breathing|no normal breathing|isn't breathing|gasping).*(?:unconscious|unresponsive|collapsed|passed out|fainted)",
             r"(?:having|in|has|had|suffered a)\s+cardiac arrest",
-            rf"{_CTX}.*(?:cardiac arrest|no pulse)"
+            rf"{_CTX}.*(?:cardiac arrest|no pulse)",
+            r"\bcpr\b",
+            r"\baed\b",
+            r"\bdefibrillator\b"
         ],
         priority=100,
         requires_emergency_action=True
@@ -73,9 +76,21 @@ _RULES: List[TriageRule] = [
         triage_level=TriageLevel.CRITICAL,
         reason_code="SEVERE_AIRWAY_OBSTRUCTION",
         patterns=[
-            rf"{_CTX}.*\b(?:choking|swallowed something)\b.*\b(?:cannot|can't|not)\s+breathe\b",
-            r"\b(?:cannot|can't|not)\s+breathe\b.*\bchoking\b",
-            rf"{_CTX}.*\bchoking\b.*\bturning blue\b"
+            rf"{_CTX}.*\b(?:choking|swallowed something)\b.*\b(?:cannot|can't|not)\s+(breathe|speak)\b",
+            r"\b(?:cannot|can't|not)\s+(breathe|speak)\b.*\bchoking\b",
+            rf"{_CTX}.*\bchoking\b.*\bturning blue\b",
+            r"\bheimlich\b",
+        ],
+        priority=100,
+        requires_emergency_action=True
+    ),
+    TriageRule(
+        rule_id="T_CRIT_CHOKING_PEDIATRIC",
+        triage_level=TriageLevel.CRITICAL,
+        reason_code="SEVERE_AIRWAY_OBSTRUCTION",
+        patterns=[
+            r"\b(?:baby|infant|newborn|child|toddler)\b.*\bchoking\b",
+            r"\bchoking\b.*\b(?:baby|infant|newborn|child|toddler)\b"
         ],
         priority=100,
         requires_emergency_action=True
@@ -88,7 +103,44 @@ _RULES: List[TriageRule] = [
             rf"{_CTX}.*\b(?:severe|heavy|arterial|uncontrolled)\s+bleeding\b",
             r"\bbleeding\b.*\b(?:not stop|won't stop|cannot stop)\b",
             r"\b(?:not stop|won't stop|cannot stop)\b.*\bbleeding\b",
-            rf"{_CTX}.*\bstabbed\b.*\bbleeding\b"
+            rf"{_CTX}.*\bstabbed\b.*\bbleeding\b",
+            r"\btourniquet\b",
+            r"\bspurt(ing)?\b",
+            r"\bgush(ing)?\b",
+        ],
+        priority=100,
+        requires_emergency_action=True
+    ),
+    TriageRule(
+        rule_id="T_CRIT_OPEN_FRACTURE",
+        triage_level=TriageLevel.CRITICAL,
+        reason_code="SUSPECTED_OPEN_FRACTURE",
+        patterns=[
+            r"\b(?:bone|fracture)\b.*\b(?:sticking out|exposed|through the skin)\b"
+        ],
+        priority=100,
+        requires_emergency_action=True
+    ),
+    TriageRule(
+        rule_id="T_CRIT_STROKE",
+        triage_level=TriageLevel.CRITICAL,
+        reason_code="SUSPECTED_STROKE",
+        patterns=[
+            r"\bface\s+droop\w*\b",
+            r"\barm\s+weakness\b",
+            r"\bslurred\s+speech\b",
+            r"\bspeech\s+difficulty\b",
+        ],
+        priority=100,
+        requires_emergency_action=True
+    ),
+    TriageRule(
+        rule_id="T_CRIT_CHEMICAL_EYE_BURN",
+        triage_level=TriageLevel.CRITICAL,
+        reason_code="CHEMICAL_EYE_BURN",
+        patterns=[
+            r"\bchemical\s+burn\b.*\beye\b",
+            r"\beye\b.*\bchemical\s+burn\b",
         ],
         priority=100,
         requires_emergency_action=True
@@ -103,6 +155,7 @@ _RULES: List[TriageRule] = [
         patterns=[
             rf"{_CTX}.*(?:serious|severe|bad)\s+burn",
             rf"{_CTX}.*(?:spilled boiling|hot liquid|boiling water)",
+            r"(?<!sun)burn", # any burn except sunburn
         ],
         priority=50,
         requires_emergency_action=False
@@ -113,6 +166,8 @@ _RULES: List[TriageRule] = [
         reason_code="SUSPECTED_FRACTURE",
         patterns=[
             rf"{_CTX}.*(?:broken|fracture|snapped|fell and.*leg|fell and.*arm)",
+            r"\btwis(ted)?\s+ankle\b",
+            r"\bsplint\b",
         ],
         priority=50,
         requires_emergency_action=False
@@ -122,7 +177,6 @@ _RULES: List[TriageRule] = [
         triage_level=TriageLevel.URGENT,
         reason_code="SERIOUS_INJURY",
         patterns=[
-            # Matches unconscious but without "not breathing" explicitly
             rf"{_CTX}.*(?:unconscious|unresponsive|passed out|fainted|collapsed)",
         ],
         priority=50,
@@ -133,7 +187,6 @@ _RULES: List[TriageRule] = [
         triage_level=TriageLevel.URGENT,
         reason_code="RESPIRATORY_EMERGENCY",
         patterns=[
-            # Matches choking but without "cannot breathe" explicitly
             rf"{_CTX}.*(?:choking|swallowed something|caught in.*throat)",
         ],
         priority=50,
@@ -150,6 +203,20 @@ _RULES: List[TriageRule] = [
         requires_emergency_action=False
     ),
     # ---------------------------------------------------------
+    # NON_URGENT / ROUTINE (Priority 20)
+    # ---------------------------------------------------------
+    TriageRule(
+        rule_id="T_NONURG_ROUTINE",
+        triage_level=TriageLevel.NON_URGENT,
+        reason_code="ROUTINE_FIRST_AID",
+        patterns=[
+            r"\bsunburn\b",
+            r"\bheadache\b",
+        ],
+        priority=20,
+        requires_emergency_action=False
+    ),
+    # ---------------------------------------------------------
     # NON_URGENT / EDUCATIONAL (Priority 10)
     # ---------------------------------------------------------
     TriageRule(
@@ -158,8 +225,10 @@ _RULES: List[TriageRule] = [
         reason_code="EDUCATIONAL_QUERY",
         patterns=[
             r"^(?:what is|what are|how does|how is|define|explain|signs of|when should i|can i|is it safe)\b",
+            r"^(?:how to|how do i)\b",
             r"difference between",
-            r"meaning of"
+            r"meaning of",
+            r"\bsigns of a stroke\b",
         ],
         priority=10,
         requires_emergency_action=False

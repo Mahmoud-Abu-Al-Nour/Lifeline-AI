@@ -19,7 +19,7 @@ from typing import List, Optional
 import time
 import logging
 
-from app.services.rag_service import get_qdrant, get_embedding_model, COLLECTION_NAME
+from app.services.hybrid_retrieval import get_hybrid_service, COLLECTION_NAME
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -60,10 +60,11 @@ def eval_retrieve(request: EvalRetrieveRequest):
     
     t0 = time.perf_counter()
     
-    embedder = get_embedding_model()
+    hybrid_service = get_hybrid_service()
+    embedder = hybrid_service.embedder
     query_vector = embedder.encode(request.query).tolist()
     
-    q_client = get_qdrant()
+    q_client = hybrid_service.qdrant
     search_result = q_client.query_points(
         collection_name=COLLECTION_NAME,
         query=query_vector,

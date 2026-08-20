@@ -9,3 +9,5 @@ sqlalchemy
 psycopg2-binary
 alembic
 groq
+
+rank-bm25

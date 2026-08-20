@@ -14,10 +14,10 @@ os.makedirs(CHUNKS_DIR, exist_ok=True)
 print("Loading BAAI/bge-small-en-v1.5 tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-small-en-v1.5")
 
-TARGET_TOKENS = 300
-HARD_MAX_TOKENS = 480
+TARGET_TOKENS = 550
+HARD_MAX_TOKENS = 650
 MIN_TOKENS = 15
-OVERLAP_TOKENS = 50
+OVERLAP_TOKENS = 100
 
 # Load visual assets to map them
 assets_map = {}

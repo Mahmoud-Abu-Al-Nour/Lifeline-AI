@@ -41,13 +41,18 @@ import logging
 import re
 from enum import Enum
 from qdrant_client import QdrantClient
-from sentence_transformers import SentenceTransformer
+from app.services.hybrid_retrieval import get_hybrid_service
 from app.services.llm_service import get_llm_service
 from app.services.risk_classifier import classify_risk, RiskResult
 from app.services.scope_classifier import classify_scope, ScopeResult
 from app.services.triage_engine import triage_query, TriageResult
 from app.services.unsupported_claim_handler import handle_unsupported_claims
-from app.services.media_catalog import MediaCategory, get_video_for_category
+from app.services.media_catalog import (
+    MediaCategory,
+    VideoModel,
+    get_video_for_category
+)
+from app.services.safety_engine import check_hard_safety_rules
 from app.core.config import settings
 
 logger = logging.getLogger(__name__)
@@ -89,29 +94,22 @@ INSUFFICIENT_EVIDENCE_REFUSAL = {
     "AR": "المعلومات المتاحة لدي لا تتضمن معلومات كافية للإجابة عن هذا السؤال بأمان."
 }
 
-# ---------------------------------------------------------------------------
-# Lazy-initialized clients
-# ---------------------------------------------------------------------------
-_qdrant_client = None
-_embedding_model = None
-
-
-def get_qdrant():
-    global _qdrant_client
-    if _qdrant_client is None:
-        _qdrant_client = QdrantClient(path=QDRANT_PATH)
-    return _qdrant_client
-
-
-def get_embedding_model():
-    global _embedding_model
-    if _embedding_model is None:
-        _embedding_model = SentenceTransformer(MODEL_NAME)
-    return _embedding_model
+# Old lazy-initialized clients removed in favor of HybridRetrievalService
 
 
 # ---------------------------------------------------------------------------
-# Main pipeline entry point
+# Main
+# ---------------------------------------------------------------------------
+
+def normalize_video_response(video: VideoModel, emergency_topic: MediaCategory) -> dict:
+    vid_dict = video.model_dump()
+    if emergency_topic in [MediaCategory.ADULT_CHOKING, MediaCategory.INFANT_CHOKING, MediaCategory.CHOKING]:
+        canonical = "CHOKING"
+    else:
+        canonical = emergency_topic.value if hasattr(emergency_topic, "value") else str(emergency_topic)
+    vid_dict["category"] = canonical
+    return vid_dict
+
 # ---------------------------------------------------------------------------
 
 def process_chat_query(user_message: str, language: str = "EN") -> dict:
@@ -140,6 +138,35 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
         risk_result.risk_level,
         risk_result.matched_rules
     )
+
+    # ------------------------------------------------------------------
+    # Step 0.5: Pediatric Safety / Hard Rules Gate
+    # ------------------------------------------------------------------
+    safety_result = check_hard_safety_rules(internal_query)
+    if not safety_result.is_safe:
+        logger.warning(
+            "rag_pipeline | safety_gate=BLOCKED | reason=%s",
+            safety_result.reason
+        )
+        return {
+            "answer": safety_result.refusal_message,
+            "sources": [],
+            "images": [],
+            "claims": [],
+            "risk_level": "CRITICAL",
+            "triage_level": "CRITICAL",
+            "emergency_override": True,
+            "emergency": {"active": True, "severity": "CRITICAL", "title": "Safety Warning"},
+            "confidence_level": ConfidenceLevel.NOT_APPLICABLE.value,
+            "guardrail3_metrics": {
+                "total_claims": 0,
+                "supported_claims": 0,
+                "unsupported_claims": 0,
+                "unsupported_claim_rate": None,
+                "final_decision": "SAFETY_BLOCKED",
+                "regeneration_attempts": 0,
+            },
+        }
 
     # ------------------------------------------------------------------
     # Step 0: Scope Classification (pre-retrieval)
@@ -197,36 +224,33 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
 
     # IN_SCOPE and UNCERTAIN both continue to retrieval
     # ------------------------------------------------------------------
-    # Step 1: Initialize clients and embed query
+    # Step 1 & 2: Initialize Hybrid Retrieval and retrieve chunks
     # ------------------------------------------------------------------
     try:
-        q_client = get_qdrant()
+        hybrid_service = get_hybrid_service()
     except Exception as e:
-        raise RuntimeError(f"Qdrant unavailable: {str(e)}")
+        raise RuntimeError(f"Retrieval engine unavailable: {str(e)}")
 
     try:
-        embedder = get_embedding_model()
-        query_vector = embedder.encode(internal_query).tolist()
-    except Exception as e:
-        raise RuntimeError(f"Embedding failure: {str(e)}")
-
-    # ------------------------------------------------------------------
-    # Step 2: Retrieve chunks from Qdrant
-    #         These are INTERNAL (retrieved_evidence), not yet user-facing
-    # ------------------------------------------------------------------
-    try:
-        search_result = q_client.query_points(
-            collection_name=COLLECTION_NAME,
-            query=query_vector,
-            limit=TOP_K,
-        ).points
+        # Extract demographics from query (simplified for demonstration)
+        # We can look for keywords in the user_message to apply filter
+        query_lower = internal_query.lower()
+        requested_demographics = []
+        if "infant" in query_lower or "baby" in query_lower or "newborn" in query_lower:
+            requested_demographics.append("infant")
+        elif "child" in query_lower or "pediatric" in query_lower or "toddler" in query_lower:
+            requested_demographics.append("pediatric")
+        elif "adult" in query_lower:
+            requested_demographics.append("adult")
+            
+        search_result = hybrid_service.retrieve(internal_query, demographics=requested_demographics)
     except Exception as e:
         raise RuntimeError(f"Retrieval failure: {str(e)}")
 
     chunk_count = len(search_result)
     logger.info(
-        "rag_pipeline | retrieval=TRUE | chunks_retrieved=%d",
-        chunk_count,
+        "rag_pipeline | retrieval=TRUE | chunks_retrieved=%d | demographics=%s",
+        chunk_count, requested_demographics
     )
 
     # Build retrieved_evidence map: chunk_id → full metadata
@@ -236,14 +260,11 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
     evidence_text_parts: list[str] = []
 
     for hit in search_result:
-        if hit.score < MIN_SCORE_THRESHOLD:
-            continue
-
-        payload = hit.payload
+        payload = hit["payload"]
         text = payload.get("text", "")
         page = payload.get("page")
         section = payload.get("section")
-        chunk_id = payload.get("chunk_id", str(hit.id))
+        chunk_id = payload.get("chunk_id", hit.get("chunk_id"))
 
         # Store full evidence metadata keyed by chunk_id
         # 'text' field is required by Guardrail 3 claim validator
@@ -252,7 +273,7 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
             "page": page,
             "section": section,
             "chunk_id": chunk_id,
-            "score": hit.score,
+            "score": hit.get("score", 0.0),
             "related_asset_ids": payload.get("related_asset_ids", []),
             "text": text,  # GUARDRAIL 3: required for claim text comparison
         }
@@ -268,10 +289,23 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
         logger.info(
             "rag_pipeline | retrieval=REJECTED | refusal=TRUE | reason=below_threshold | sources=0 | images=0"
         )
+        
+        answer_text = INSUFFICIENT_EVIDENCE_REFUSAL.get(language, INSUFFICIENT_EVIDENCE_REFUSAL["EN"])
+        if is_emergency:
+            # Deterministic override: Even if retrieval fails, we MUST give a life-saving instruction for known emergencies.
+            rules_str = str(triage_result.matched_rules)
+            if "CPR" in rules_str or "UNCONSCIOUS_NO_BREATHING" in rules_str:
+                answer_text = "EMERGENCY: Call an ambulance (123) immediately. If the person is unresponsive and not breathing normally, begin CPR. Push hard and fast in the center of the chest."
+            elif "CHOKING" in rules_str:
+                answer_text = "EMERGENCY: If the person is choking and cannot breathe, cough, or speak, give 5 back blows followed by 5 abdominal thrusts. Call for help."
+            elif "BLEEDING" in rules_str:
+                answer_text = "EMERGENCY: Apply firm, direct pressure to the wound with a clean cloth. Keep pressing continuously. Call an ambulance."
+                
         return {
-            "answer": INSUFFICIENT_EVIDENCE_REFUSAL.get(language, INSUFFICIENT_EVIDENCE_REFUSAL["EN"]),
+            "answer": answer_text,
             "sources": [],
             "images": [],
+            "videos": [],
             "claims": [],
             "risk_level": risk_result.risk_level,
             "triage_level": triage_result.triage_level,
@@ -434,7 +468,7 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
     else:
         # Determine media category safely
         media_category = None
-        user_upper = user_message.upper()
+        user_upper = internal_query.upper()
         rules = triage_result.matched_rules
         if "CPR" in user_upper or "T_CRIT_UNCONSCIOUS_NO_BREATHING" in rules:
             media_category = MediaCategory.CPR
@@ -446,11 +480,13 @@ def process_chat_query(user_message: str, language: str = "EN") -> dict:
             media_category = MediaCategory.BURNS
         elif "FRACTURE" in user_upper or "BROKEN" in user_upper:
             media_category = MediaCategory.FRACTURE
+        elif "STROKE" in user_upper or "FACE DROOP" in user_upper or "T_CRIT_STROKE" in rules:
+            media_category = MediaCategory.STROKE
             
         if media_category:
-            vid = get_video_for_category(media_category)
+            vid = get_video_for_category(internal_query, media_category)
             if vid:
-                user_facing_videos.append(vid.model_dump())
+                user_facing_videos.append(normalize_video_response(vid, media_category))
 
         logger.info(
             "rag_pipeline | refusal=FALSE | user_facing_sources=%d | user_facing_images=%d | user_facing_videos=%d",

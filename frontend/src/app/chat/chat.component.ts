@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MarkdownPipe } from './markdown.pipe';
+import * as L from 'leaflet';
 
 interface Source {
   citation_number?: number;
@@ -59,6 +60,7 @@ export interface Video {
   duration_seconds?: number;
   source_name: string;
   source_url: string;
+  safeUrl?: SafeResourceUrl;
 }
 
 export type MessageType = 'normal' | 'no_sources' | 'out_of_scope' | 'error' | 'emergency';
@@ -221,6 +223,9 @@ export class ChatComponent implements AfterViewChecked, OnInit {
   messages: ChatMessage[] = [];
   userInput: string = '';
   isLoading: boolean = false;
+  isRecording: boolean = false;
+  recognition: any = null;
+  synthesis: any = window.speechSynthesis;
   error: string | null = null;
 
   emergencyConfig: CountryEmergencyConfig | null = null;
@@ -235,6 +240,109 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   sanitizeUrl(url: string): SafeResourceUrl {
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
+  toYouTubeEmbedUrl(url: string): string | null {
+    try {
+      const urlObj = new URL(url);
+      const host = urlObj.hostname.toLowerCase();
+      
+      const isYouTube = host === 'youtube.com' || host === 'www.youtube.com';
+      const isYoutuBe = host === 'youtu.be';
+      const isNoCookie = host === 'youtube-nocookie.com' || host === 'www.youtube-nocookie.com';
+      
+      if (!isYouTube && !isYoutuBe && !isNoCookie) {
+        return null;
+      }
+
+      let videoId = null;
+
+      if ((isYouTube || isNoCookie) && urlObj.pathname === '/watch') {
+        videoId = urlObj.searchParams.get('v');
+      } else if (isYoutuBe) {
+        videoId = urlObj.pathname.substring(1);
+      } else if ((isYouTube || isNoCookie) && urlObj.pathname.startsWith('/embed/')) {
+        videoId = urlObj.pathname.split('/embed/')[1];
+      }
+
+      if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`;
+      }
+    } catch (e) {
+      console.error("Invalid video URL format", e);
+    }
+    return null;
+  }
+
+  getSafeVideoUrl(video: any): SafeResourceUrl | null {
+    if (!video) return null;
+    
+    // Try original URL first to prefer standard youtube.com domains
+    let embedUrl = video.url ? this.toYouTubeEmbedUrl(video.url) : null;
+    
+    // Fallback to embed_url if url failed or was missing
+    if (!embedUrl && video.embed_url) {
+      embedUrl = this.toYouTubeEmbedUrl(video.embed_url);
+    }
+
+    if (!embedUrl) {
+      return null;
+    }
+
+    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
+  }
+
+  
+  initSpeech(): void {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      this.recognition = new SpeechRecognition();
+      this.recognition.continuous = false;
+      this.recognition.interimResults = false;
+      this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+      
+      this.recognition.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        this.userInput += (this.userInput ? ' ' : '') + transcript;
+        this.isRecording = false;
+      };
+      
+      this.recognition.onerror = (event: any) => {
+        console.error('Speech recognition error', event.error);
+        this.isRecording = false;
+      };
+      
+      this.recognition.onend = () => {
+        this.isRecording = false;
+      };
+    } else {
+      console.warn('SpeechRecognition API not supported in this browser.');
+    }
+  }
+
+  toggleSpeechRecognition(): void {
+    if (!this.recognition) {
+      this.initSpeech();
+    }
+    
+    if (this.recognition) {
+      if (this.isRecording) {
+        this.recognition.stop();
+      } else {
+        this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+        this.recognition.start();
+        this.isRecording = true;
+      }
+    }
+  }
+
+  speak(text: string): void {
+    if (this.synthesis) {
+      this.synthesis.cancel(); // Stop any ongoing speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+      this.synthesis.speak(utterance);
+    }
   }
 
   ngOnInit(): void {
@@ -289,10 +397,31 @@ export class ChatComponent implements AfterViewChecked, OnInit {
       next: (results) => {
         this.hospitals = results;
         if (this.hospitals.length > 0) {
+          
           this.locationState = 'RESULTS';
           const h = this.hospitals[0];
-          // Use OpenStreetMap for the map preview without needing an API key
-          this.mapUrl = this.sanitizeUrl(`https://www.openstreetmap.org/export/embed.html?bbox=${h.longitude - 0.02},${h.latitude - 0.02},${h.longitude + 0.02},${h.latitude + 0.02}&layer=mapnik&marker=${h.latitude},${h.longitude}`);
+          
+          setTimeout(() => {
+            if ((this as any).map) {
+              (this as any).map.remove();
+            }
+            
+            const mapContainer = document.getElementById('hospital-map');
+            if (mapContainer) {
+              (this as any).map = L.map(mapContainer).setView([h.latitude, h.longitude], 14);
+              L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+              }).addTo((this as any).map);
+              
+              this.hospitals.slice(0, 3).forEach(hospital => {
+                L.marker([hospital.latitude, hospital.longitude])
+                  .addTo((this as any).map)
+                  .bindPopup(`<b>${hospital.name}</b><br>${hospital.distance_km} km away`);
+              });
+            }
+          }, 100);
+          this.mapUrl = this.sanitizeUrl('about:blank'); // keep the div rendering based on mapUrl existence
+
         } else {
           this.locationState = 'NO_RESULTS';
         }
@@ -338,7 +467,10 @@ export class ChatComponent implements AfterViewChecked, OnInit {
           const answer: string = data.answer ?? '';
           const emergency_override: boolean = data.emergency_override ?? false;
           const emergency: any = data.emergency ?? null;
-          const videos = data.videos || [];
+          const videos: Video[] = (data.videos || []).map((v: any) => {
+            v.safeUrl = this.getSafeVideoUrl(v) || undefined;
+            return v;
+          });
           const confidence_level = data.confidence_level;
           const is_refusal = REFUSAL_SIGNALS.some(sig => answer.toLowerCase().includes(sig));
           
@@ -364,6 +496,13 @@ export class ChatComponent implements AfterViewChecked, OnInit {
             confidence_level
           });
           this.isLoading = false;
+          
+          // Speak emergency instructions if present
+          if (emergency_override) {
+            // Use regex to strip markdown/HTML for TTS
+            const cleanText = answer.replace(/<[^>]*>?/gm, '').replace(/\*\*/g, '');
+            this.speak(cleanText);
+          }
         },
         error: (err) => {
           console.error('Chat request failed:', err);
@@ -394,10 +533,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     return !!(msg.videos && msg.videos.length > 0);
   }
 
-  /** Returns sanitized SafeResourceUrl for iframe src */
-  getSafeVideoUrl(url: string): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
+
 
   /** Track by index for ngFor performance */
   trackByIndex(index: number): number {

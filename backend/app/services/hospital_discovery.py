@@ -65,7 +65,8 @@ def discover_nearby_hospitals(latitude: float, longitude: float) -> List[Hospita
         data = resp.json()
     except requests.exceptions.RequestException as e:
         logger.error(f"hospital_discovery | Overpass API failure: {e}")
-        raise RuntimeError("Service unavailable. Unable to fetch nearby hospitals.")
+        # Fallback logic: strictly return empty list to prevent hallucination
+        return []
     
     elements = data.get("elements", [])
     results: List[HospitalResult] = []

@@ -35,6 +35,7 @@ def ingest():
         client.create_payload_index(COLLECTION_NAME, field_name="scope", field_schema="keyword")
         client.create_payload_index(COLLECTION_NAME, field_name="chapter", field_schema="keyword")
         client.create_payload_index(COLLECTION_NAME, field_name="contains_warning", field_schema="bool")
+        client.create_payload_index(COLLECTION_NAME, field_name="demographics", field_schema="keyword")
         
     print("Reading chunks...")
     with open(CHUNKS_FILE, 'r', encoding='utf-8') as f:
@@ -48,10 +49,27 @@ def ingest():
     
     print("Uploading to Qdrant...")
     points = []
+    
+    def get_demographics(text: str) -> list[str]:
+        text_lower = text.lower()
+        demos = []
+        if "infant" in text_lower or "baby" in text_lower or "newborn" in text_lower:
+            demos.append("infant")
+        if "child" in text_lower or "pediatric" in text_lower or "toddler" in text_lower:
+            demos.append("pediatric")
+        if "adult" in text_lower:
+            demos.append("adult")
+        if not demos:
+            demos = ["general"]
+        return demos
+
     for i, c in enumerate(chunks):
         # Deterministic Qdrant ID (UUID)
         qdrant_id = c['chunk_id']
         payload = c.copy()
+        
+        # Add demographic metadata
+        payload["demographics"] = get_demographics(payload.get("text", ""))
         
         points.append(
             models.PointStruct(
