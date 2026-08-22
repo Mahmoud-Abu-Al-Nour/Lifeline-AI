@@ -1,7 +1,7 @@
 /* ========================================================
    Lifeline AI — Clinical UI Design System
    Primary: Clinical Blue #1565C0
-   Emergency: Medical Red #D32F2F 
+   Emergency: Medical Red #D32F2F
    Warning: Amber #F57F17
    Success: Clinical Green #2E7D32
    Background: #F8FAFC
@@ -387,6 +387,7 @@
   flex: 1;
   border: none;
   background: transparent;
+  font-family: inherit;
   font-size: 1.05rem;
   color: #1A2540;
   padding: 12px 0;
@@ -681,4 +682,37 @@
   .bubble {
     max-width: 95%;
   }
+}
+
+/* TTS Stop Control */
+.tts-stop-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #EBF4FF;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.tts-label {
+  font-size: 0.85rem;
+  color: #1565C0;
+  font-weight: 600;
+}
+
+.stop-btn {
+  background: #D32F2F;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.stop-btn:hover {
+  opacity: 0.8;
 }

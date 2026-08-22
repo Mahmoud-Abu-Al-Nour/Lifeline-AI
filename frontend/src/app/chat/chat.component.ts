@@ -6,6 +6,21 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MarkdownPipe } from './markdown.pipe';
 import * as L from 'leaflet';
 
+const iconRetinaUrl = 'leaflet/marker-icon-2x.png';
+const iconUrl = 'leaflet/marker-icon.png';
+const shadowUrl = 'leaflet/marker-shadow.png';
+const iconDefault = L.icon({
+  iconRetinaUrl,
+  iconUrl,
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  tooltipAnchor: [16, -28],
+  shadowSize: [41, 41]
+});
+L.Marker.prototype.options.icon = iconDefault;
+
 interface Source {
   citation_number?: number;
   document: string;
@@ -37,6 +52,7 @@ interface Hospital {
   address?: string;
   phone?: string;
   source: string;
+  is_demo_fallback?: boolean;
 }
 
 type LocationState = 'IDLE' | 'REQUESTING_LOCATION' | 'SEARCHING_HOSPITALS' | 'RESULTS' | 'NO_RESULTS' | 'LOCATION_DENIED' | 'LOCATION_UNAVAILABLE' | 'ERROR';
@@ -79,6 +95,7 @@ export interface ChatMessage {
   emergency?: any;
   confidence_level?: 'HIGH' | 'MEDIUM' | 'LOW' | 'NOT_APPLICABLE';
   guardrail3_metrics?: any;
+  isSpeaking?: boolean;
 }
 
 /** Keywords that indicate an out-of-scope or insufficient-evidence refusal */
@@ -222,6 +239,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   messages: ChatMessage[] = [];
   userInput: string = '';
+  initialInputOnRecord: string = '';
   isLoading: boolean = false;
   isRecording: boolean = false;
   recognition: any = null;
@@ -234,6 +252,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   locationState: LocationState = 'IDLE';
   hospitals: Hospital[] = [];
+  isDemoFallback: boolean = false;
   mapUrl: SafeResourceUrl | null = null;
 
   constructor(private http: HttpClient, private sanitizer: DomSanitizer) {}
@@ -246,11 +265,11 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     try {
       const urlObj = new URL(url);
       const host = urlObj.hostname.toLowerCase();
-      
+
       const isYouTube = host === 'youtube.com' || host === 'www.youtube.com';
       const isYoutuBe = host === 'youtu.be';
       const isNoCookie = host === 'youtube-nocookie.com' || host === 'www.youtube-nocookie.com';
-      
+
       if (!isYouTube && !isYoutuBe && !isNoCookie) {
         return null;
       }
@@ -276,10 +295,10 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   getSafeVideoUrl(video: any): SafeResourceUrl | null {
     if (!video) return null;
-    
+
     // Try original URL first to prefer standard youtube.com domains
     let embedUrl = video.url ? this.toYouTubeEmbedUrl(video.url) : null;
-    
+
     // Fallback to embed_url if url failed or was missing
     if (!embedUrl && video.embed_url) {
       embedUrl = this.toYouTubeEmbedUrl(video.embed_url);
@@ -292,26 +311,35 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
   }
 
-  
+
   initSpeech(): void {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
       this.recognition = new SpeechRecognition();
       this.recognition.continuous = false;
-      this.recognition.interimResults = false;
-      this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
-      
+      this.recognition.interimResults = true;
+      this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-EG' : 'en-US';
+
       this.recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        this.userInput += (this.userInput ? ' ' : '') + transcript;
-        this.isRecording = false;
+        let currentTranscript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          currentTranscript += event.results[i][0].transcript;
+        }
+        const space = this.initialInputOnRecord && this.initialInputOnRecord.trim().length > 0 ? ' ' : '';
+        this.userInput = this.initialInputOnRecord + space + currentTranscript;
       };
-      
+
       this.recognition.onerror = (event: any) => {
-        console.error('Speech recognition error', event.error);
+        console.error('Speech recognition error:', event.error);
         this.isRecording = false;
+
+        if (event.error === 'network') {
+          alert('Speech recognition is unavailable in this browser (Network Error). Please use Chrome/Edge or type your message manually.');
+        } else if (event.error === 'not-allowed') {
+          alert('Microphone access was denied. Please allow microphone access to use voice input.');
+        }
       };
-      
+
       this.recognition.onend = () => {
         this.isRecording = false;
       };
@@ -324,24 +352,63 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     if (!this.recognition) {
       this.initSpeech();
     }
-    
+
     if (this.recognition) {
       if (this.isRecording) {
         this.recognition.stop();
       } else {
-        this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+        this.initialInputOnRecord = this.userInput;
+        this.recognition.lang = this.currentLanguage === 'ar' ? 'ar-EG' : 'en-US';
         this.recognition.start();
         this.isRecording = true;
       }
+    } else {
+      alert('Speech recognition is not supported in this browser.');
     }
   }
 
-  speak(text: string): void {
+  currentSpeakingMsg: ChatMessage | null = null;
+
+  speak(text: string, msg: ChatMessage): void {
     if (this.synthesis) {
       this.synthesis.cancel(); // Stop any ongoing speech
+      if (this.currentSpeakingMsg) {
+        this.currentSpeakingMsg.isSpeaking = false;
+      }
+
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+
+      utterance.onstart = () => {
+        msg.isSpeaking = true;
+        this.currentSpeakingMsg = msg;
+      };
+
+      utterance.onend = () => {
+        msg.isSpeaking = false;
+        if (this.currentSpeakingMsg === msg) {
+          this.currentSpeakingMsg = null;
+        }
+      };
+
+      utterance.onerror = () => {
+        msg.isSpeaking = false;
+        if (this.currentSpeakingMsg === msg) {
+          this.currentSpeakingMsg = null;
+        }
+      };
+
       this.synthesis.speak(utterance);
+    }
+  }
+
+  stopSpeech(msg: ChatMessage): void {
+    if (this.synthesis) {
+      this.synthesis.cancel();
+    }
+    msg.isSpeaking = false;
+    if (this.currentSpeakingMsg === msg) {
+      this.currentSpeakingMsg = null;
     }
   }
 
@@ -392,35 +459,41 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   private fetchNearbyHospitals(lat: number, lon: number): void {
     this.locationState = 'SEARCHING_HOSPITALS';
-    
+
     this.http.get<Hospital[]>(`http://localhost:8000/api/v1/hospitals/nearby?latitude=${lat}&longitude=${lon}`).subscribe({
       next: (results) => {
         this.hospitals = results;
         if (this.hospitals.length > 0) {
-          
+
           this.locationState = 'RESULTS';
-          const h = this.hospitals[0];
-          
-          setTimeout(() => {
-            if ((this as any).map) {
-              (this as any).map.remove();
-            }
-            
-            const mapContainer = document.getElementById('hospital-map');
-            if (mapContainer) {
-              (this as any).map = L.map(mapContainer).setView([h.latitude, h.longitude], 14);
-              L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-              }).addTo((this as any).map);
-              
-              this.hospitals.slice(0, 3).forEach(hospital => {
-                L.marker([hospital.latitude, hospital.longitude])
-                  .addTo((this as any).map)
-                  .bindPopup(`<b>${hospital.name}</b><br>${hospital.distance_km} km away`);
-              });
-            }
-          }, 100);
-          this.mapUrl = this.sanitizeUrl('about:blank'); // keep the div rendering based on mapUrl existence
+          this.isDemoFallback = this.hospitals[0].is_demo_fallback || false;
+
+          if (!this.isDemoFallback) {
+            const h = this.hospitals[0];
+
+            setTimeout(() => {
+              if ((this as any).map) {
+                (this as any).map.remove();
+              }
+
+              const mapContainer = document.getElementById('hospital-map');
+              if (mapContainer) {
+                (this as any).map = L.map(mapContainer).setView([h.latitude, h.longitude], 14);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                  attribution: '&copy; OpenStreetMap contributors'
+                }).addTo((this as any).map);
+
+                this.hospitals.slice(0, 3).forEach(hospital => {
+                  L.marker([hospital.latitude, hospital.longitude])
+                    .addTo((this as any).map)
+                    .bindPopup(`<b>${hospital.name}</b><br>${hospital.distance_km} km away`);
+                });
+              }
+            }, 100);
+            this.mapUrl = this.sanitizeUrl('about:blank'); // keep the div rendering based on mapUrl existence
+          } else {
+            this.mapUrl = null;
+          }
 
         } else {
           this.locationState = 'NO_RESULTS';
@@ -433,8 +506,18 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     });
   }
 
+  private previousMessageCount = 0;
+  private wasLoading = false;
+
   ngAfterViewChecked(): void {
-    this.scrollToBottom();
+    const currentMessageCount = this.messages.length;
+    const isNowLoading = this.isLoading;
+
+    if (currentMessageCount !== this.previousMessageCount || (isNowLoading && !this.wasLoading)) {
+      this.scrollToBottom();
+      this.previousMessageCount = currentMessageCount;
+      this.wasLoading = isNowLoading;
+    }
   }
 
   private scrollToBottom(): void {
@@ -447,6 +530,13 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     }
   }
 
+  handleKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault(); // Prevent double send and newline in textarea
+      this.sendMessage();
+    }
+  }
+
   sendMessage(): void {
     if (!this.userInput.trim() || this.isLoading) return;
 
@@ -456,7 +546,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
     this.isLoading = true;
     this.error = null;
 
-    this.http.post<any>('/api/v1/chat', { 
+    this.http.post<any>('/api/v1/chat', {
       message: userMessage,
       language: this.currentLanguage === 'ar' ? 'AR' : 'EN'
     })
@@ -473,7 +563,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
           });
           const confidence_level = data.confidence_level;
           const is_refusal = REFUSAL_SIGNALS.some(sig => answer.toLowerCase().includes(sig));
-          
+
           let messageType: MessageType = 'normal';
           if (is_refusal) {
             messageType = 'out_of_scope';
@@ -484,7 +574,7 @@ export class ChatComponent implements AfterViewChecked, OnInit {
             messageType = 'emergency';
           }
 
-          this.messages.push({
+          const newMsg: ChatMessage = {
             role: 'assistant',
             content: answer,
             sources,
@@ -494,14 +584,15 @@ export class ChatComponent implements AfterViewChecked, OnInit {
             emergency_override,
             emergency,
             confidence_level
-          });
+          };
+          this.messages.push(newMsg);
           this.isLoading = false;
-          
+
           // Speak emergency instructions if present
           if (emergency_override) {
             // Use regex to strip markdown/HTML for TTS
             const cleanText = answer.replace(/<[^>]*>?/gm, '').replace(/\*\*/g, '');
-            this.speak(cleanText);
+            this.speak(cleanText, newMsg);
           }
         },
         error: (err) => {

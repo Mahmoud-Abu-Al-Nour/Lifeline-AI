@@ -16,6 +16,40 @@ class HospitalResult(BaseModel):
     address: Optional[str] = None
     phone: Optional[str] = None
     source: str = "OpenStreetMap"
+    is_demo_fallback: bool = False
+
+DEMO_FALLBACK_HOSPITALS = [
+    HospitalResult(
+        name="El-Dorah",
+        latitude=0.0,
+        longitude=0.0,
+        distance_meters=0,
+        distance_km=0.0,
+        phone="01028110027",
+        source="Demo Fallback",
+        is_demo_fallback=True
+    ),
+    HospitalResult(
+        name="مستشفى المعلمين (الأصالة)",
+        latitude=0.0,
+        longitude=0.0,
+        distance_meters=0,
+        distance_km=0.0,
+        phone=None,
+        source="Demo Fallback",
+        is_demo_fallback=True
+    ),
+    HospitalResult(
+        name="Elmawada[h] Hospital",
+        latitude=0.0,
+        longitude=0.0,
+        distance_meters=0,
+        distance_km=0.0,
+        phone="0482198818",
+        source="Demo Fallback",
+        is_demo_fallback=True
+    )
+]
 
 def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Calculate the great circle distance in meters between two points on the earth."""
@@ -33,90 +67,161 @@ def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return R * c
 
+def _is_valid_hospital(tags: dict) -> tuple[bool, str]:
+    """Validate hospital tags and return (is_valid, rejection_reason)."""
+    name = tags.get("name", "").strip()
+
+    # 1. Missing name
+    if not name:
+        return False, "missing name"
+
+    name_lower = name.lower()
+
+    # 2. Generic/invalid names
+    forbidden_names = {"home", "house", "unnamed", "unknown", "null", "unnamed hospital", "hospital"}
+    if name_lower in forbidden_names:
+        return False, "generic/invalid name (home/house/etc)"
+
+    # 3. Not a hospital (clinic/dispensary)
+    clinic_keywords = ["مستوصف", "عيادة", "عيادات", "clinic", "dispensary", "pharmacy"]
+    for kw in clinic_keywords:
+        if kw in name_lower:
+            return False, f"invalid facility type ({kw})"
+
+    # 4. Check amenity/healthcare tags
+    amenity = tags.get("amenity")
+    healthcare = tags.get("healthcare")
+    if amenity != "hospital" and healthcare != "hospital":
+        return False, "not tagged as hospital"
+
+    return True, ""
+
 def discover_nearby_hospitals(latitude: float, longitude: float) -> List[HospitalResult]:
     """
-    Query OpenStreetMap Overpass API for nearby hospitals.
-    Does NOT use LLM or fabricate any data.
+    Query OpenStreetMap Overpass API for nearby hospitals with strict filtering.
     """
-    radius = settings.HOSPITAL_SEARCH_RADIUS_METERS
     url = settings.OVERPASS_API_URL
-    
-    # Overpass QL query: find nodes, ways, and relations with amenity=hospital within radius
-    query = f"""
-    [out:json][timeout:10];
-    (
-      nwr["amenity"="hospital"](around:{radius},{latitude},{longitude});
-    );
-    out center;
-    """
-    
+    radius = 20000  # Discover a broad set of hospitals (20km)
+
     headers = {
         "User-Agent": "curl/7.81.0",
         "Accept": "*/*"
     }
-    
-    logger.info(f"hospital_discovery | Overpass query for lat={latitude}, lon={longitude}, radius={radius}")
-    
+
+    logger.info(f"hospital_discovery | Starting live search for USER: lat={latitude}, lon={longitude}")
+
+    query = f"""
+    [out:json][timeout:15];
+    (
+      nwr["amenity"="hospital"](around:{radius},{latitude},{longitude});
+      nwr["healthcare"="hospital"](around:{radius},{latitude},{longitude});
+    );
+    out center;
+    """
+
     try:
-        # Pass query as urlencoded string mimicking curl -d "data=..."
         payload = {"data": query}
-        resp = requests.post(url, data=payload, headers=headers, timeout=15)
+        resp = requests.post(url, data=payload, headers=headers, timeout=20)
         resp.raise_for_status()
         data = resp.json()
-    except requests.exceptions.RequestException as e:
+    except (requests.exceptions.RequestException, ValueError) as e:
         logger.error(f"hospital_discovery | Overpass API failure: {e}")
-        # Fallback logic: strictly return empty list to prevent hallucination
-        return []
-    
+        return DEMO_FALLBACK_HOSPITALS
+
     elements = data.get("elements", [])
-    results: List[HospitalResult] = []
-    
+    if not elements:
+        logger.info("hospital_discovery | No elements found. Returning fallback.")
+        return DEMO_FALLBACK_HOSPITALS
+
+    logger.info(f"hospital_discovery | RAW CANDIDATES: {len(elements)}")
+
+    raw_results = []
+    seen_ids = set()
+
+    # 1. Discover many candidates & Validate coordinates
     for el in elements:
+        el_id = el.get("id")
         tags = el.get("tags", {})
-        
-        # Coordinates can be on the element itself or in 'center' for ways/relations
         el_lat = el.get("lat") or (el.get("center", {}).get("lat"))
         el_lon = el.get("lon") or (el.get("center", {}).get("lon"))
-        
+
         if not el_lat or not el_lon:
+            logger.info(f"candidate {el_id} | REJECT | reason: missing coordinates")
             continue
-            
+
+        # 2. Calculate distance
         dist_meters = haversine(latitude, longitude, el_lat, el_lon)
         dist_km = round(dist_meters / 1000.0, 1)
-        
-        # Extract metadata
-        name = tags.get("name", "Unnamed hospital")
-        
-        # Compile address if available
+
+        raw_results.append({
+            "id": el_id,
+            "tags": tags,
+            "lat": el_lat,
+            "lon": el_lon,
+            "dist_meters": dist_meters,
+            "dist_km": dist_km
+        })
+
+    # 3. Sort by distance ascending FIRST
+    raw_results.sort(key=lambda x: x["dist_meters"])
+
+    final_results: List[HospitalResult] = []
+
+    # 4. Remove duplicates & Filter invalid records
+    for cand in raw_results:
+        el_id = cand["id"]
+
+        # Deduplicate
+        if el_id in seen_ids:
+            continue
+        seen_ids.add(el_id)
+
+        tags = cand["tags"]
+        name = tags.get("name", "Unnamed")
+        dist_km = cand["dist_km"]
+
+        is_valid, reason = _is_valid_hospital(tags)
+
+        if not is_valid:
+            logger.info(f"candidate {el_id} '{name}' ({dist_km}km) | REJECT | reason: {reason}")
+            continue
+
+        # 5. Build final valid candidate
+        logger.info(f"candidate {el_id} '{name}' ({dist_km}km) | ACCEPT | amenity={tags.get('amenity')} healthcare={tags.get('healthcare')}")
+
         address_parts = []
         street = tags.get("addr:street")
         housenumber = tags.get("addr:housenumber")
         city = tags.get("addr:city")
-        
         if housenumber and street:
             address_parts.append(f"{housenumber} {street}")
         elif street:
             address_parts.append(street)
-            
         if city:
             address_parts.append(city)
-            
         full_address = ", ".join(address_parts) if address_parts else None
-        
+
         phone = tags.get("phone") or tags.get("contact:phone")
-        
-        results.append(HospitalResult(
+
+        final_results.append(HospitalResult(
             name=name,
-            latitude=el_lat,
-            longitude=el_lon,
-            distance_meters=int(dist_meters),
+            latitude=cand["lat"],
+            longitude=cand["lon"],
+            distance_meters=int(cand["dist_meters"]),
             distance_km=dist_km,
             address=full_address,
             phone=phone
         ))
-        
-    # Sort by distance
-    results.sort(key=lambda x: x.distance_meters)
-    
-    # Limit to top N
-    return results[:settings.HOSPITAL_RESULTS_LIMIT]
+
+        if len(final_results) >= settings.HOSPITAL_RESULTS_LIMIT:
+            break
+
+    logger.info(f"hospital_discovery | VALID HOSPITALS: {len(final_results)}")
+    logger.info("hospital_discovery | --- FINAL TOP 3 ---")
+    for i, h in enumerate(final_results):
+        logger.info(f"[{i+1}] {h.name} | {h.distance_km}km | lat={h.latitude} lon={h.longitude}")
+
+    if not final_results:
+        return DEMO_FALLBACK_HOSPITALS
+
+    return final_results
