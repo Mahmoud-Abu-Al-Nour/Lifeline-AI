@@ -456,6 +456,30 @@ Lifeline-AI/
 │   ├── run_faithfulness.py
 │   ├── run_precision_at_k.py
 │   └── validate_dataset.py
+├── scripts/
+│   ├── audit_chunks.py               # Knowledge base audit utilities
+│   ├── audit_embeddings.py
+│   ├── audit_sources.py
+│   └── debug/                        # Development/investigation utilities
+│       ├── inspect_chunks.py
+│       ├── inspect_chunks2.py
+│       ├── inspect_collection.py
+│       ├── prove.py
+│       └── reproduce.py
+├── tests/
+│   ├── acceptance_tests_emergency.py  # Emergency override integration tests
+│   ├── guardrail3_tests.py            # Guardrail 3 claim validation tests
+│   ├── test_answer_presentation.py    # Citation/UUID presentation tests
+│   ├── test_arabic_retrieval.py       # Arabic query retrieval tests
+│   ├── test_emergency_ui.py           # Emergency contacts + override UI tests
+│   ├── test_hospital_discovery.py     # Hospital discovery API tests
+│   ├── test_media_direct.py           # Media layer tests (direct import)
+│   ├── test_media_layer.py            # Media layer tests (HTTP)
+│   ├── test_500.py                    # HTTP status smoke test
+│   ├── test_all.py                    # Multi-URL connectivity check
+│   ├── test_api.py                    # API smoke test
+│   └── test_rag.py                    # RAG service smoke test
+├── presentation/
 └── acceptance_tests.py                # End-to-end acceptance tests
 ```
 

@@ -41,8 +41,11 @@ scratch_*.py
 debug_uvicorn.py
 pdf_inspect.txt
 
-# Scratch scripts
-scratch_*.py
+# Generated artifacts (reproducible — not for version control)
+arabic_retrieval_results.txt
+area_chunks.json
+
+
 
 # Local Qdrant vector database
 backend/qdrant_data/
