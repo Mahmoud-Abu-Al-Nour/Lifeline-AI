@@ -684,35 +684,119 @@
   }
 }
 
-/* TTS Stop Control */
-.tts-stop-control {
+/* ─── TTS Action Row ─────────────────────────────────────────────────────── */
+
+.tts-action-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  background: #EBF4FF;
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 
-.tts-label {
-  font-size: 0.85rem;
-  color: #1565C0;
-  font-weight: 600;
-}
-
-.stop-btn {
-  background: #D32F2F;
-  color: white;
-  border: none;
-  padding: 4px 12px;
-  border-radius: 4px;
+/* Base button — shared between Read Aloud and Stop */
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 32px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  font-family: inherit;
 }
 
-.stop-btn:hover {
-  opacity: 0.8;
+.tts-btn:focus-visible {
+  outline: 2px solid #1565C0;
+  outline-offset: 2px;
+}
+
+/* Read Aloud — subtle secondary look */
+.tts-btn--read {
+  background: transparent;
+  color: #64748b;
+  border-color: #CBD5E1;
+}
+.tts-btn--read:hover {
+  background: #F1F5F9;
+  color: #334155;
+  border-color: #94A3B8;
+}
+.tts-btn--read:active {
+  background: #E2E8F0;
+}
+
+/* Stop — amber/orange: visible but not alarming */
+.tts-btn--stop {
+  background: #FFF7ED;
+  color: #C2410C;
+  border-color: #FED7AA;
+}
+.tts-btn--stop:hover {
+  background: #FFEDD5;
+  border-color: #FB923C;
+}
+.tts-btn--stop:active {
+  background: #FED7AA;
+}
+
+/* Reading… indicator with animated sound-wave */
+.tts-speaking-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1565C0;
+  line-height: 1;
+}
+
+/* Three animated bars */
+.tts-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.tts-wave span {
+  display: block;
+  width: 3px;
+  background: #1565C0;
+  border-radius: 2px;
+  animation: tts-wave-bar 0.9s ease-in-out infinite;
+}
+.tts-wave span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+.tts-wave span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.tts-wave span:nth-child(3) { height: 6px;  animation-delay: 0.30s; }
+
+@keyframes tts-wave-bar {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+  50%       { transform: scaleY(1);   opacity: 1; }
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .tts-wave span {
+    animation: none;
+    opacity: 0.7;
+  }
+  .tts-btn {
+    transition: none;
+  }
+}
+
+/* Touch-friendly minimum target on mobile */
+@media (max-width: 600px) {
+  .tts-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
 }

@@ -97,10 +97,48 @@
               {{ t.badgeLimited }}
             </div>
 
-            <!-- TTS Stop Control -->
-            <div *ngIf="msg.isSpeaking" class="tts-stop-control" role="status" aria-live="polite">
-              <span class="tts-label">🔊 Speaking...</span>
-              <button class="stop-btn" (click)="stopSpeech(msg)" aria-label="Stop speaking">Stop</button>
+            <!-- TTS Action Row: Read Aloud (idle) ↔ Reading… + Stop (speaking) -->
+            <div class="tts-action-row" *ngIf="msg.messageType !== 'out_of_scope'">
+              <!-- IDLE: Read Aloud button -->
+              <button
+                *ngIf="!msg.isSpeaking"
+                class="tts-btn tts-btn--read"
+                (click)="speak(getPlainText(msg.content), msg)"
+                [attr.aria-label]="currentLanguage === 'ar' ? 'استمع للرد' : 'Read aloud'"
+                [title]="currentLanguage === 'ar' ? 'استمع للرد' : 'Read aloud'"
+              >
+                <!-- Speaker icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     width="15" height="15" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span>{{ currentLanguage === 'ar' ? 'استمع' : 'Read aloud' }}</span>
+              </button>
+
+              <!-- SPEAKING: Reading indicator + Stop button -->
+              <ng-container *ngIf="msg.isSpeaking">
+                <span class="tts-speaking-indicator" role="status" aria-live="polite">
+                  <!-- Animated sound-wave bars -->
+                  <span class="tts-wave" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span>{{ currentLanguage === 'ar' ? 'يُقرأ...' : 'Reading…' }}</span>
+                </span>
+                <button
+                  class="tts-btn tts-btn--stop"
+                  (click)="stopSpeech(msg)"
+                  [attr.aria-label]="currentLanguage === 'ar' ? 'إيقاف القراءة' : 'Stop reading'"
+                  [title]="currentLanguage === 'ar' ? 'إيقاف القراءة' : 'Stop reading'"
+                >
+                  <!-- Square stop icon -->
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  </svg>
+                  <span>{{ currentLanguage === 'ar' ? 'إيقاف' : 'Stop' }}</span>
+                </button>
+              </ng-container>
             </div>
 
             <!-- Markdown content (instruction area) -->

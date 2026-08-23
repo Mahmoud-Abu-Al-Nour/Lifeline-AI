@@ -368,49 +368,71 @@ export class ChatComponent implements AfterViewChecked, OnInit {
   }
 
   currentSpeakingMsg: ChatMessage | null = null;
+  /** Incremented each time speak() is called. Callbacks check their token
+   * against the current one so stale utterances can never corrupt UI state. */
+  private ttsSessionToken = 0;
 
   speak(text: string, msg: ChatMessage): void {
-    if (this.synthesis) {
-      this.synthesis.cancel(); // Stop any ongoing speech
-      if (this.currentSpeakingMsg) {
-        this.currentSpeakingMsg.isSpeaking = false;
-      }
+    if (!this.synthesis) return;
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
-
-      utterance.onstart = () => {
-        msg.isSpeaking = true;
-        this.currentSpeakingMsg = msg;
-      };
-
-      utterance.onend = () => {
-        msg.isSpeaking = false;
-        if (this.currentSpeakingMsg === msg) {
-          this.currentSpeakingMsg = null;
-        }
-      };
-
-      utterance.onerror = () => {
-        msg.isSpeaking = false;
-        if (this.currentSpeakingMsg === msg) {
-          this.currentSpeakingMsg = null;
-        }
-      };
-
-      this.synthesis.speak(utterance);
+    // Cancel any previous utterance and clear its speaking flag immediately.
+    this.synthesis.cancel();
+    if (this.currentSpeakingMsg && this.currentSpeakingMsg !== msg) {
+      this.currentSpeakingMsg.isSpeaking = false;
     }
+
+    // Advance the session token so any stale callbacks become no-ops.
+    const token = ++this.ttsSessionToken;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = this.currentLanguage === 'ar' ? 'ar-SA' : 'en-US';
+
+    utterance.onstart = () => {
+      if (token !== this.ttsSessionToken) return;
+      msg.isSpeaking = true;
+      this.currentSpeakingMsg = msg;
+    };
+
+    utterance.onend = () => {
+      if (token !== this.ttsSessionToken) return;
+      msg.isSpeaking = false;
+      this.currentSpeakingMsg = null;
+    };
+
+    utterance.onerror = () => {
+      if (token !== this.ttsSessionToken) return;
+      msg.isSpeaking = false;
+      this.currentSpeakingMsg = null;
+    };
+
+    this.synthesis.speak(utterance);
   }
 
   stopSpeech(msg: ChatMessage): void {
+    // Advance token first so any in-flight onend becomes a no-op.
+    this.ttsSessionToken++;
     if (this.synthesis) {
       this.synthesis.cancel();
     }
     msg.isSpeaking = false;
-    if (this.currentSpeakingMsg === msg) {
-      this.currentSpeakingMsg = null;
-    }
+    this.currentSpeakingMsg = null;
   }
+
+  /** Strip markdown syntax and HTML tags so the TTS engine receives clean plain text. */
+  getPlainText(content: string): string {
+    if (!content) return '';
+    return content
+      .replace(/<[^>]*>?/gm, '')   // strip HTML tags
+      .replace(/\*\*(.*?)\*\*/g, '$1') // **bold**
+      .replace(/\*(.*?)\*/g, '$1')     // *italic*
+      .replace(/`{1,3}[^`]*`{1,3}/g, '') // inline/code blocks
+      .replace(/#+\s/g, '')            // headings
+      .replace(/^\s*[-*+]\s/gm, '')    // list bullets
+      .replace(/\[(\d+)\]/g, '')       // citation markers [1]
+      .replace(/\s{2,}/g, ' ')         // collapse extra whitespace
+      .trim();
+  }
+
 
   ngOnInit(): void {
     this.http.get<CountryEmergencyConfig>('http://localhost:8000/api/v1/emergency-contacts?country=EG').subscribe({
@@ -539,6 +561,11 @@ export class ChatComponent implements AfterViewChecked, OnInit {
 
   sendMessage(): void {
     if (!this.userInput.trim() || this.isLoading) return;
+
+    // Stop any active TTS before sending a new message.
+    if (this.currentSpeakingMsg) {
+      this.stopSpeech(this.currentSpeakingMsg);
+    }
 
     const userMessage = this.userInput.trim();
     this.messages.push({ role: 'user', content: userMessage });
